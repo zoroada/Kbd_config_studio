@@ -106,7 +106,7 @@ main{max-width:2280px}.workspace{grid-template-columns:340px minmax(0,1fr) 300px
 .key-inspector .key-secondary-toggle{display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;margin:0}
 .key-inspector .key-secondary-toggle input{width:auto;margin:0}
 .key-inspector input:disabled{opacity:.45}
-.kle-add-menu{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:10px;margin:-5px 0 14px;border:1px solid #dfe5dc;border-radius:8px;background:#f8faf5}.kle-add-menu[hidden]{display:none}.kle-add-menu button{width:auto;margin:0;padding:9px 12px;font-size:11px}.key-inspector .key-shape-presets{display:none}
+.key-inspector .key-shape-presets{display:none}
 /* KLE keycap geometry: dark outer shell, inset top face, and a deeper lower lip. */
 .keycap{border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;overflow:visible!important}
 .keycap::before{content:"";position:absolute;inset:0;box-sizing:border-box;border:1.26px solid #536357;border-radius:6.3px;background:#cfd5cd;pointer-events:none;z-index:0}
@@ -125,15 +125,20 @@ main{max-width:2280px}.workspace{grid-template-columns:340px minmax(0,1fr) 300px
 .keycap .key-content{position:absolute;inset:3.78px 7.56px 11.33px;overflow:hidden;pointer-events:none;z-index:5}
 .keycap.selected::before,.keycap.selected .key-secondary{border-color:#e53935!important}
 /* Three-column key inspector: matrix assignment, cap geometry, and split switches. */
-.key-inspector{grid-template-columns:minmax(170px,.9fr) minmax(280px,1.6fr) minmax(210px,1fr);justify-items:stretch;align-items:start;gap:14px;text-align:left}
+.key-inspector{grid-template-columns:minmax(300px,.8fr) minmax(500px,1.6fr) minmax(240px,.8fr);justify-items:stretch;align-items:start;gap:14px;text-align:left}
 .key-inspector .detail-kicker,.key-inspector h3{grid-column:1/-1}
 .key-inspector .detail-kicker{justify-self:center}.key-inspector h3{justify-self:center;margin-bottom:2px}
 .inspector-group{min-width:0;padding:14px;border:1px solid #e0e7dc;border-radius:9px;background:#fff}
 .inspector-group h4{margin:0 0 10px;font-size:12px;color:#60776a;letter-spacing:.04em}
+.inspector-matrix{justify-self:start;width:min(100%,350px);max-width:100%}
+.inspector-matrix .inspector-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.inspector-matrix>.key-property{max-width:190px}
 .key-inspector .key-property{display:block;min-width:0;width:100%;margin:0 0 10px;text-align:left}
 .key-inspector .key-property input{width:100%;margin-top:5px;padding:8px 10px;font-size:13px;min-height:38px}
 .key-inspector .inspector-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.key-inspector .key-legend-field{grid-column:1/-1}
+.key-inspector .inspector-shape{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 10px}
+.key-inspector .inspector-shape h4{grid-column:1/-1}
+.key-inspector .inspector-shape .inspector-pair,.key-inspector .inspector-shape .inspector-secondary{display:contents}
 .key-inspector .inspector-shape .key-secondary-toggle{justify-self:start;justify-content:flex-start;margin:2px 0 10px}
 .key-inspector .key-reflow{justify-self:start;justify-content:flex-start;margin:4px 0 0}
 .key-inspector .inspector-secondary{display:grid;gap:0}
@@ -146,5 +151,8 @@ main{max-width:2280px}.workspace{grid-template-columns:340px minmax(0,1fr) 300px
 .split-point-row .split-remove{width:32px;height:34px;margin:0;padding:0;background:#f8eeec;color:#b7554d;font-size:19px;line-height:1}
 .key-inspector .split-add{width:auto;margin-top:10px;padding:8px 12px}
 .key-split-points{position:absolute;left:10px;right:auto;bottom:4px;max-width:calc(100% - 20px);overflow:hidden;color:#708276;font:9px/1.2 Menlo,monospace;text-align:left;white-space:nowrap;text-overflow:ellipsis}
-@media(max-width:1050px){.key-inspector{grid-template-columns:minmax(150px,.85fr) minmax(250px,1.4fr)}.inspector-split{grid-column:1/-1}}
-@media(max-width:650px){.key-inspector{grid-template-columns:minmax(0,1fr);gap:10px}.inspector-split{grid-column:auto}.key-inspector .detail-kicker,.key-inspector h3{grid-column:1}.inspector-group{padding:12px}}
+@media(max-width:1050px){.key-inspector{grid-template-columns:minmax(300px,.8fr) minmax(500px,1.6fr)}.inspector-split{grid-column:1/-1}}
+@media(max-width:650px){.key-inspector{grid-template-columns:minmax(0,1fr);gap:10px}.inspector-split{grid-column:auto}.key-inspector .detail-kicker,.key-inspector h3{grid-column:1}.inspector-group{padding:12px}.inspector-matrix{width:100%}.inspector-matrix .inspector-pair{grid-template-columns:repeat(2,minmax(0,1fr))}.key-inspector .inspector-shape{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.layout-editor-body{container-type:inline-size}
+@container (max-width:1100px){.key-inspector{grid-template-columns:minmax(220px,.8fr) minmax(380px,1.4fr)}.inspector-split{grid-column:1/-1}}
+@container (max-width:700px){.key-inspector{grid-template-columns:minmax(0,1fr);gap:10px}.inspector-split{grid-column:auto}.key-inspector .detail-kicker,.key-inspector h3{grid-column:1}.inspector-group{padding:12px}.inspector-matrix{width:100%}.inspector-matrix .inspector-pair{grid-template-columns:repeat(2,minmax(0,1fr))}.key-inspector .inspector-shape{grid-template-columns:repeat(2,minmax(0,1fr))}}
