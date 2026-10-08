@@ -1,0 +1,1954 @@
+{
+  "nrf52833": {
+    "label": "nRF52833",
+    "package": "aQFN73 · QIAA",
+    "layout": "aqfn",
+    "source": "https://docs.nordicsemi.com/r/bundle/ps_nrf52833/page/pin.html",
+    "pins": [
+      {
+        "number": "A8",
+        "name": "P0.31",
+        "gpio": 31,
+        "extra": "P0.31 AIN7",
+        "description": "General purpose I/O Analog input",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": 7
+      },
+      {
+        "number": "A10",
+        "name": "P0.29",
+        "gpio": 29,
+        "extra": "P0.29 AIN5",
+        "description": "General purpose I/O Analog input",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": 5
+      },
+      {
+        "number": "A12",
+        "name": "P0.02",
+        "gpio": 2,
+        "extra": "P0.02 AIN0",
+        "description": "General purpose I/O Analog input",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": 0
+      },
+      {
+        "number": "A14",
+        "name": "P0.19",
+        "gpio": 19,
+        "extra": "P0.19",
+        "description": "General purpose I/O",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "A16",
+        "name": "P1.05",
+        "gpio": 37,
+        "extra": "P1.05",
+        "description": "General purpose I/O",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "A18",
+        "name": "N.C.",
+        "gpio": null,
+        "extra": "N.C.",
+        "description": "",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "A20",
+        "name": "P0.25",
+        "gpio": 25,
+        "extra": "P0.25",
+        "description": "General purpose I/O",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "A22",
+        "name": "VDD",
+        "gpio": null,
+        "extra": "VDD",
+        "description": "Power supply",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "A23",
+        "name": "XC2",
+        "gpio": null,
+        "extra": "XC2",
+        "description": "Connection for 32 MHz crystal",
+        "note": "",
+        "clock": true,
+        "ain": null
+      },
+      {
+        "number": "B1",
+        "name": "VDD",
+        "gpio": null,
+        "extra": "VDD",
+        "description": "Power supply",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "B3",
+        "name": "DCC",
+        "gpio": null,
+        "extra": "DCC",
+        "description": "DC/DC converter output",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "B5",
+        "name": "DEC4",
+        "gpio": null,
+        "extra": "DEC4",
+        "description": "1.3 V regulator supply decoupling",
+        "note": "Must be connected to DEC6 (pin E24)",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "B7",
+        "name": "VSS",
+        "gpio": null,
+        "extra": "VSS",
+        "description": "Ground",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "B9",
+        "name": "P0.30",
+        "gpio": 30,
+        "extra": "P0.30 AIN6",
+        "description": "General purpose I/O Analog input",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": 6
+      },
+      {
+        "number": "B11",
+        "name": "P0.28",
+        "gpio": 28,
+        "extra": "P0.28 AIN4",
+        "description": "General purpose I/O Analog input",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": 4
+      },
+      {
+        "number": "B13",
+        "name": "P0.03",
+        "gpio": 3,
+        "extra": "P0.03 AIN1",
+        "description": "General purpose I/O Analog input",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": 1
+      },
+      {
+        "number": "B15",
+        "name": "P1.03",
+        "gpio": 35,
+        "extra": "P1.03",
+        "description": "General purpose I/O",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "B17",
+        "name": "P0.23",
+        "gpio": 23,
+        "extra": "P0.23",
+        "description": "General purpose I/O",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "B19",
+        "name": "N.C.",
+        "gpio": null,
+        "extra": "N.C.",
+        "description": "",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "B24",
+        "name": "XC1",
+        "gpio": null,
+        "extra": "XC1",
+        "description": "Connection for 32 MHz crystal",
+        "note": "",
+        "clock": true,
+        "ain": null
+      },
+      {
+        "number": "C1",
+        "name": "DEC1",
+        "gpio": null,
+        "extra": "DEC1",
+        "description": "1.1 V regulator supply decoupling",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "D2",
+        "name": "P0.00",
+        "gpio": 0,
+        "extra": "P0.00 XL1",
+        "description": "General purpose I/O Connection for 32.768 kHz crystal",
+        "note": "",
+        "clock": true,
+        "ain": null
+      },
+      {
+        "number": "D23",
+        "name": "DEC3",
+        "gpio": null,
+        "extra": "DEC3",
+        "description": "Power supply, decoupling",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "E24",
+        "name": "DEC6",
+        "gpio": null,
+        "extra": "DEC6",
+        "description": "1.3 V regulator supply decoupling",
+        "note": "Must be connected to DEC4 (pin B5)",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "F2",
+        "name": "P0.01",
+        "gpio": 1,
+        "extra": "P0.01 XL2",
+        "description": "General purpose I/O Connection for 32.768 kHz crystal",
+        "note": "",
+        "clock": true,
+        "ain": null
+      },
+      {
+        "number": "F23",
+        "name": "VSS_PA",
+        "gpio": null,
+        "extra": "VSS_PA",
+        "description": "Ground (radio supply)",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "G1",
+        "name": "P0.26",
+        "gpio": 26,
+        "extra": "P0.26",
+        "description": "General purpose I/O",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "H2",
+        "name": "P0.27",
+        "gpio": 27,
+        "extra": "P0.27",
+        "description": "General purpose I/O",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "H23",
+        "name": "ANT",
+        "gpio": null,
+        "extra": "ANT",
+        "description": "Single-ended radio antenna connection",
+        "note": "See cite78†Reference circuitry for guidelines on how to ensure good RF performance",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "J1",
+        "name": "P0.04",
+        "gpio": 4,
+        "extra": "P0.04 AIN2",
+        "description": "General purpose I/O Analog input",
+        "note": "",
+        "clock": false,
+        "ain": 2
+      },
+      {
+        "number": "J24",
+        "name": "P0.10",
+        "gpio": 10,
+        "extra": "P0.10 NFC2",
+        "description": "General purpose I/O NFC antenna connection",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "K2",
+        "name": "P0.05",
+        "gpio": 5,
+        "extra": "P0.05 AIN3",
+        "description": "General purpose I/O Analog input",
+        "note": "",
+        "clock": false,
+        "ain": 3
+      },
+      {
+        "number": "L1",
+        "name": "P0.06",
+        "gpio": 6,
+        "extra": "P0.06",
+        "description": "General purpose I/O",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "L24",
+        "name": "P0.09",
+        "gpio": 9,
+        "extra": "P0.09 NFC1",
+        "description": "General purpose I/O NFC antenna connection",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "M2",
+        "name": "P0.07",
+        "gpio": 7,
+        "extra": "P0.07 TRACECLK",
+        "description": "General purpose I/O Trace buffer clock",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "N1",
+        "name": "P0.08",
+        "gpio": 8,
+        "extra": "P0.08",
+        "description": "General purpose I/O",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "N24",
+        "name": "DEC5",
+        "gpio": null,
+        "extra": "DEC5 Not connected",
+        "description": "1.3 V regulator supply decoupling for build codes Axx and earlier. Not connected for build codes Bxx and later.",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "P2",
+        "name": "P1.08",
+        "gpio": 40,
+        "extra": "P1.08",
+        "description": "General purpose I/O",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "P23",
+        "name": "P1.07",
+        "gpio": 39,
+        "extra": "P1.07",
+        "description": "General purpose I/O",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "R1",
+        "name": "P1.09",
+        "gpio": 41,
+        "extra": "P1.09 TRACEDATA3",
+        "description": "General purpose I/O Trace buffer TRACEDATA[3]",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "R24",
+        "name": "P1.06",
+        "gpio": 38,
+        "extra": "P1.06",
+        "description": "General purpose I/O",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "T2",
+        "name": "P0.11",
+        "gpio": 11,
+        "extra": "P0.11 TRACEDATA2",
+        "description": "General purpose I/O Trace buffer TRACEDATA[2]",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "T23",
+        "name": "N.C.",
+        "gpio": null,
+        "extra": "N.C.",
+        "description": "",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "U1",
+        "name": "P0.12",
+        "gpio": 12,
+        "extra": "P0.12 TRACEDATA1",
+        "description": "General purpose I/O Trace buffer TRACEDATA[1]",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "U24",
+        "name": "P1.04",
+        "gpio": 36,
+        "extra": "P1.04",
+        "description": "General purpose I/O",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "V23",
+        "name": "N.C.",
+        "gpio": null,
+        "extra": "N.C.",
+        "description": "",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "W1",
+        "name": "VDD",
+        "gpio": null,
+        "extra": "VDD",
+        "description": "Power supply",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "W24",
+        "name": "P1.02",
+        "gpio": 34,
+        "extra": "P1.02",
+        "description": "General purpose I/O",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "Y2",
+        "name": "VDDH",
+        "gpio": null,
+        "extra": "VDDH",
+        "description": "High voltage power supply",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "Y23",
+        "name": "P1.01",
+        "gpio": 33,
+        "extra": "P1.01",
+        "description": "General purpose I/O",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AA24",
+        "name": "SWDCLK",
+        "gpio": null,
+        "extra": "SWDCLK",
+        "description": "Serial wire debug clock input for debug and programming",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AB2",
+        "name": "N.C.",
+        "gpio": null,
+        "extra": "N.C.",
+        "description": "",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AC5",
+        "name": "DECUSB",
+        "gpio": null,
+        "extra": "DECUSB",
+        "description": "USB 3.3 V regulator supply decoupling",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AC9",
+        "name": "P0.14",
+        "gpio": 14,
+        "extra": "P0.14",
+        "description": "General purpose I/O",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AC11",
+        "name": "P0.16",
+        "gpio": 16,
+        "extra": "P0.16",
+        "description": "General purpose I/O",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AC13",
+        "name": "P0.18",
+        "gpio": 18,
+        "extra": "P0.18 nRESET",
+        "description": "General purpose I/O Configurable as pin RESET",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AC15",
+        "name": "N.C.",
+        "gpio": null,
+        "extra": "N.C.",
+        "description": "",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AC17",
+        "name": "P0.21",
+        "gpio": 21,
+        "extra": "P0.21",
+        "description": "General purpose I/O",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AC19",
+        "name": "N.C.",
+        "gpio": null,
+        "extra": "N.C.",
+        "description": "",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AC21",
+        "name": "N.C.",
+        "gpio": null,
+        "extra": "N.C.",
+        "description": "",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AC24",
+        "name": "SWDIO",
+        "gpio": null,
+        "extra": "SWDIO",
+        "description": "Serial wire debug I/O for debug and programming",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AD2",
+        "name": "VBUS",
+        "gpio": null,
+        "extra": "VBUS",
+        "description": "5 V input for USB 3.3 V regulator",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AD4",
+        "name": "D-",
+        "gpio": null,
+        "extra": "D-",
+        "description": "USB D-",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AD6",
+        "name": "D+",
+        "gpio": null,
+        "extra": "D+",
+        "description": "USB D+",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AD8",
+        "name": "P0.13",
+        "gpio": 13,
+        "extra": "P0.13",
+        "description": "General purpose I/O",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AD10",
+        "name": "P0.15",
+        "gpio": 15,
+        "extra": "P0.15",
+        "description": "General purpose I/O",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AD12",
+        "name": "P0.17",
+        "gpio": 17,
+        "extra": "P0.17",
+        "description": "General purpose I/O",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AD14",
+        "name": "VDD",
+        "gpio": null,
+        "extra": "VDD",
+        "description": "Power supply",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AD16",
+        "name": "P0.20",
+        "gpio": 20,
+        "extra": "P0.20",
+        "description": "General purpose I/O",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AD18",
+        "name": "P0.22",
+        "gpio": 22,
+        "extra": "P0.22",
+        "description": "General purpose I/O",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AD20",
+        "name": "P0.24",
+        "gpio": 24,
+        "extra": "P0.24",
+        "description": "General purpose I/O",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AD22",
+        "name": "P1.00",
+        "gpio": 32,
+        "extra": "P1.00 TRACEDATA0",
+        "description": "General purpose I/O Trace buffer TRACEDATA[0] Serial wire output (SWO)",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AD23",
+        "name": "VDD",
+        "gpio": null,
+        "extra": "VDD",
+        "description": "Power supply",
+        "note": "",
+        "clock": false,
+        "ain": null
+      }
+    ]
+  },
+  "nrf52840": {
+    "label": "nRF52840",
+    "package": "aQFN73 · QIAA",
+    "layout": "aqfn",
+    "source": "https://docs.nordicsemi.com/r/bundle/ps_nrf52840/page/pin.html",
+    "pins": [
+      {
+        "number": "A8",
+        "name": "P0.31",
+        "gpio": 31,
+        "extra": "P0.31 AIN7",
+        "description": "General purpose I/O Analog input",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": 7
+      },
+      {
+        "number": "A10",
+        "name": "P0.29",
+        "gpio": 29,
+        "extra": "P0.29 AIN5",
+        "description": "General purpose I/O Analog input",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": 5
+      },
+      {
+        "number": "A12",
+        "name": "P0.02",
+        "gpio": 2,
+        "extra": "P0.02 AIN0",
+        "description": "General purpose I/O Analog input",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": 0
+      },
+      {
+        "number": "A14",
+        "name": "P1.15",
+        "gpio": 47,
+        "extra": "P1.15",
+        "description": "General purpose I/O",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "A16",
+        "name": "P1.13",
+        "gpio": 45,
+        "extra": "P1.13",
+        "description": "General purpose I/O",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "A18",
+        "name": "DEC2",
+        "gpio": null,
+        "extra": "DEC2",
+        "description": "1.3 V regulator supply decoupling",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "A20",
+        "name": "P1.10",
+        "gpio": 42,
+        "extra": "P1.10",
+        "description": "General purpose I/O",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "A22",
+        "name": "VDD",
+        "gpio": null,
+        "extra": "VDD",
+        "description": "Power supply",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "A23",
+        "name": "XC2",
+        "gpio": null,
+        "extra": "XC2",
+        "description": "Connection for 32 MHz crystal",
+        "note": "",
+        "clock": true,
+        "ain": null
+      },
+      {
+        "number": "B1",
+        "name": "VDD",
+        "gpio": null,
+        "extra": "VDD",
+        "description": "Power supply",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "B3",
+        "name": "DCC",
+        "gpio": null,
+        "extra": "DCC",
+        "description": "DC/DC converter output",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "B5",
+        "name": "DEC4",
+        "gpio": null,
+        "extra": "DEC4",
+        "description": "1.3 V regulator supply decoupling",
+        "note": "Must be connected to DEC6 (pin E24)",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "B7",
+        "name": "VSS",
+        "gpio": null,
+        "extra": "VSS",
+        "description": "Ground",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "B9",
+        "name": "P0.30",
+        "gpio": 30,
+        "extra": "P0.30 AIN6",
+        "description": "General purpose I/O Analog input",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": 6
+      },
+      {
+        "number": "B11",
+        "name": "P0.28",
+        "gpio": 28,
+        "extra": "P0.28 AIN4",
+        "description": "General purpose I/O Analog input",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": 4
+      },
+      {
+        "number": "B13",
+        "name": "P0.03",
+        "gpio": 3,
+        "extra": "P0.03 AIN1",
+        "description": "General purpose I/O Analog input",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": 1
+      },
+      {
+        "number": "B15",
+        "name": "P1.14",
+        "gpio": 46,
+        "extra": "P1.14",
+        "description": "General purpose I/O",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "B17",
+        "name": "P1.12",
+        "gpio": 44,
+        "extra": "P1.12",
+        "description": "General purpose I/O",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "B19",
+        "name": "P1.11",
+        "gpio": 43,
+        "extra": "P1.11",
+        "description": "General purpose I/O",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "B24",
+        "name": "XC1",
+        "gpio": null,
+        "extra": "XC1",
+        "description": "Connection for 32 MHz crystal",
+        "note": "",
+        "clock": true,
+        "ain": null
+      },
+      {
+        "number": "C1",
+        "name": "DEC1",
+        "gpio": null,
+        "extra": "DEC1",
+        "description": "1.1 V regulator supply decoupling",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "D2",
+        "name": "P0.00",
+        "gpio": 0,
+        "extra": "P0.00 XL1",
+        "description": "General purpose I/O Connection for 32.768 kHz crystal",
+        "note": "",
+        "clock": true,
+        "ain": null
+      },
+      {
+        "number": "D23",
+        "name": "DEC3",
+        "gpio": null,
+        "extra": "DEC3",
+        "description": "Power supply, decoupling",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "E24",
+        "name": "DEC6",
+        "gpio": null,
+        "extra": "DEC6",
+        "description": "1.3 V regulator supply decoupling",
+        "note": "Must be connected to DEC4 (pin B5)",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "F2",
+        "name": "P0.01",
+        "gpio": 1,
+        "extra": "P0.01 XL2",
+        "description": "General purpose I/O Connection for 32.768 kHz crystal",
+        "note": "",
+        "clock": true,
+        "ain": null
+      },
+      {
+        "number": "F23",
+        "name": "VSS_PA",
+        "gpio": null,
+        "extra": "VSS_PA",
+        "description": "Ground (radio supply)",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "G1",
+        "name": "P0.26",
+        "gpio": 26,
+        "extra": "P0.26",
+        "description": "General purpose I/O",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "H2",
+        "name": "P0.27",
+        "gpio": 27,
+        "extra": "P0.27",
+        "description": "General purpose I/O",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "H23",
+        "name": "ANT",
+        "gpio": null,
+        "extra": "ANT",
+        "description": "Single-ended radio antenna connection",
+        "note": "See cite80†Reference circuitry for guidelines on how to ensure good RF performance",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "J1",
+        "name": "P0.04",
+        "gpio": 4,
+        "extra": "P0.04 AIN2",
+        "description": "General purpose I/O Analog input",
+        "note": "",
+        "clock": false,
+        "ain": 2
+      },
+      {
+        "number": "J24",
+        "name": "P0.10",
+        "gpio": 10,
+        "extra": "P0.10 NFC2",
+        "description": "General purpose I/O NFC antenna connection",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "K2",
+        "name": "P0.05",
+        "gpio": 5,
+        "extra": "P0.05 AIN3",
+        "description": "General purpose I/O Analog input",
+        "note": "",
+        "clock": false,
+        "ain": 3
+      },
+      {
+        "number": "L1",
+        "name": "P0.06",
+        "gpio": 6,
+        "extra": "P0.06",
+        "description": "General purpose I/O",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "L24",
+        "name": "P0.09",
+        "gpio": 9,
+        "extra": "P0.09 NFC1",
+        "description": "General purpose I/O NFC antenna connection",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "M2",
+        "name": "P0.07",
+        "gpio": 7,
+        "extra": "P0.07 TRACECLK",
+        "description": "General purpose I/O Trace buffer clock",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "N1",
+        "name": "P0.08",
+        "gpio": 8,
+        "extra": "P0.08",
+        "description": "General purpose I/O",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "N24",
+        "name": "DEC5",
+        "gpio": null,
+        "extra": "DEC5 Not connected",
+        "description": "1.3 V regulator supply decoupling for build codes Dxx and earlier. Not connected for build codes Fxx and later.",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "P2",
+        "name": "P1.08",
+        "gpio": 40,
+        "extra": "P1.08",
+        "description": "General purpose I/O",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "P23",
+        "name": "P1.07",
+        "gpio": 39,
+        "extra": "P1.07",
+        "description": "General purpose I/O",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "R1",
+        "name": "P1.09",
+        "gpio": 41,
+        "extra": "P1.09 TRACEDATA3",
+        "description": "General purpose I/O Trace buffer TRACEDATA[3]",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "R24",
+        "name": "P1.06",
+        "gpio": 38,
+        "extra": "P1.06",
+        "description": "General purpose I/O",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "T2",
+        "name": "P0.11",
+        "gpio": 11,
+        "extra": "P0.11 TRACEDATA2",
+        "description": "General purpose I/O Trace buffer TRACEDATA[2]",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "T23",
+        "name": "P1.05",
+        "gpio": 37,
+        "extra": "P1.05",
+        "description": "General purpose I/O",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "U1",
+        "name": "P0.12",
+        "gpio": 12,
+        "extra": "P0.12 TRACEDATA1",
+        "description": "General purpose I/O Trace buffer TRACEDATA[1]",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "U24",
+        "name": "P1.04",
+        "gpio": 36,
+        "extra": "P1.04",
+        "description": "General purpose I/O",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "V23",
+        "name": "P1.03",
+        "gpio": 35,
+        "extra": "P1.03",
+        "description": "General purpose I/O",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "W1",
+        "name": "VDD",
+        "gpio": null,
+        "extra": "VDD",
+        "description": "Power supply",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "W24",
+        "name": "P1.02",
+        "gpio": 34,
+        "extra": "P1.02",
+        "description": "General purpose I/O",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "Y2",
+        "name": "VDDH",
+        "gpio": null,
+        "extra": "VDDH",
+        "description": "High voltage power supply",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "Y23",
+        "name": "P1.01",
+        "gpio": 33,
+        "extra": "P1.01",
+        "description": "General purpose I/O",
+        "note": "Standard drive, low frequency I/O only",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AA24",
+        "name": "SWDCLK",
+        "gpio": null,
+        "extra": "SWDCLK",
+        "description": "Serial wire debug clock input for debug and programming",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AB2",
+        "name": "DCCH",
+        "gpio": null,
+        "extra": "DCCH",
+        "description": "DC/DC converter output",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AC5",
+        "name": "DECUSB",
+        "gpio": null,
+        "extra": "DECUSB",
+        "description": "USB 3.3 V regulator supply decoupling",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AC9",
+        "name": "P0.14",
+        "gpio": 14,
+        "extra": "P0.14",
+        "description": "General purpose I/O",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AC11",
+        "name": "P0.16",
+        "gpio": 16,
+        "extra": "P0.16",
+        "description": "General purpose I/O",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AC13",
+        "name": "P0.18",
+        "gpio": 18,
+        "extra": "P0.18 nRESET",
+        "description": "General purpose I/O Configurable as pin RESET",
+        "note": "QSPI/CSN",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AC15",
+        "name": "P0.19",
+        "gpio": 19,
+        "extra": "P0.19",
+        "description": "General purpose I/O",
+        "note": "QSPI/SCK",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AC17",
+        "name": "P0.21",
+        "gpio": 21,
+        "extra": "P0.21",
+        "description": "General purpose I/O",
+        "note": "QSPI",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AC19",
+        "name": "P0.23",
+        "gpio": 23,
+        "extra": "P0.23",
+        "description": "General purpose I/O",
+        "note": "QSPI",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AC21",
+        "name": "P0.25",
+        "gpio": 25,
+        "extra": "P0.25",
+        "description": "General purpose I/O",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AC24",
+        "name": "SWDIO",
+        "gpio": null,
+        "extra": "SWDIO",
+        "description": "Serial wire debug I/O for debug and programming",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AD2",
+        "name": "VBUS",
+        "gpio": null,
+        "extra": "VBUS",
+        "description": "5 V input for USB 3.3 V regulator",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AD4",
+        "name": "D-",
+        "gpio": null,
+        "extra": "D-",
+        "description": "USB D-",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AD6",
+        "name": "D+",
+        "gpio": null,
+        "extra": "D+",
+        "description": "USB D+",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AD8",
+        "name": "P0.13",
+        "gpio": 13,
+        "extra": "P0.13",
+        "description": "General purpose I/O",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AD10",
+        "name": "P0.15",
+        "gpio": 15,
+        "extra": "P0.15",
+        "description": "General purpose I/O",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AD12",
+        "name": "P0.17",
+        "gpio": 17,
+        "extra": "P0.17",
+        "description": "General purpose I/O",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AD14",
+        "name": "VDD",
+        "gpio": null,
+        "extra": "VDD",
+        "description": "Power supply",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AD16",
+        "name": "P0.20",
+        "gpio": 20,
+        "extra": "P0.20",
+        "description": "General purpose I/O",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AD18",
+        "name": "P0.22",
+        "gpio": 22,
+        "extra": "P0.22",
+        "description": "General purpose I/O",
+        "note": "QSPI",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AD20",
+        "name": "P0.24",
+        "gpio": 24,
+        "extra": "P0.24",
+        "description": "General purpose I/O",
+        "note": "",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AD22",
+        "name": "P1.00",
+        "gpio": 32,
+        "extra": "P1.00 TRACEDATA0",
+        "description": "General purpose I/O Trace buffer TRACEDATA[0] Serial wire output (SWO)",
+        "note": "QSPI",
+        "clock": false,
+        "ain": null
+      },
+      {
+        "number": "AD23",
+        "name": "VDD",
+        "gpio": null,
+        "extra": "VDD",
+        "description": "Power supply",
+        "note": "",
+        "clock": false,
+        "ain": null
+      }
+    ]
+  },
+  "nrf54lm20a": {
+    "label": "nRF54LM20A",
+    "package": "QFN52 · QGAA",
+    "layout": "qfn",
+    "source": "https://docs.nordicsemi.com/r/bundle/ps_nrf54lm20a/page/chapters/pin.html-qfn52",
+    "pins": [
+      {
+        "number": "1",
+        "name": "P2.01",
+        "gpio": 65,
+        "ain": null,
+        "extra": "SPIM00.SCK / SPIS00.SCK / FLPR.0 / QSPI.SCK",
+        "description": "通用 GPIO",
+        "clock": true
+      },
+      {
+        "number": "2",
+        "name": "P2.02",
+        "gpio": 66,
+        "ain": null,
+        "extra": "SPIM00.SDO / UARTE00.TXD",
+        "description": "通用 GPIO",
+        "clock": false
+      },
+      {
+        "number": "3",
+        "name": "P2.03",
+        "gpio": 67,
+        "ain": null,
+        "extra": "P2.03",
+        "description": "通用 GPIO",
+        "clock": false
+      },
+      {
+        "number": "4",
+        "name": "P2.04",
+        "gpio": 68,
+        "ain": null,
+        "extra": "SPIM00.SDI / UARTE00.CTS",
+        "description": "通用 GPIO",
+        "clock": false
+      },
+      {
+        "number": "5",
+        "name": "P2.05",
+        "gpio": 69,
+        "ain": null,
+        "extra": "SPIM00.CSN / UARTE00.RTS",
+        "description": "通用 GPIO",
+        "clock": false
+      },
+      {
+        "number": "6",
+        "name": "VDD",
+        "gpio": null,
+        "ain": null,
+        "extra": "VDD",
+        "description": "电源 / 去耦",
+        "clock": false
+      },
+      {
+        "number": "7",
+        "name": "P1.29",
+        "gpio": 61,
+        "ain": 3,
+        "extra": "P1.29",
+        "description": "通用 GPIO",
+        "clock": false
+      },
+      {
+        "number": "8",
+        "name": "P1.30",
+        "gpio": 62,
+        "ain": 2,
+        "extra": "P1.30",
+        "description": "通用 GPIO",
+        "clock": false
+      },
+      {
+        "number": "9",
+        "name": "P1.31",
+        "gpio": 63,
+        "ain": 1,
+        "extra": "P1.31",
+        "description": "通用 GPIO",
+        "clock": false
+      },
+      {
+        "number": "10",
+        "name": "P1.00",
+        "gpio": 32,
+        "ain": 0,
+        "extra": "P1.00",
+        "description": "通用 GPIO",
+        "clock": false
+      },
+      {
+        "number": "11",
+        "name": "P1.01",
+        "gpio": 33,
+        "ain": null,
+        "extra": "NFC1",
+        "description": "通用 GPIO",
+        "clock": false
+      },
+      {
+        "number": "12",
+        "name": "P1.02",
+        "gpio": 34,
+        "ain": null,
+        "extra": "NFC2",
+        "description": "通用 GPIO",
+        "clock": false
+      },
+      {
+        "number": "13",
+        "name": "P1.03",
+        "gpio": 35,
+        "ain": 7,
+        "extra": "P1.03",
+        "description": "通用 GPIO",
+        "clock": true
+      },
+      {
+        "number": "14",
+        "name": "P1.04",
+        "gpio": 36,
+        "ain": 6,
+        "extra": "P1.04",
+        "description": "通用 GPIO",
+        "clock": true
+      },
+      {
+        "number": "15",
+        "name": "P1.05",
+        "gpio": 37,
+        "ain": 5,
+        "extra": "P1.05",
+        "description": "通用 GPIO",
+        "clock": false
+      },
+      {
+        "number": "16",
+        "name": "P1.06",
+        "gpio": 38,
+        "ain": 4,
+        "extra": "P1.06",
+        "description": "通用 GPIO",
+        "clock": false
+      },
+      {
+        "number": "17",
+        "name": "VBUS",
+        "gpio": null,
+        "ain": null,
+        "extra": "VBUS",
+        "description": "电源 / 去耦",
+        "clock": false
+      },
+      {
+        "number": "18",
+        "name": "DECUSB",
+        "gpio": null,
+        "ain": null,
+        "extra": "DECUSB",
+        "description": "电源 / 去耦",
+        "clock": false
+      },
+      {
+        "number": "19",
+        "name": "D+",
+        "gpio": null,
+        "ain": null,
+        "extra": "D+",
+        "description": "专用引脚",
+        "clock": false
+      },
+      {
+        "number": "20",
+        "name": "D-",
+        "gpio": null,
+        "ain": null,
+        "extra": "D-",
+        "description": "专用引脚",
+        "clock": false
+      },
+      {
+        "number": "21",
+        "name": "TXRTUNE",
+        "gpio": null,
+        "ain": null,
+        "extra": "TXRTUNE",
+        "description": "专用引脚",
+        "clock": false
+      },
+      {
+        "number": "22",
+        "name": "P1.07",
+        "gpio": 39,
+        "ain": null,
+        "extra": "GRTC CLKOUTFAST / ADC EXTREF",
+        "description": "通用 GPIO",
+        "clock": true
+      },
+      {
+        "number": "23",
+        "name": "P1.08",
+        "gpio": 40,
+        "ain": null,
+        "extra": "P1.08",
+        "description": "通用 GPIO",
+        "clock": false
+      },
+      {
+        "number": "24",
+        "name": "P1.09",
+        "gpio": 41,
+        "ain": null,
+        "extra": "P1.09",
+        "description": "通用 GPIO",
+        "clock": false
+      },
+      {
+        "number": "25",
+        "name": "P0.03",
+        "gpio": 3,
+        "ain": null,
+        "extra": "GRTC PWM",
+        "description": "通用 GPIO",
+        "clock": true
+      },
+      {
+        "number": "26",
+        "name": "P0.04",
+        "gpio": 4,
+        "ain": null,
+        "extra": "GRTC CLKOUT32K",
+        "description": "通用 GPIO",
+        "clock": true
+      },
+      {
+        "number": "27",
+        "name": "P0.06",
+        "gpio": 6,
+        "ain": null,
+        "extra": "P0.06",
+        "description": "通用 GPIO",
+        "clock": true
+      },
+      {
+        "number": "28",
+        "name": "P0.07",
+        "gpio": 7,
+        "ain": null,
+        "extra": "P0.07",
+        "description": "通用 GPIO",
+        "clock": true
+      },
+      {
+        "number": "29",
+        "name": "P0.08",
+        "gpio": 8,
+        "ain": null,
+        "extra": "P0.08",
+        "description": "通用 GPIO",
+        "clock": false
+      },
+      {
+        "number": "30",
+        "name": "P0.09",
+        "gpio": 9,
+        "ain": null,
+        "extra": "P0.09",
+        "description": "通用 GPIO",
+        "clock": false
+      },
+      {
+        "number": "31",
+        "name": "SWDCLK",
+        "gpio": null,
+        "ain": null,
+        "extra": "SWDCLK",
+        "description": "调试 / 复位",
+        "clock": false
+      },
+      {
+        "number": "32",
+        "name": "SWDIO",
+        "gpio": null,
+        "ain": null,
+        "extra": "SWDIO",
+        "description": "调试 / 复位",
+        "clock": false
+      },
+      {
+        "number": "33",
+        "name": "nRESET",
+        "gpio": null,
+        "ain": null,
+        "extra": "nRESET",
+        "description": "调试 / 复位",
+        "clock": false
+      },
+      {
+        "number": "34",
+        "name": "ANT",
+        "gpio": null,
+        "ain": null,
+        "extra": "ANT",
+        "description": "专用引脚",
+        "clock": false
+      },
+      {
+        "number": "35",
+        "name": "VSS",
+        "gpio": null,
+        "ain": null,
+        "extra": "VSS",
+        "description": "电源 / 去耦",
+        "clock": false
+      },
+      {
+        "number": "36",
+        "name": "DECRF",
+        "gpio": null,
+        "ain": null,
+        "extra": "DECRF",
+        "description": "电源 / 去耦",
+        "clock": false
+      },
+      {
+        "number": "37",
+        "name": "XC1",
+        "gpio": null,
+        "ain": null,
+        "extra": "XC1",
+        "description": "32 MHz 高频晶振",
+        "clock": true
+      },
+      {
+        "number": "38",
+        "name": "XC2",
+        "gpio": null,
+        "ain": null,
+        "extra": "XC2",
+        "description": "32 MHz 高频晶振",
+        "clock": true
+      },
+      {
+        "number": "39",
+        "name": "P1.15",
+        "gpio": 47,
+        "ain": null,
+        "extra": "P1.15",
+        "description": "通用 GPIO",
+        "clock": false
+      },
+      {
+        "number": "40",
+        "name": "P1.16",
+        "gpio": 48,
+        "ain": null,
+        "extra": "P1.16",
+        "description": "通用 GPIO",
+        "clock": false
+      },
+      {
+        "number": "41",
+        "name": "P1.18",
+        "gpio": 50,
+        "ain": null,
+        "extra": "P1.18",
+        "description": "通用 GPIO",
+        "clock": true
+      },
+      {
+        "number": "42",
+        "name": "VDD",
+        "gpio": null,
+        "ain": null,
+        "extra": "VDD",
+        "description": "电源 / 去耦",
+        "clock": false
+      },
+      {
+        "number": "43",
+        "name": "DCC",
+        "gpio": null,
+        "ain": null,
+        "extra": "DCC",
+        "description": "电源 / 去耦",
+        "clock": false
+      },
+      {
+        "number": "44",
+        "name": "DECD",
+        "gpio": null,
+        "ain": null,
+        "extra": "DECD",
+        "description": "电源 / 去耦",
+        "clock": false
+      },
+      {
+        "number": "45",
+        "name": "VSS",
+        "gpio": null,
+        "ain": null,
+        "extra": "VSS",
+        "description": "电源 / 去耦",
+        "clock": false
+      },
+      {
+        "number": "46",
+        "name": "DECA",
+        "gpio": null,
+        "ain": null,
+        "extra": "DECA",
+        "description": "电源 / 去耦",
+        "clock": false
+      },
+      {
+        "number": "47",
+        "name": "P1.19",
+        "gpio": 51,
+        "ain": null,
+        "extra": "P1.19",
+        "description": "通用 GPIO",
+        "clock": false
+      },
+      {
+        "number": "48",
+        "name": "P1.20",
+        "gpio": 52,
+        "ain": null,
+        "extra": "XL1 · 32.768 kHz 晶振",
+        "description": "通用 GPIO",
+        "clock": true
+      },
+      {
+        "number": "49",
+        "name": "P1.21",
+        "gpio": 53,
+        "ain": null,
+        "extra": "XL2 · 32.768 kHz 晶振",
+        "description": "通用 GPIO",
+        "clock": true
+      },
+      {
+        "number": "50",
+        "name": "P1.24",
+        "gpio": 56,
+        "ain": null,
+        "extra": "P1.24",
+        "description": "通用 GPIO",
+        "clock": true
+      },
+      {
+        "number": "51",
+        "name": "VDD",
+        "gpio": null,
+        "ain": null,
+        "extra": "VDD",
+        "description": "电源 / 去耦",
+        "clock": false
+      },
+      {
+        "number": "52",
+        "name": "P2.00",
+        "gpio": 64,
+        "ain": null,
+        "extra": "SPIM00.DCX / UARTE00.RXD",
+        "description": "通用 GPIO",
+        "clock": false
+      }
+    ]
+  }
+}
