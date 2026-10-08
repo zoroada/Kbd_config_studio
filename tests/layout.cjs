@@ -12,3 +12,18 @@ ctx.iso=vm.runInContext('parseKleLayout([[{w:1.25,h:2,width2:1.5,height2:1,x2:-.
 ctx.upper={w:1.25,h:2,secondary:{w2:1.5,h2:1,x2:0,y2:0}};vm.runInContext('alignUpperSecondary(upper,{secondary:{x2:0}})',ctx);assert.equal(ctx.upper.secondary.x2,-.25);assert.equal(vm.runInContext('alignUpperSecondary({w:1.25,h:2,secondary:{w2:1.5,h2:1,x2:.25,y2:0}},{secondary:{x2:0}}).secondary.x2',ctx),.25);
 ctx.kleSpecials=vm.runInContext('parseKleLayout([[{w:1.25,width2:1.75,stepped:true},"0,0"],[{w:1,x:.25,x2:-.25,width2:1.5,stepped:true},"1,0"],[{w:1.5,h:2,x:.75,y:1,x2:-.75,y2:1,width2:2.25,height2:1},"2,0"]])',ctx);assert.equal(ctx.kleSpecials.keys[0].stepped,true);assert.equal(ctx.kleSpecials.keys[0].secondary.w2,1.75);assert.equal(ctx.kleSpecials.keys[1].secondary.x2,-.25);assert.equal(ctx.kleSpecials.keys[2].secondary.w2,2.25);ctx.specialKeys=ctx.kleSpecials.keys;const specialExport=vm.runInContext('exportKle(specialKeys)',ctx);assert.equal(specialExport[0][0].stepped,true);assert.equal(specialExport[0][0].width2,1.75);assert.equal(specialExport[2][0].x2,-.75);assert.equal(specialExport[2][0].height2,1);
 ctx.splitKeys=[{id:'splitA',row:0,col:0,x:0,y:0,w:7,h:1,r:0,rx:0,ry:0,code:'KC_SPC',tail:'',label:'0,0',splitKey:true,splitPoints:[{row:3,col:14,code:'KC_SPC'}],secondary:{}}];vm.runInContext('layoutKeys=splitKeys;syncLayout()',ctx);assert.equal(ctx.gridCodes['0,0'],'KC_SPC');assert.equal(ctx.gridCodes['3,14'],'KC_SPC');const splitExport=vm.runInContext('layoutDefinition().keymap',ctx);assert.equal(splitExport.length,2);assert.equal(splitExport[0][1],'0,0');assert.equal(splitExport[1][1],'3,14');assert.equal(splitExport[0][0].w,splitExport[1][0].w);assert.equal(vm.runInContext('layoutProblems(3,15).length',ctx),1);vm.runInContext('layoutKeys[0].splitPoints[0].row=1;layoutKeys[0].splitPoints[0].col=1',ctx);assert.equal(vm.runInContext('layoutProblems(3,15).length',ctx),0);console.log('KLE widths, heights, offsets, rotations, legends, stepped-key outlines, matrix labels, editable Vial output and point validation passed');
+ctx.alternatives=vm.runInContext('parseKleLayout([["0,0",{x:1},"0,0"]])',ctx).keys;
+vm.runInContext('layoutKeys=alternatives;layoutLabels=null;syncLayout()',ctx);
+const optionExport=vm.runInContext('layoutDefinition()',ctx);
+assert.equal(optionExport.keymap[0][1],'0,0\n\n\n0,0');
+assert.equal(optionExport.keymap[1][1],'0,0\n\n\n0,1');
+assert.equal(optionExport.labels[0].length,3);
+assert.equal(vm.runInContext('splitPositions(layoutKeys).get(layoutKeys[1].id).variant',ctx),1);
+ctx.importedOptions=vm.runInContext('parseKleLayout({layouts:layoutDefinition()})',ctx);
+assert.equal(ctx.importedOptions.keys[1].tail,'\n\n\n0,1');
+vm.runInContext('layoutKeys[1].splitGroup=2;layoutKeys[1].splitVariant=3',ctx);
+const manuallySet=vm.runInContext('layoutDefinition()',ctx);
+assert.equal(manuallySet.keymap[1][1],'0,0\n\n\n2,3');
+assert.equal(manuallySet.labels[2].length,5);
+vm.runInContext('layoutKeys[0].splitGroup=0;layoutKeys[0].splitVariant=0;layoutKeys[1].splitGroup=0;layoutKeys[1].splitVariant=0',ctx);
+assert.match(vm.runInContext('layoutProblems(1,1)[0].text',ctx),/重复/);

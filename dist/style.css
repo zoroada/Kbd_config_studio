@@ -123,10 +123,13 @@ main{max-width:2280px}.workspace{grid-template-columns:340px minmax(0,1fr) 300px
 .keycap .key-secondary-face{position:absolute;box-sizing:border-box;border:1.26px solid rgba(0,0,0,.1);border-radius:3.78px;background:#fbfcf9;pointer-events:none;z-index:3}
 .keycap .key-face-bridge{position:absolute;box-sizing:border-box;border-radius:2.5px;background:#fbfcf9;pointer-events:none;z-index:4}
 .keycap .key-content{position:absolute;inset:3.78px 7.56px 11.33px;overflow:hidden;pointer-events:none;z-index:5}
+.key-option-position{position:absolute;right:2px;bottom:1px;color:#314039;font:600 12px/1.1 Menlo,monospace;white-space:nowrap;pointer-events:none}
+.keycap.has-split-option .key-code{right:auto;left:3px}
 .keycap.selected::before,.keycap.selected .key-secondary{border-color:#e53935!important}
 .keycap:focus-visible{outline:none!important}
 /* Three-column key inspector: matrix assignment, cap geometry, and split switches. */
 .key-inspector{grid-template-columns:minmax(300px,.8fr) minmax(500px,1.6fr) minmax(240px,.8fr);justify-items:stretch;align-items:start;gap:14px;text-align:left}
+.key-inspector.no-split-position{grid-template-columns:minmax(300px,.8fr) minmax(500px,1.6fr)}
 .key-inspector .detail-kicker,.key-inspector h3{grid-column:1/-1}
 .key-inspector .detail-kicker{justify-self:center}.key-inspector h3{justify-self:center;margin-bottom:2px}
 .inspector-group{min-width:0;padding:14px;border:1px solid #e0e7dc;border-radius:9px;background:#fff}
