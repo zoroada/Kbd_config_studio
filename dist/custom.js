@@ -1,20 +1,20 @@
 let board40=null,hardwareTemplates=null,customReady=false,customSnapshot='',gridCodes={},kleLayout=null,uidByName=Object.create(null),muxChannels={};
-$('customForm').innerHTML=`<div class="step" style="margin-top:25px">01 / 键盘与主控</div>
+$('customForm').innerHTML=`<div id="chipSettings"><div class="step">01 / 芯片与引脚</div>
 <label>键盘名称（仅英文字母和数字）<input id="customName" value="MyKeyboard" maxlength="48" pattern="[A-Za-z0-9]+"></label>
 <label>主控芯片<select id="chip"><option value="nrf54lm20a">nRF54LM20A</option><option value="nrf52833">nRF52833</option><option value="nrf52840">nRF52840</option></select></label>
 <label>芯片封装<select id="packageSelect"></select></label>
-<label>键盘类型<select id="keyboardType"><option value="mechanical">机械键盘</option><option value="ec">静电容键盘</option></select></label>
-<div id="mechanicalFields"><div class="pair"><label>扫描方式<select id="scan"><option value="direct">GPIO 行列扫描</option><option value="hc595">74HC595 扫描</option></select></label><label>扫描电平<select id="polarity"><option value="high">高电平 / 下拉</option><option value="low">低电平 / 上拉</option></select></label></div></div>
-<div class="pair"><label>ROW 行数<input id="rows" type="number" value="4" min="1" max="16"></label><label>COL 列数<input id="cols" type="number" value="12" min="1" max="32"></label></div>
-<button id="resize" class="secondary">更新 ROW / COL 数量</button><p id="matrixRange" class="muted"></p>
 <label>低频时钟<select id="lfclock"><option value="rc">内部 RC</option><option value="xtal">外部 32.768 kHz 晶振</option></select></label>
 <details id="pinFormDetails"><summary>引脚分配表（与芯片图同步）</summary><div id="customPins"></div></details>
-<div id="columnMapping"></div>
 <div class="pair"><label>USB PID<input id="customPid" value="0x0040"></label><label>Vial 层数<input id="customLayers" type="number" value="12" min="1" max="32"></label></div>
 <label><span id="batteryLabel">电量 ADC</span><select id="battery"></select></label>
 <label>Caps Lock 指示灯<select id="statusPin"></select></label>
-<details id="ecSettings" hidden><summary>静电容参数</summary><label>ADC 增益<select id="ecGain"><option value="NRF_SAADC_GAIN1">1 倍</option><option value="NRF_SAADC_GAIN2">2 倍</option></select></label></details>
-<details><summary>导入 KLE 布局</summary><textarea id="kle" placeholder='[["Q","W","E"],["A","S","D"]]' aria-label="KLE 布局 JSON"></textarea><button id="importKle" class="secondary">使用此布局</button><p class="muted">按每行按键顺序分配逻辑坐标，保留宽度和偏移。</p></details>`;
+<details id="ecSettings" hidden><summary>静电容参数</summary><label>ADC 增益<select id="ecGain"><option value="NRF_SAADC_GAIN1">1 倍</option><option value="NRF_SAADC_GAIN2">2 倍</option></select></details></div>
+<div id="matrixSettings"><div class="step matrix-step">02 / 矩阵设置</div>
+<label>键盘类型<select id="keyboardType"><option value="mechanical">机械键盘</option><option value="ec">静电容键盘</option></select></label>
+<div id="mechanicalFields"><div class="pair"><label>扫描方式<select id="scan"><option value="direct">GPIO 行列扫描</option><option value="hc595">74HC595 扫描</option></select></label><label>扫描电平<select id="polarity"><option value="high">高电平 / 下拉</option><option value="low">低电平 / 上拉</option></select></label></div></div>
+<div class="pair"><label>ROW 行数<input id="rows" type="number" value="4" min="1" max="16"></label><label>COL 列数<input id="cols" type="number" value="12" min="1" max="32"></label></div>
+<button id="resize" class="secondary">更新 ROW / COL 数量</button><p id="matrixRange" class="muted"></p><div id="columnMapping"></div>
+<details><summary>导入 KLE 布局</summary><textarea id="kle" placeholder='[["Q","W","E"],["A","S","D"]]' aria-label="KLE 布局 JSON"></textarea><button id="importKle" class="secondary">使用此布局</button><p class="muted">按每行按键顺序分配逻辑坐标，保留宽度和偏移。</p></details></div>`;
 function pinOptions(optional=false,analogOnly=false){const list=typeof chipPins==='function'?chipPins():[];return(optional?'<option value="">不启用</option>':'<option value="">请选择</option>')+list.filter(p=>p.gpio!==null&&(!analogOnly||p.ain!==null)).map(p=>`<option value="${p.gpio}">${p.name}${p.ain!==null?' · AIN'+p.ain:''}</option>`).join('')}
 function selectedPins(){return [...$('customPins').querySelectorAll('select')].map(e=>[e.id,e.value])}
 function customState(){return JSON.stringify([['customName','chip','packageSelect','keyboardType','scan','polarity','rows','cols','customPid','customLayers','battery','statusPin','lfclock','ecGain'].map(id=>$(id).value),selectedPins(),gridCodes,kleLayout,muxChannels,typeof lightingState==='function'?lightingState():null])}

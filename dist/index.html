@@ -1,1 +1,58 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ZoroKB · 键盘配置工坊</title><link rel="stylesheet" href="style.css"><body><header><a class="brand" href="./">⌘ <b>ZoroKB</b><span>配置工坊</span></a><div class="header-intro"><div class="eyebrow">从你的下一把键盘开始</div><h1>让配置，<em>触手可及。</em></h1><p>定义布局，选择主控，分配每一个引脚。为你的键盘生成完整配置。</p></div><span class="tag">NRF KEYBOARD STUDIO</span></header><main><div class="workspace"><aside><input id="mode" type="hidden" value="custom"><div id="customForm"></div><div id="templateForm" hidden><div class="step">01 / 基础配置</div><label>键盘模板<select id="template"></select></label><p id="templateInfo" class="muted"></p><label>新键盘名称<input id="name" placeholder="MyKeyboard"></label><label>USB 产品名称<input id="product"></label><div class="pair"><label>USB PID<input id="pid"></label><label>动态层数<input id="layers" type="number" min="1" max="32"></label></div><div id="pins"></div></div><div class="note" id="formNote">填写键盘名称、矩阵和引脚后生成文件。P1.01 会自动转换为固件使用的编号 33。</div><button id="apply">生成配置文件 ↗</button><button class="secondary" id="reset">重新载入模板</button></aside><section class="editor"><div id="pinoutPanel" class="pinout-panel"></div><div class="editorHead"><div><div class="step">02 / 文件工作台</div><h2>每一处细节，都由你定义。</h2></div><span id="count" class="badge"></span></div><div id="layout" class="layout"></div><div class="fileArea"><nav id="files"></nav><div class="code"><div class="codeHead"><span id="path"></span><button class="textBtn" id="single">下载此文件 ↓</button></div><textarea id="source" spellcheck="false" aria-label="文件内容编辑器"></textarea></div></div><div class="bottom"><div><b>完整配置包</b><p>保留目录结构 · UTF-8 · 本地生成</p></div><button id="download">下载 ZIP 配置包 ↓</button></div><p id="status" role="status"></p></section><aside id="extensions" class="extensions"><div class="step">02 / 扩展设置</div><h2>灯光与其他选项</h2><div id="lightingSettings"></div><div id="otherSettings"></div></aside></div><footer>将 ZIP 解压至固件项目根目录，再使用新板名构建。Vial 定义头文件由 keyboard.cmake 在构建时生成。<br>参考 <a href="https://github.com/Zoroada-xu/nrfkbd_server" target="_blank" rel="noopener">nrfkbd_server</a> · 模板来自当前 keyboard / boards/zorokb</footer></main><script src="app.js"></script><script src="custom.js"></script><script src="pinout.js"></script><script src="layout-editor.js"></script><script src="lighting.js"></script></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZoroKB · 键盘配置工坊</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<header>
+  <a class="brand" href="./">⌘ <b>ZoroKB</b><span>配置工坊</span></a>
+  <div class="header-intro"><div class="eyebrow">从你的下一把键盘开始</div><h1>让配置，<em>触手可及。</em></h1><p>定义布局，选择主控，分配每一个引脚。为你的键盘生成完整配置。</p></div>
+  <span class="tag">NRF KEYBOARD STUDIO</span>
+</header>
+<main>
+  <nav id="stepNav" class="step-nav" role="tablist" aria-label="配置步骤">
+    <button id="stepTab-chip" class="step-tab active" type="button" role="tab" aria-selected="true" aria-controls="page-chip" data-page="chip"><span>01</span> 芯片</button>
+    <button id="stepTab-matrix" class="step-tab" type="button" role="tab" aria-selected="false" aria-controls="page-matrix" data-page="matrix" tabindex="-1"><span>02</span> 矩阵设置</button>
+    <button id="stepTab-download" class="step-tab" type="button" role="tab" aria-selected="false" aria-controls="page-download" data-page="download" tabindex="-1"><span>03</span> 配置下载</button>
+  </nav>
+  <p id="status" class="wizard-status" role="status" aria-live="polite"></p>
+  <div class="wizard-pages">
+    <section id="page-chip" class="wizard-page" role="tabpanel" aria-labelledby="stepTab-chip" data-panel="chip">
+      <div class="workspace chip-workspace">
+        <aside class="chip-config">
+          <input id="mode" type="hidden" value="custom">
+          <div id="customForm"></div>
+          <div id="templateForm" hidden><div class="step">01 / 基础配置</div><label>键盘模板<select id="template"></select></label><p id="templateInfo" class="muted"></p><label>新键盘名称<input id="name" placeholder="MyKeyboard"></label><label>USB 产品名称<input id="product"></label><div class="pair"><label>USB PID<input id="pid"></label><label>动态层数<input id="layers" type="number" min="1" max="32"></label></div><div id="pins"></div></div>
+          <div class="note" id="formNote">填写键盘名称、矩阵和引脚后生成文件。P1.01 会自动转换为固件使用的编号 33。</div>
+          <button class="secondary" id="reset">重置自定义配置</button>
+        </aside>
+        <section class="editor pinout-editor"><div id="pinoutPanel" class="pinout-panel"></div></section>
+        <aside id="extensions" class="extensions"><div class="step">01 / 引脚与扩展</div><h2>灯光与其他选项</h2><div id="lightingSettings"></div><div id="otherSettings"></div></aside>
+      </div>
+    </section>
+    <section id="page-matrix" class="wizard-page" role="tabpanel" aria-labelledby="stepTab-matrix" data-panel="matrix" hidden>
+      <div class="workspace matrix-workspace">
+        <aside class="matrix-config"><div id="matrixSettings"></div></aside>
+        <section class="editor matrix-editor"><div class="editorHead"><div><div class="step">02 / 键盘布局</div><h2>调整矩阵与键帽位置。</h2></div></div><div id="layout" class="layout"></div></section>
+      </div>
+    </section>
+    <section id="page-download" class="wizard-page" role="tabpanel" aria-labelledby="stepTab-download" data-panel="download" hidden>
+      <section class="editor download-editor">
+        <div class="editorHead"><div><div class="step">03 / 配置下载</div><h2>生成并检查配置文件。</h2></div><span id="count" class="badge">待生成</span></div>
+        <button id="apply" class="generate-button">生成／更新配置文件 ↗</button>
+        <div class="fileArea"><nav id="files" aria-label="生成的文件"></nav><div class="code"><div class="codeHead"><span id="path">填写参数后生成文件</span><button class="textBtn" id="single">下载此文件 ↓</button></div><textarea id="source" spellcheck="false" aria-label="文件内容编辑器"></textarea></div></div>
+        <div class="bottom"><div><b>完整配置包</b><p>保留目录结构 · UTF-8 · 本地生成</p></div><button id="download">下载 ZIP 配置包 ↓</button></div>
+      </section>
+    </section>
+  </div>
+  <footer>将 ZIP 解压至固件项目根目录，再使用新板名构建。Vial 定义头文件由 keyboard.cmake 在构建时生成。<br>参考 <a href="https://github.com/Zoroada-xu/nrfkbd_server" target="_blank" rel="noopener">nrfkbd_server</a> · 模板来自当前 keyboard / boards/zorokb</footer>
+</main>
+<script src="app.js"></script>
+<script src="custom.js"></script>
+<script src="pinout.js"></script>
+<script src="layout-editor.js"></script>
+<script src="lighting.js"></script>
+<script src="wizard.js"></script>
+</body>
+</html>
