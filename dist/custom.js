@@ -13,8 +13,7 @@ $('customForm').innerHTML=`<div id="chipSettings"><div class="step">02 / 芯片�
 <details id="ecSettings" hidden><summary>静电容参数</summary><label>ADC 增益<select id="ecGain"><option value="NRF_SAADC_GAIN1">1 倍</option><option value="NRF_SAADC_GAIN2">2 倍</option></select></details></div>
 <div id="matrixSettings"><div class="step matrix-step">01 / 矩阵设置</div>
 <div class="pair"><label>ROW 行数<input id="rows" type="number" value="4" min="1" max="16"></label><label>COL 列数<input id="cols" type="number" value="12" min="1" max="32"></label></div>
-<button id="resize" class="secondary">更新 ROW / COL 数量</button><p id="matrixRange" class="muted"></p><div id="columnMapping"></div>
-<details><summary>导入 KLE 布局</summary><textarea id="kle" placeholder='[["Q","W","E"],["A","S","D"]]' aria-label="KLE 布局 JSON"></textarea><button id="importKle" class="secondary">使用此布局</button><p class="muted">按每行按键顺序分配逻辑坐标，保留宽度和偏移。</p></details></div>`;
+<button id="resize" class="secondary">更新 ROW / COL 数量</button><p id="matrixRange" class="muted"></p><div id="columnMapping"></div></div>`;
 function pinOptions(optional=false,analogOnly=false){const list=typeof chipPins==='function'?chipPins():[];return(optional?'<option value="">不启用</option>':'<option value="">请选择</option>')+list.filter(p=>p.gpio!==null&&(!analogOnly||p.ain!==null)).map(p=>`<option value="${p.gpio}">${p.name}${p.ain!==null?' · AIN'+p.ain:''}</option>`).join('')}
 function selectedPins(){return [...$('customPins').querySelectorAll('select')].map(e=>[e.id,e.value])}
 function customState(){return JSON.stringify([['customName','chip','packageSelect','keyboardType','scan','polarity','rows','cols','customPid','customLayers','battery','statusPin','lfclock','ecGain'].map(id=>$(id).value),selectedPins(),gridCodes,kleLayout,muxChannels,typeof lightingState==='function'?lightingState():null])}
