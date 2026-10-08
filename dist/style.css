@@ -110,7 +110,8 @@ main{max-width:2280px}.workspace{grid-template-columns:340px minmax(0,1fr) 300px
 /* KLE keycap geometry: dark outer shell, inset top face, and a deeper lower lip. */
 .keycap{border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;overflow:visible!important}
 .keycap::before{content:"";position:absolute;inset:0;box-sizing:border-box;border:1.26px solid #536357;border-radius:6.3px;background:#cfd5cd;pointer-events:none;z-index:0}
-.keycap.selected::before{border-color:#4d9351}
+.keycap:hover::before{border-color:#4d9351}
+.keycap.selected::before{border-color:#e53935!important}
 .keycap:hover{background:transparent!important}
 .key-face{inset:3.78px 7.56px 11.33px!important;border:1.26px solid rgba(0,0,0,.1)!important;border-radius:3.78px!important;background:#fbfcf9!important;z-index:2}
 .key-secondary{border:1.26px solid #536357!important;border-radius:6.3px!important;background:#cfd5cd!important;box-sizing:border-box;z-index:1}
