@@ -1,4 +1,4 @@
-const wizardPages=['chip','matrix','download'];
+const wizardPages=['matrix','chip','download'];
 document.querySelector('.matrix-config').append($('matrixSettings'));
 function showWizardPage(name,{focus=false}={}){
   if(!wizardPages.includes(name))return;

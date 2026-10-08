@@ -12,13 +12,13 @@
 </header>
 <main>
   <nav id="stepNav" class="step-nav" role="tablist" aria-label="配置步骤">
-    <button id="stepTab-chip" class="step-tab active" type="button" role="tab" aria-selected="true" aria-controls="page-chip" data-page="chip"><span>01</span> 芯片</button>
-    <button id="stepTab-matrix" class="step-tab" type="button" role="tab" aria-selected="false" aria-controls="page-matrix" data-page="matrix" tabindex="-1"><span>02</span> 矩阵设置</button>
+    <button id="stepTab-matrix" class="step-tab active" type="button" role="tab" aria-selected="true" aria-controls="page-matrix" data-page="matrix"><span>01</span> 矩阵设置</button>
+    <button id="stepTab-chip" class="step-tab" type="button" role="tab" aria-selected="false" aria-controls="page-chip" data-page="chip" tabindex="-1"><span>02</span> 芯片</button>
     <button id="stepTab-download" class="step-tab" type="button" role="tab" aria-selected="false" aria-controls="page-download" data-page="download" tabindex="-1"><span>03</span> 配置下载</button>
   </nav>
   <p id="status" class="wizard-status" role="status" aria-live="polite"></p>
   <div class="wizard-pages">
-    <section id="page-chip" class="wizard-page" role="tabpanel" aria-labelledby="stepTab-chip" data-panel="chip">
+    <section id="page-chip" class="wizard-page" role="tabpanel" aria-labelledby="stepTab-chip" data-panel="chip" hidden>
       <div class="workspace chip-workspace">
         <aside class="chip-config">
           <input id="mode" type="hidden" value="custom">
@@ -28,13 +28,13 @@
           <button class="secondary" id="reset">重置自定义配置</button>
         </aside>
         <section class="editor pinout-editor"><div id="pinoutPanel" class="pinout-panel"></div></section>
-        <aside id="extensions" class="extensions"><div class="step">01 / 引脚与扩展</div><h2>灯光与其他选项</h2><div id="lightingSettings"></div><div id="otherSettings"></div></aside>
+        <aside id="extensions" class="extensions"><div class="step">02 / 引脚与扩展</div><h2>灯光与其他选项</h2><div id="lightingSettings"></div><div id="otherSettings"></div></aside>
       </div>
     </section>
-    <section id="page-matrix" class="wizard-page" role="tabpanel" aria-labelledby="stepTab-matrix" data-panel="matrix" hidden>
+    <section id="page-matrix" class="wizard-page" role="tabpanel" aria-labelledby="stepTab-matrix" data-panel="matrix">
       <div class="workspace matrix-workspace">
         <aside class="matrix-config"><div id="matrixSettings"></div></aside>
-        <section class="editor matrix-editor"><div class="editorHead"><div><div class="step">02 / 键盘布局</div><h2>调整矩阵与键帽位置。</h2></div></div><div id="layout" class="layout"></div></section>
+        <section class="editor matrix-editor"><div class="editorHead"><div><div class="step">01 / 键盘布局</div><h2>调整矩阵与键帽位置。</h2></div></div><div id="layout" class="layout"></div></section>
       </div>
     </section>
     <section id="page-download" class="wizard-page" role="tabpanel" aria-labelledby="stepTab-download" data-panel="download" hidden>
