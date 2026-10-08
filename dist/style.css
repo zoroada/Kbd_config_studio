@@ -124,3 +124,27 @@ main{max-width:2280px}.workspace{grid-template-columns:340px minmax(0,1fr) 300px
 .keycap .key-face-bridge{position:absolute;box-sizing:border-box;border-radius:2.5px;background:#fbfcf9;pointer-events:none;z-index:4}
 .keycap .key-content{position:absolute;inset:3.78px 7.56px 11.33px;overflow:hidden;pointer-events:none;z-index:5}
 .keycap.selected::before,.keycap.selected .key-secondary{border-color:#e53935!important}
+/* Three-column key inspector: matrix assignment, cap geometry, and split switches. */
+.key-inspector{grid-template-columns:minmax(170px,.9fr) minmax(280px,1.6fr) minmax(210px,1fr);justify-items:stretch;align-items:start;gap:14px;text-align:left}
+.key-inspector .detail-kicker,.key-inspector h3{grid-column:1/-1}
+.key-inspector .detail-kicker{justify-self:center}.key-inspector h3{justify-self:center;margin-bottom:2px}
+.inspector-group{min-width:0;padding:14px;border:1px solid #e0e7dc;border-radius:9px;background:#fff}
+.inspector-group h4{margin:0 0 10px;font-size:12px;color:#60776a;letter-spacing:.04em}
+.key-inspector .key-property{display:block;min-width:0;width:100%;margin:0 0 10px;text-align:left}
+.key-inspector .key-property input{width:100%;margin-top:5px;padding:8px 10px;font-size:13px;min-height:38px}
+.key-inspector .inspector-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.key-inspector .key-legend-field{grid-column:1/-1}
+.key-inspector .inspector-shape .key-secondary-toggle{justify-self:start;justify-content:flex-start;margin:2px 0 10px}
+.key-inspector .key-reflow{justify-self:start;justify-content:flex-start;margin:4px 0 0}
+.key-inspector .inspector-secondary{display:grid;gap:0}
+.key-inspector .split-key-fields[hidden]{display:none!important}
+.key-inspector .split-key-fields p{margin:0 0 10px;color:#7d8d81;font-size:11px;line-height:1.6}
+.split-points{display:grid;gap:8px}
+.split-point-row{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:6px;align-items:center}
+.split-point-row input{min-width:0;width:100%;margin:0;padding:8px;border:1px solid #dce3da;border-radius:7px;background:#fafbf8;color:#263d33;font:12px Menlo,monospace}
+.split-point-row .split-code{font-family:inherit;font-weight:600}
+.split-point-row .split-remove{width:32px;height:34px;margin:0;padding:0;background:#f8eeec;color:#b7554d;font-size:19px;line-height:1}
+.key-inspector .split-add{width:auto;margin-top:10px;padding:8px 12px}
+.key-split-points{position:absolute;left:10px;right:auto;bottom:4px;max-width:calc(100% - 20px);overflow:hidden;color:#708276;font:9px/1.2 Menlo,monospace;text-align:left;white-space:nowrap;text-overflow:ellipsis}
+@media(max-width:1050px){.key-inspector{grid-template-columns:minmax(150px,.85fr) minmax(250px,1.4fr)}.inspector-split{grid-column:1/-1}}
+@media(max-width:650px){.key-inspector{grid-template-columns:minmax(0,1fr);gap:10px}.inspector-split{grid-column:auto}.key-inspector .detail-kicker,.key-inspector h3{grid-column:1}.inspector-group{padding:12px}}
