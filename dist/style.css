@@ -116,3 +116,11 @@ main{max-width:2280px}.workspace{grid-template-columns:340px minmax(0,1fr) 300px
 .key-face{inset:3.78px 7.56px 11.33px!important;border:1.26px solid rgba(0,0,0,.1)!important;border-radius:3.78px!important;background:#fbfcf9!important;z-index:2}
 .key-secondary{border:1.26px solid #536357!important;border-radius:6.3px!important;background:#cfd5cd!important;box-sizing:border-box;z-index:1}
 .key-secondary-face{position:absolute;inset:3.78px 7.56px 11.33px;border:1.26px solid rgba(0,0,0,.1);border-radius:3.78px;background:#fbfcf9;pointer-events:none;z-index:3}
+/* KLE's two-rectangle key construction: mask the shared shell and top seams. */
+.keycap .key-secondary{z-index:1}
+.keycap .key-shell-bridge{position:absolute;box-sizing:border-box;border-radius:4px;background:#cfd5cd;pointer-events:none;z-index:1}
+.keycap .key-face{z-index:2}
+.keycap .key-secondary-face{position:absolute;box-sizing:border-box;border:1.26px solid rgba(0,0,0,.1);border-radius:3.78px;background:#fbfcf9;pointer-events:none;z-index:3}
+.keycap .key-face-bridge{position:absolute;box-sizing:border-box;border-radius:2.5px;background:#fbfcf9;pointer-events:none;z-index:4}
+.keycap .key-content{position:absolute;inset:3.78px 7.56px 11.33px;overflow:hidden;pointer-events:none;z-index:5}
+.keycap.selected::before,.keycap.selected .key-secondary{border-color:#e53935!important}
