@@ -80,3 +80,14 @@ node tests/generator.cjs
 非 AIN GPIO 不显示 BAT_ADC、EC_ADC，分配和生成阶段均再次校验 ADC 能力。
 
 KLE 验证：`node tests/layout.cjs`。
+
+## RGB 与右侧扩展栏
+
+右侧集中显示 RGB、USB PID、Vial 层数、电量 ADC、Caps Lock 灯、静电容增益与 KLE 导入。
+RGB 支持 WS2812 / WS2812B，可选底灯或按键轴灯，数量 1～255、亮度 0～255、开机亮灯状态。
+数据脚 RGB_DATA 和电源脚 RGB_PWR 可通过芯片图分配，也会参与 GPIO 冲突校验。
+PMOS 输出 RGB_M_PWR_PIN（低电平开启），NMOS 输出 RGB_M_PWR_PIN_REVERSE（高电平开启）；直接供电不生成 MOS 宏。
+NRF54 RGB 数据使用 P1 / P3 与 SPIM21，避免与 595 的 SPIM20 重复。
+RGB 启用时生成 keymap_rgb.c 和 ws2812_generated.c，由 CMake 延迟替换 RGB 驱动源，并启用 VialRGB。
+底灯使用 UNDERGLOW 标志，轴灯按 KLE 顺序映射；实际 PCB 灯珠顺序不同可编辑生成映射文件。
+完整 NCS 编译和实际灯光、电源电路尚未验证。
