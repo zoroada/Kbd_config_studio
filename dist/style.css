@@ -16,3 +16,13 @@ aside label,#customForm label{font-size:14px;line-height:1.5;margin-top:18px}asi
 @media(max-width:1300px){.workspace{grid-template-columns:360px minmax(0,1fr)}header{gap:20px}.header-intro h1{font-size:24px}.tag{font-size:10px;letter-spacing:1px}}
 @media(max-width:1000px){header{grid-template-columns:1fr auto;gap:12px}.header-intro{grid-column:1/-1;grid-row:2;text-align:left}.tag{display:block}.workspace{grid-template-columns:1fr}aside{display:block}.pinout-body{grid-template-columns:minmax(0,1fr) 210px}}
 @media(max-width:600px){header{padding:16px 20px}.brand{font-size:22px}.brand span{font-size:12px}.tag{display:none}.header-intro h1{font-size:23px}.header-intro p{font-size:13px}main{padding:18px 14px}aside{padding:22px}.pinout-body{grid-template-columns:1fr}}
+
+/* Intermediate scale: larger than the original, more compact than the expanded layout. */
+main{max-width:1820px;padding:22px 3%}.workspace{grid-template-columns:360px minmax(0,1fr);gap:22px}aside{padding:25px;font-size:14px}#customForm>.step{margin-top:0!important}
+aside label,#customForm label{font-size:13px;margin-top:16px}aside input,aside select{font-size:15px;min-height:44px;padding:10px 10px}aside button{font-size:14px;padding:12px 15px}aside .muted,aside .note{font-size:12px}aside details,aside summary,#pinFormDetails summary{font-size:13px}#customPins select{font-size:13px;min-height:42px}#matrixRange{font-size:12px}.column-map span{font-size:12px}.pinout-panel{padding:24px}.pinout-body{grid-template-columns:minmax(0,1fr) 180px;gap:14px}.pin-details{padding:18px 14px}.editorHead{padding:24px}.header-intro h1{font-size:25px}
+@media(max-width:1300px){.workspace{grid-template-columns:340px minmax(0,1fr)}}
+@media(max-width:1100px){.pinout-body{grid-template-columns:1fr}}
+@media(max-width:1000px){.workspace{grid-template-columns:1fr}.pinout-body{grid-template-columns:minmax(0,1fr) 190px}}
+@media(max-width:600px){main{padding:18px 14px}aside{padding:21px}.pinout-panel{padding:18px}.pinout-body{grid-template-columns:1fr}}
+.pin-svg{width:94%;justify-self:center}
+@media(max-width:600px){.pin-svg{width:100%}}
