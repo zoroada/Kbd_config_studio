@@ -1,48 +1,82 @@
-# ZoroKB 配置工坊
+# ZoroKB 键盘配置工坊
 
-用户自行填写键盘名称、矩阵行列数和 GPIO 引脚，生成 `keyboard/<name>` 与 `boards/zorokb/<name>` 配置目录。
+## 使用流程
 
-## 本地运行
+填写键盘名称（仅英文字母和数字），选择主控及封装，选择机械或静电容键盘。
+机械键盘选择 GPIO / 74HC595 扫描及高低电平；设置 ROW、COL 数量，再在芯片图上分配引脚。
+5 行对应 ROW0～ROW4，不产生 ROW5。引脚始终保留原 GPIO 名称，分配功能直接显示在图上。
 
-在此目录执行 `python3 -m http.server 8765 --directory dist`，打开 http://localhost:8765/ 。无需安装前端依赖。
+## 六种封装
 
-## 功能
+| 主控 | 封装 |
+| --- | --- |
+| nRF54LM20A | QFN52 QGAA、CSP61 CAAA、CSP98 PAAA |
+| nRF52833 | aQFN73 QIAA、QFN40 QDAA |
+| nRF52840 | aQFN73 QIAA |
 
-- 自定义 nRF52833 QIAA / nRF52840 QIAA / nRF54LM20A QGAA 键盘。
-- CubeMX 风格芯片引脚图：nRF52 为真实 aQFN73 球位，nRF54LM20A 为 QFN52 顶视图。
-- 点击引脚分配矩阵、Caps Lock 灯与 ADC；区分可用、已分配、时钟、专用及冲突。
-- 外部低频晶振 GPIO 自动预留；切换内部 RC 可释放。
-- 普通 GPIO 行列矩阵、74HC595 列扫描；HC595 驱动最多 8 行，目前仅支持 nRF52。
-- P0/P1/P2 引脚选择，自动转为 Nordic 整数编号，校验重复与 ADC 冲突。
-- 自定义默认第 0 层键位、动态层数、USB PID、Caps Lock 灯、ADC 通道。
-- 导入完整二维 KLE JSON，按每行按键顺序分配矩阵坐标，保留属性对象。
-- 48 个已有键盘示例，源码编辑、单文件下载与 ZIP 导出。
+数据基于 Nordic 官方产品规格，不将 GPIO 编号当作物理管脚/球位编号。
+CSP 显示真实二维球位；aQFN73 显示实际交错外围球位；QFN 显示四边管脚。
 
-## 输出与构建
+## 扫描配置
 
-ZIP 解压到现有固件项目根目录，执行 `python3 build.py <name>`。
-`vial_generated_keyboard_definition.h` 由项目的 `python/vial_generate_definition.py` 在构建期间自动生成，不打包过期头文件。
+- GPIO 机械：ROW0～ROW(N-1)、COL0～COL(M-1)，低电平生成 ROW_IN。
+- 595 机械：ROW、595_DATA / 595_CLOCK / 595_LATCH；COL 对应移位寄存器输出。
+  高电平使用 HC595D_ENABLE，低电平使用 HC595_ONLY_ENABLE。驱动最多 8 行。
+  NRF54 使用 SPIM20，DATA / CLOCK 限定为 P1 或 P3；随包生成 matrix_595.c。
+  keyboard.cmake 延迟替换项目原矩阵源，保留其他驱动，原项目文件不被网页修改。
+- 静电容：ROW、DISCHARGE、EC_ADC、MUX_SEL0～2、MUX_EN0…。
+  COL 对应模拟多路器通道，每组 8 通道，可调整顺序；生成通道大小和映射数组。
+  EC_ADC 只能选择支持 AIN 的管脚，并生成 ANALOG_ADC_PIN / ANALOG_NUM_PIN。
+  触发/校准参数继承 Soap40EC；NRF54 采样时间采用 Zero65 示例的数值 39。
+  持久化存储大小为 9 + 2 × ROW × COL，与项目 PACKED 结构一致。
 
-板级分区和构建设置分别基于本地 CT40、Zoro64 与 lm20a 示例。自定义模式仅支持普通机械矩阵与 HC595，电容、分体、RGB 等专用配置通过示例模式修改。KLE 的逻辑接线按行顺序分配，可进一步编辑生成的布局文件。
+电量 BAT_ADC 与扫描 EC_ADC 分别配置，重复 GPIO 和外部晶振占用会阻止导出。
 
-此网页生成配置包，不运行 Nordic/Zephyr 编译服务。生成内容已验证文件结构、引脚校验、JSON 与 ZIP CRC；尚未进行完整固件编译和实板验证。
+## 输出
 
-参考服务：https://github.com/Zoroada-xu/nrfkbd_server 。其旧版文件生成流程已适配当前项目，不直接复用旧版 Makefile 编译接口。
-
-## NRF54 构建
-
-nRF54LM20A 配置包保留 cpuapp、cpuflpr 和非安全域板级定义。键盘固件使用应用核，目标为 `<name>/nrf54lm20a/cpuapp`，例如：
+ZIP 包含 keyboard/<name> 和 boards/zorokb/<name>。
+Vial 定义头文件由原项目 python/vial_generate_definition.py 在构建时生成。
+NRF54 保留 cpuapp、cpuflpr 和非安全域 board 依赖；键盘应用目标：
 
 ```sh
 west build -b MyKeyboard/nrf54lm20a/cpuapp -- -DBOARD_ROOT=.
 ```
 
-新增的是 nRF54LM20A QGAA（QFN52）支持；nRF54L15、LM20B、不同 CSP 封装未混用其引脚图。
+NRF52 使用对应新板名，例如 `python3 build.py MyKeyboard`。
 
-## 引脚数据来源
+网页只生成配置，不运行 NCS 编译。生成的 595 驱动面向项目使用的当前 nrfx 接口；
+完整 NCS 构建、SDK版本适配及实板验证仍需在开发环境中完成。
 
-- nRF54LM20A QFN52：https://docs.nordicsemi.com/r/bundle/ps_nrf54lm20a/page/chapters/pin.html-qfn52
-- nRF52833 QIAA：https://docs.nordicsemi.com/r/bundle/ps_nrf52833/page/pin.html
-- nRF52840 QIAA：https://docs.nordicsemi.com/r/bundle/ps_nrf52840/page/pin.html
+## 本地运行与验证
 
-物理封装位置与 GPIO 编号分别保存，不以 GPIO 数字冒充物理脚号。
+```sh
+python3 -m http.server 8765 --directory dist
+node tests/generator.cjs
+```
+
+生成器测试覆盖六种封装 × 五种扫描组合（30 组），检查物理管脚、ADC、名称限制、
+静电容数组/存储大小、595 实例、SoC 标识和手动编辑保存。
+已额外验证 ZIP CRC、生成键位的 C 语法以及 CMake 延迟源替换逻辑；不代表完整固件编译通过。
+
+## 参考
+
+服务流程：https://github.com/Zoroada-xu/nrfkbd_server
+
+官方引脚表：
+- https://docs.nordicsemi.com/r/bundle/ps_nrf54lm20a/page/chapters/pin.html-qfn52
+- https://docs.nordicsemi.com/r/bundle/ps_nrf54lm20a/page/chapters/pin.html-csp61
+- https://docs.nordicsemi.com/r/bundle/ps_nrf54lm20a/page/chapters/pin.html-csp98
+- https://docs.nordicsemi.com/r/bundle/ps_nrf52833/page/pin.html
+- https://docs.nordicsemi.com/r/bundle/ps_nrf52840/page/pin.html
+
+## KLE 可视化编辑
+
+导入完整 KLE 数组、Raw Data 片段或 Vial layouts.keymap。保留键宽、键高、偏移、旋转及第二轮廓。
+标签首行若为 `row,col`，会保留其矩阵坐标；否则按物理行的按键顺序初始化点位。
+点击键帽可编辑宽度、高度、X/Y、ROW/COL 和默认键码，支持撤销与保持本行按键间距。
+修改后的尺寸、位置、点位进入 vial.json；键码按新的矩阵坐标进入 keymap.c。
+越界和重复矩阵点位会阻止生成，Vial 多布局的不同选项坐标例外保留。
+
+非 AIN GPIO 不显示 BAT_ADC、EC_ADC，分配和生成阶段均再次校验 ADC 能力。
+
+KLE 验证：`node tests/layout.cjs`。
