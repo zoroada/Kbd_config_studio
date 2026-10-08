@@ -156,3 +156,21 @@ main{max-width:2280px}.workspace{grid-template-columns:340px minmax(0,1fr) 300px
 .layout-editor-body{container-type:inline-size}
 @container (max-width:1100px){.key-inspector{grid-template-columns:minmax(220px,.8fr) minmax(380px,1.4fr)}.inspector-split{grid-column:1/-1}}
 @container (max-width:700px){.key-inspector{grid-template-columns:minmax(0,1fr);gap:10px}.inspector-split{grid-column:auto}.key-inspector .detail-kicker,.key-inspector h3{grid-column:1}.inspector-group{padding:12px}.inspector-matrix{width:100%}.inspector-matrix .inspector-pair{grid-template-columns:repeat(2,minmax(0,1fr))}.key-inspector .inspector-shape{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* KLE-style compact keycap appearance controls */
+.key-inspector .inspector-shape{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 14px}
+.key-inspector .inspector-shape .inspector-pair{display:contents}
+.key-inspector .inspector-shape .shape-color{grid-column:1/-1;max-width:360px}
+.key-inspector .shape-secondary-value>span,.key-inspector .kle-add-value{display:flex;align-items:center;gap:6px;width:100%;margin-top:5px}
+.key-inspector .shape-secondary-value>span input,.key-inspector .kle-add-value input{min-width:0;flex:1;margin:0}
+.key-inspector .shape-secondary-value i,.key-inspector .kle-add-value b{flex:0 0 auto;color:#718276;font-style:normal;font-weight:500}
+.key-inspector .shape-stepped{grid-column:1/-1;justify-self:start!important;margin:2px 0 8px!important}
+.key-inspector .key-reflow{grid-column:1/-1}
+.keycap{background:var(--key-color,#cfd5cd)}
+.key-secondary{background:var(--key-color,#cfd5cd)}
+@media(max-width:650px){.key-inspector .inspector-shape{grid-template-columns:repeat(2,minmax(0,1fr))}.key-inspector .inspector-shape .shape-color,.key-inspector .inspector-shape h4,.key-inspector .shape-stepped,.key-inspector .key-reflow{grid-column:1/-1}}
+@container (max-width:700px){.key-inspector .inspector-shape{grid-template-columns:repeat(2,minmax(0,1fr))}.key-inspector .inspector-shape .shape-color,.key-inspector .inspector-shape h4,.key-inspector .shape-stepped,.key-inspector .key-reflow{grid-column:1/-1}}
+.keycap::before,.keycap .key-shell-bridge,.keycap .key-secondary{background:var(--key-color,#cfd5cd)}
+.key-inspector .kle-color-control{display:flex;gap:8px;align-items:center;margin-top:6px}
+.key-inspector .kle-color-control input[type=color]{flex:0 0 48px;width:48px;height:38px;margin:0;padding:3px}
+.key-inspector .kle-color-control input[type=text]{flex:1;min-width:0;margin:0}
