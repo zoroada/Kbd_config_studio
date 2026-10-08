@@ -171,5 +171,5 @@ main{max-width:2280px}.workspace{grid-template-columns:340px minmax(0,1fr) 300px
 @media(max-width:650px){.key-inspector .inspector-shape{grid-template-columns:repeat(2,minmax(0,1fr))}.key-inspector .inspector-shape h4,.key-inspector .shape-stepped,.key-inspector .key-reflow{grid-column:1/-1}}
 @container (max-width:700px){.key-inspector .inspector-shape{grid-template-columns:repeat(2,minmax(0,1fr))}.key-inspector .inspector-shape h4,.key-inspector .shape-stepped,.key-inspector .key-reflow{grid-column:1/-1}}
 .keycap::before,.keycap .key-shell-bridge,.keycap .key-secondary{background:var(--key-color,#cfd5cd)}
-.keycap.key-split-alternative .key-face,.keycap.key-split-alternative .key-secondary-face,.keycap.key-split-alternative .key-face-bridge{background:#e7e9e6!important}
+.keycap.key-split-alternative .key-face,.keycap.key-split-alternative .key-secondary-face,.keycap.key-split-alternative .key-face-bridge{background:#c6cdc7!important}
 .key-inspector .split-key-status{grid-column:1/-1;justify-self:center;margin:0 0 3px;color:#69766f;font-size:12px}
