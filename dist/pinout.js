@@ -22,25 +22,22 @@ if(side==='left'||side==='right'){const tx=inside?x+(side==='left'?30:-30):x+(si
 }else{const m=p.number.match(/^([A-Z]+)(\d+)$/);if(roles||adc){let tx=x,ty=y+4,angle=0,anchor='middle';if(side==='top'){ty=y+20;angle=90}else if(side==='bottom'){ty=y-18;angle=-90}else if(side==='left'){tx=x+12;anchor='start'}else{tx=x-12;anchor='end'}add('text',{x:tx,y:ty,transform:`rotate(${angle} ${tx} ${ty})`,'text-anchor':anchor,fill:adc?'#ff8b86':'#dfe9ed','font-size':8,class:'pin-name-label'+(adc?' adc-capable':'')},g,p.name)}if(roles){let tx=x,ty=y-13,angle=0,anchor='middle';if(side==='top')ty=y-13;else if(side==='bottom')ty=y+15;else if(side==='left'){tx=x+12;ty=y+13;anchor='start'}else{tx=x-12;ty=y+13;anchor='end'}add('text',{x:tx,y:ty,transform:`rotate(${angle} ${tx} ${ty})`,'text-anchor':anchor,fill:conflict?'#be5850':'#098c9e','font-size':7,'font-weight':700,class:'pin-role-label'},g,roles)}}
 const action=()=>{selectedPackagePin=p.number;renderPinout()};g.onclick=action;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();action()}}}renderPinDetails();}
 function pinExplanation(pin){
- const facts=[`封装位置 ${pin.number}：芯片外部的实体管脚或焊球位置，接线时应按封装图定位。`];
- if(pin.gpio!==null){
-  const match=/^P(\d+)\.(\d+)$/.exec(pin.name);
-  facts.push(match?`${pin.name} 表示 GPIO 端口 P${match[1]} 的第 ${Number(match[2])} 位；固件使用编号 ${pin.gpio}（${match[1]} × 32 + ${Number(match[2])}）。封装位置与 GPIO 编号不是同一个数字。`:`固件使用 GPIO 编号 ${pin.gpio}；它与封装位置 ${pin.number} 不是同一个数字。`);
-  if(pin.ain!==null)facts.push(`支持模拟输入 AIN${pin.ain}，可用于电量检测或静电容 ADC 功能。`);
-  if(pin.extra&&pin.extra!==pin.name)facts.push(`资料附加标记：${pin.extra}。这些是管脚的复用或专用标记，具体电气要求请核对官方引脚表。`);
-  else facts.push('当前封装数据未列出其他复用标记；分配键盘功能前仍需核对实际电路连接。');
- }else{
-  const fixed={VDD:'电源输入管脚，应连接到芯片要求的供电网络。',VSS:'接地管脚，应连接到地。','N.C.':'未连接管脚，不用于键盘矩阵。',XC1:'晶振连接管脚，不能作为普通 GPIO。',XC2:'晶振连接管脚，不能作为普通 GPIO。',ANT:'射频天线连接管脚，不能作为普通 GPIO。',SWDIO:'调试接口数据管脚，不能作为键盘矩阵 GPIO。',SWDCLK:'调试接口时钟管脚，不能作为键盘矩阵 GPIO。',nRESET:'芯片复位管脚，不能作为普通键盘 GPIO。'};
-  facts.push(fixed[pin.name]||(pin.name.startsWith('DEC')||pin.name==='DCC'?'电源去耦相关管脚，不作为普通 GPIO；外围电路请按官方硬件设计连接。':`这是 ${pin.name} 固定功能管脚，不能分配为键盘矩阵 GPIO；具体连接请查看官方引脚表。`));
+ if(pin.gpio===null){
+  const fixed={VDD:'电源管脚，不可分配。',VSS:'接地管脚，不可分配。','N.C.':'未连接管脚。',XC1:'晶振管脚，不可分配。',XC2:'晶振管脚，不可分配。',ANT:'天线管脚，不可分配。',SWDIO:'调试数据管脚。',SWDCLK:'调试时钟管脚。',nRESET:'复位管脚。'};
+  return [fixed[pin.name]||(pin.name.startsWith('DEC')||pin.name==='DCC'?'电源去耦管脚，不可分配。':'固定功能管脚，不可分配。')];
  }
+ const match=/^P(\d+)\.(\d+)$/.exec(pin.name);
+ const facts=[match?`GPIO 编号 ${pin.gpio}（P${match[1]} 第 ${Number(match[2])} 位）`:`GPIO 编号 ${pin.gpio}`];
+ if(pin.ain!==null)facts.push(`支持 AIN${pin.ain} 模拟输入。`);
+ if(pin.extra&&pin.extra!==pin.name)facts.push(`附加标记：${pin.extra}`);
  return facts;
 }
 function pinRoleExplanation(id){
- if(/^row_\d+$/.test(id))return `ROW${id.slice(4)} 是键盘矩阵第 ${id.slice(4)} 行。将这一行的按键线路接到所选 GPIO，固件结合列信号识别按键位置。`;
- if(/^col_\d+$/.test(id))return `COL${id.slice(4)} 是键盘矩阵第 ${id.slice(4)} 列。将这一列的按键线路接到所选 GPIO，固件结合行信号识别按键位置。`;
- if(/^mux_sel_\d+$/.test(id))return '静电容多路选择器的地址控制线，用来选择当前检测的通道。';
- if(/^mux_en_\d+$/.test(id))return '静电容多路选择器的使能线，用来启用对应的一组通道。';
- return ({ec_discharge:'静电容放电控制线，用于测量前对检测电路放电。',ec_adc:'静电容模拟采样输入，必须使用支持 ADC 的引脚。',hc_data:'74HC595 的串行数据线，将列状态送入移位寄存器。',hc_clock:'74HC595 的移位时钟线，控制串行数据移入。',hc_latch:'74HC595 的锁存线，将已移入的数据更新到输出端。',battery:'电量检测的模拟输入，必须选用带 AIN 通道的引脚。',statusPin:'Caps Lock 指示灯控制引脚。',rgbData:'RGB 灯珠的数据输出引脚，连接灯带或轴灯的数据输入端。',rgbPower:'RGB 电源控制引脚，连接所选 MOS 管的控制端。'})[id]||'将所选功能分配给这个 GPIO；请确认 PCB 上的线路连接与配置一致。';
+ if(/^row_\d+$/.test(id))return `ROW${id.slice(4)}：矩阵第 ${id.slice(4)} 行。`;
+ if(/^col_\d+$/.test(id))return `COL${id.slice(4)}：矩阵第 ${id.slice(4)} 列。`;
+ if(/^mux_sel_\d+$/.test(id))return '静电容通道选择线。';
+ if(/^mux_en_\d+$/.test(id))return '静电容多路选择器使能线。';
+ return ({ec_discharge:'静电容放电控制线。',ec_adc:'静电容 ADC 采样输入。',hc_data:'74HC595 串行数据线。',hc_clock:'74HC595 移位时钟线。',hc_latch:'74HC595 输出锁存线。',battery:'电量检测 ADC 输入。',statusPin:'Caps Lock 指示灯控制。',rgbData:'RGB 灯珠数据输出。',rgbPower:'RGB 电源控制。'})[id]||'将此功能分配到当前 GPIO。';
 }
 function renderPinDetails(){
  const pin=chipPins().find(p=>p.number===selectedPackagePin),panel=$('pinDetails');panel.replaceChildren();
@@ -51,7 +48,7 @@ function renderPinDetails(){
  add('h3','',pin.name);
  const facts=add('div','pin-facts','');for(const line of pinExplanation(pin)){const p=document.createElement('p');p.textContent=line;facts.append(p)}
  add('div','current-role',pin.gpio===null?'固定功能管脚':roles.length?'当前分配：'+roles.map(f=>f.label).join(' / '):'当前未分配');
- if(pin.gpio===null||reserved){add('p','pin-unavailable',reserved?'当前选择了外部低频晶振，此 GPIO 已保留。改为内部 RC 后才能分配键盘功能。':'此管脚没有可用于键盘配置的 GPIO 编号，不能分配 ROW、COL 等功能。');return}
+ if(pin.gpio===null)return;if(reserved){add('p','pin-unavailable','低频晶振占用；选择内部 RC 后可用。');return}
  const label=document.createElement('label');label.textContent='分配功能';const select=document.createElement('select');select.id='pinRole';select.setAttribute('aria-label','引脚分配功能');
  const choices=functionFields().filter(f=>roleAllowed(pin,f));for(const f of choices){const option=document.createElement('option');option.value=f.id;option.textContent=f.label;select.append(option)}
  if(pin.ain!==null){const option=document.createElement('option');option.value='battery';option.textContent='BAT_ADC · AIN'+pin.ain;select.append(option)}

@@ -216,10 +216,11 @@ header>.step-nav{grid-column:2;grid-row:1;width:min(100%,1050px);margin:0 auto;m
 @media(min-width:601px){.pinout-editor .pin-details{margin-top:160px}}
 @media(max-width:600px){.pinout-editor #reset{position:static;width:108px;height:108px;margin:12px 14px 0 auto;padding:12px;font-size:12px}}
 .pin-details .detail-kicker{font-size:13px;line-height:1.5}
-.pin-details h3{font-size:32px;line-height:1.2;margin:14px 0 20px;font-weight:600}
+.pin-details h3{font-size:32px;line-height:1.2;margin:12px 0 14px;font-weight:600}
 .pin-details .pin-facts p,.pin-details .pin-unavailable,.pin-details .pin-role-help{font-size:15px;line-height:1.65;color:#526b60;margin:0 0 12px;overflow-wrap:anywhere}
-.pin-details .pin-facts{padding-bottom:8px;border-bottom:1px solid #dce5dc;margin-bottom:14px}
-.pin-details .current-role{font-size:15px;line-height:1.5;margin:14px 0;color:#167f90;font-weight:600}
+.pin-details .pin-facts p{margin-bottom:6px}
+.pin-details .pin-facts{padding-bottom:6px;border-bottom:1px solid #dce5dc;margin-bottom:10px}
+.pin-details .current-role{font-size:15px;line-height:1.5;margin:10px 0;color:#167f90;font-weight:600}
 .pin-details label{font-size:14px;margin-top:16px}
 .pin-details select{font-size:15px;min-height:46px}
 .pin-details button{font-size:15px;min-height:46px}
