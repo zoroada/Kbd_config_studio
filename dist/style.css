@@ -66,6 +66,8 @@ main{max-width:2280px}.workspace{grid-template-columns:340px minmax(0,1fr) 300px
 .matrix-workspace{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:start;gap:22px}
 .matrix-config{width:auto;padding:22px}
 .matrix-config #matrixSettings{display:block}
+.matrix-config #matrixIdentity{display:grid;gap:10px;margin-top:12px}
+.matrix-config #matrixIdentity label{margin:0}
 .matrix-config #matrixSettings>.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
 .matrix-config #matrixSettings>button{width:100%;margin-top:12px}
 .matrix-config #matrixRange{margin:10px 0 0}
