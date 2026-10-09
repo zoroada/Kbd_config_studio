@@ -87,8 +87,8 @@ function renderPinDetails(){
  if(pin.gpio===null)return;if(reserved){add('p','pin-unavailable','低频晶振占用；选择内部 RC 后可用。');return}
  const label=document.createElement('label');label.textContent='分配功能';const select=document.createElement('select');select.id='pinRole';select.setAttribute('aria-label','引脚分配功能');
  const off=document.createElement('option');off.value='';off.textContent='未启用';select.append(off);
- const choices=functionFields().filter(f=>roleAllowed(pin,f));for(const f of choices){const option=document.createElement('option');option.value=f.id;option.textContent=f.label;select.append(option)}
- if(pin.ain!==null){const option=document.createElement('option');option.value='battery';option.textContent='BAT_ADC · AIN'+pin.ain;select.append(option)}
+ const choices=functionFields().filter(f=>roleAllowed(pin,f));for(const f of choices){const option=document.createElement('option');option.value=f.id;option.textContent=f.label;option.style.color=f.value!==''?'#26332d':'#c44e49';select.append(option)}
+ if(pin.ain!==null){const option=document.createElement('option');option.value='battery';option.textContent='BAT_ADC · AIN'+pin.ain;option.style.color=$('battery').value!==''?'#26332d':'#c44e49';select.append(option)}
  select.value=roles.find(f=>f.id!=='lfclock')?.id||'';label.append(select);panel.append(label);
  add('p','pin-role-help',pinRoleExplanation(select.value));
  select.onchange=()=>{const target=select.value;if((target==='battery'||target==='ec_adc')&&pin.ain===null){message('该引脚不支持 ADC。',true);renderPinout();return}for(const role of pinAssignments().get(pin.gpio)||[]){if(role.id==='battery')$('battery').value='';else if(role.id!=='lfclock')$(role.id).value=''}if(target==='battery')$('battery').value=String(pin.ain);else if(target)$(target).value=String(pin.gpio);renderPinout();message(target?pin.name+' → '+(target==='battery'?'BAT_ADC':$(target).getAttribute('aria-label')||'CAPS_LED'):pin.name+' 已设为未启用')};
