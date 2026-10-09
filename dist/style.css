@@ -50,7 +50,7 @@ main{max-width:2280px}.workspace{grid-template-columns:340px minmax(0,1fr) 300px
 .visual-layout{max-width:100%;margin:0 auto}
 .layout-editor-body{grid-template-columns:minmax(0,1fr) 240px}
 .keyboard-scroll{display:flex;justify-content:flex-start;align-items:flex-start}
-.keyboard-canvas{min-width:0;flex:0 0 auto;margin:auto}
+.keyboard-canvas{min-width:0;flex:0 0 auto;margin:0}
 .key-point{font-size:11px;color:#718075}
 .key-legend{position:absolute;inset:22px 4px 7px;display:flex;align-items:center;justify-content:center;text-align:center;white-space:pre-line;font-size:15px;line-height:1.15;font-weight:600;pointer-events:none;overflow:hidden}
 .key-inspector .key-actions{display:flex;gap:8px}
