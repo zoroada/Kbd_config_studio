@@ -190,3 +190,7 @@ header{min-height:78px;padding:8px 3%}.header-intro h1{font-size:24px;line-heigh
 /* Make the pinout title compact and keep the package next to the chip name. */
 .pinout-panel{padding:14px 22px}.pinout-head h2{display:flex;align-items:baseline;gap:10px;margin:0}.pinout-head h2 span{display:inline;margin:0;font-size:14px}.pin-toolbar{margin-top:4px;min-height:18px;justify-content:flex-end}
 @media(max-width:600px){.pinout-panel{padding:14px}.pinout-head h2 span{font-size:12px}}
+
+/* Further tighten the page header, step tabs, and chip illustration spacing. */
+header{min-height:56px;padding:2px 3%}.header-intro .eyebrow{font-size:10px;line-height:1;margin:0}.header-intro h1{font-size:22px;line-height:1.15;margin:0}.header-intro p{font-size:11px;line-height:1.2;margin:1px 0 0}.step-nav{margin:5px auto;padding:4px;gap:4px}.step-tab{min-height:36px}.step-tab span{width:21px;height:21px}
+@media(max-width:600px){header{min-height:56px;padding:4px 16px}.header-intro h1{font-size:21px}.header-intro p{font-size:10px}.step-nav{margin:5px 0;padding:4px}.step-tab{min-height:38px}}
