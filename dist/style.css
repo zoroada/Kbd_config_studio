@@ -317,3 +317,4 @@ header>.step-nav{grid-column:2;grid-row:1;width:min(100%,1050px);margin:0 auto;m
 .matrix-chip-diagram{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1680px}
 @media(max-width:1200px){.matrix-chip-diagram{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.matrix-chip-diagram{grid-template-columns:1fr}}
+.matrix-chip-pin text{font-size:16px}.matrix-chip-pin.selectable.selected rect{fill:#64c9ce;stroke:#147f88;stroke-width:2.5}.matrix-chip-pin.selectable.selected text{fill:#123d43}
