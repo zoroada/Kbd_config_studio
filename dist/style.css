@@ -303,3 +303,7 @@ header>.step-nav{grid-column:2;grid-row:1;width:min(100%,1050px);margin:0 auto;m
 @media(max-width:600px){.split-group-row{grid-template-columns:1fr 1fr}.split-group-row-title{grid-column:1/-1}}
 #splitGroupSummary{display:block!important;width:100%;min-width:0;box-sizing:border-box}#splitGroupSettings{display:flex!important;width:100%;min-width:0;flex-direction:column;gap:8px;margin-top:10px}.split-group-row{display:grid!important;width:100%;min-width:0;box-sizing:border-box;grid-template-columns:42px minmax(0,1fr) minmax(0,1fr)}.split-group-row label{min-width:0}.split-group-row input{min-width:0}
 @media(max-width:600px){.split-group-row{grid-template-columns:1fr 1fr}.split-group-row-title{grid-column:1/-1}}
+/* Give split-group settings their own right rail beside the layout canvas. */
+.matrix-workspace{grid-template-columns:300px minmax(0,1fr) 300px;align-items:start;gap:22px}.split-config-panel{min-width:0;width:auto;padding:22px}.split-config-panel #splitGroupSummary{width:100%;min-width:0}
+@media(max-width:1250px){.matrix-workspace{grid-template-columns:270px minmax(0,1fr) 270px;gap:16px}.split-config-panel{padding:18px}}
+@media(max-width:1000px){.matrix-workspace{grid-template-columns:1fr}.matrix-workspace>.matrix-config{grid-column:1;grid-row:1}.matrix-workspace>.matrix-editor{grid-column:1;grid-row:2}.matrix-workspace>.split-config-panel{grid-column:1;grid-row:3;width:100%}}
