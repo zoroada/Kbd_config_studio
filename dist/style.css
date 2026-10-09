@@ -228,3 +228,4 @@ header>.step-nav{grid-column:2;grid-row:1;width:min(100%,1050px);margin:0 auto;m
 .extensions #rgbFields>.pair{gap:10px}
 @media(max-width:420px){.extensions #rgbFields{grid-template-columns:1fr}.extensions #rgbFields>label:nth-of-type(4),.extensions #rgbFields>#rgbPowerField{grid-column:1}.extensions #rgbFields>.pair{grid-template-columns:1fr 1fr}}
 .extensions #rgbPowerField label,.extensions #otherSettings #batteryLabel{white-space:nowrap}
+.extensions #rgbFields>label:nth-of-type(4),.extensions #rgbFields>#rgbPowerField{grid-column:1/-1}
