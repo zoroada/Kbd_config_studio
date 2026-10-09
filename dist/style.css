@@ -199,3 +199,14 @@ header{grid-template-columns:auto minmax(0,1fr) auto;gap:20px;min-height:60px;pa
 header>.step-nav{grid-column:2;grid-row:1;width:min(100%,1050px);margin:0 auto;max-height:none;overflow:visible}
 @media(max-width:1000px){header{grid-template-columns:auto minmax(0,1fr);gap:12px}.tag{display:none}header>.step-nav{grid-column:2;width:100%}}
 @media(max-width:600px){header{grid-template-columns:1fr;gap:6px;padding:8px 14px}.brand{justify-self:center}header>.step-nav{grid-column:1;grid-row:2;width:100%;margin:0}.step-tab{min-height:40px;padding:7px 3px;font-size:12px}.step-tab span{margin-right:2px}}
+
+/* Arrange related chip and extension settings side by side in the narrow rails. */
+.chip-config{padding:21px}
+.chip-config #chipSettings>.pair{gap:10px}
+.chip-config #chipSettings>.pair:empty{display:none}
+.chip-config #chipSettings>.pair>label,.extensions #otherSettings>.pair>label{min-width:0}
+.chip-config #chipSettings>.pair select,.extensions #otherSettings>.pair select{min-width:0;padding-left:8px;padding-right:6px;font-size:13px}
+.extensions #otherSettings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+.extensions #otherSettings>h3,.extensions #otherSettings>.pair,.extensions #otherSettings>#ecSettings{grid-column:1/-1}
+.extensions #otherSettings>.pair{gap:10px}
+.extensions #otherSettings>.pair label{overflow-wrap:anywhere}
