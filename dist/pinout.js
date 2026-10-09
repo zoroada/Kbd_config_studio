@@ -35,7 +35,7 @@ function renderFunctionOverview(){
   const group=document.createElement('section');group.className='function-overview-group';panel.append(group);
   const label=document.createElement('h4');label.textContent=title;group.append(label);
   const list=document.createElement('div');list.className='function-overview-list'+(named?' named':'');
-  list.style.cssText=named?'display:grid;grid-template-columns:1fr;gap:8px':'display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:8px 5px;justify-items:center';
+  list.style.cssText=named?'display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px':'display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:8px 5px;justify-items:center';
   group.append(list);
   items.forEach((role,index)=>{
    const pin=rolePin(role),item=document.createElement('div');item.className='function-overview-item '+(pin?'is-assigned':'is-unassigned');
