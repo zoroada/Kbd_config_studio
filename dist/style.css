@@ -210,11 +210,11 @@ header>.step-nav{grid-column:2;grid-row:1;width:min(100%,1050px);margin:0 auto;m
 .chip-config .vial-counts label{display:block;min-width:0;white-space:nowrap;font-size:11px}
 .chip-config .vial-counts input{display:block;width:100%;min-width:0;padding:8px;font-size:13px}
 .pinout-editor{position:relative}
-.pinout-editor #reset{position:absolute;top:60px;right:95px;z-index:1;display:flex;align-items:center;justify-content:center;width:132px;height:132px;margin:0;padding:18px;border-radius:50%;text-align:center;line-height:1.4;font-size:14px;transition:background-color .18s,color .18s,box-shadow .18s,transform .18s}
+.pinout-editor #reset{position:static;z-index:auto;display:flex;align-items:center;justify-content:center;box-sizing:border-box;flex:none;width:76px;height:76px;margin:0 0 0 auto;padding:10px;border-radius:50%;text-align:center;line-height:1.35;font-size:12px;transition:background-color .18s,color .18s,box-shadow .18s,transform .18s}
 .pinout-editor #reset:hover,.pinout-editor #reset:focus-visible{background:#2e6048;color:#fff;box-shadow:0 8px 24px #254d3c40;filter:none;transform:scale(1.04)}
 .pinout-editor #reset:active{transform:scale(.98)}
 @media(min-width:601px){.pinout-editor .pin-details{margin-top:160px}}
-@media(max-width:600px){.pinout-editor #reset{position:static;width:108px;height:108px;margin:12px 14px 0 auto;padding:12px;font-size:12px}}
+@media(max-width:600px){.pinout-editor #reset{width:68px;height:68px;padding:8px;font-size:11px}}
 .pin-details .detail-kicker{font-size:13px;line-height:1.5}
 .pin-details h3{font-size:32px;line-height:1.2;margin:12px 0 14px;font-weight:600}
 .pin-details .pin-facts p,.pin-details .pin-unavailable,.pin-details .pin-role-help{font-size:15px;line-height:1.65;color:#526b60;margin:0 0 12px;overflow-wrap:anywhere}
@@ -252,9 +252,11 @@ header>.step-nav{grid-column:2;grid-row:1;width:min(100%,1050px);margin:0 auto;m
 .extensions #rgbPowerField select{display:block;width:100%;min-width:0;box-sizing:border-box}
 .pin-side{min-width:0}
 .function-overview{margin-top:0;padding:18px 16px;border:1px solid #e5eae1;border-radius:10px;background:#f7f9f6}
+.function-overview-head{display:grid;grid-template-columns:minmax(0,1fr) 76px;align-items:center;gap:12px;margin-bottom:14px}
+.function-overview-copy{min-width:0}
 .function-overview h3{margin:0;color:#263d32;font-size:16px;line-height:1.4}
 .function-overview-count{margin:4px 0;color:#72857a;font-size:12px}
-.function-overview-legend{margin:4px 0 14px;color:#72857a;font-size:11px}
+.function-overview-legend{margin:4px 0 0;color:#72857a;font-size:11px}
 .function-overview-group+.function-overview-group{margin-top:16px}
 .function-overview-group h4{margin:0 0 8px;color:#405b4a;font-size:12px;letter-spacing:.08em}
 .function-overview-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:8px 5px;justify-items:center}
