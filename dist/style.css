@@ -210,7 +210,9 @@ header>.step-nav{grid-column:2;grid-row:1;width:min(100%,1050px);margin:0 auto;m
 .chip-config .vial-counts label{display:block;min-width:0;white-space:nowrap;font-size:11px}
 .chip-config .vial-counts input{display:block;width:100%;min-width:0;padding:8px;font-size:13px}
 .pinout-editor{position:relative}
-.pinout-editor #reset{position:absolute;top:60px;right:95px;z-index:1;display:flex;align-items:center;justify-content:center;width:132px;height:132px;margin:0;padding:18px;border-radius:50%;text-align:center;line-height:1.4;font-size:14px}
+.pinout-editor #reset{position:absolute;top:60px;right:95px;z-index:1;display:flex;align-items:center;justify-content:center;width:132px;height:132px;margin:0;padding:18px;border-radius:50%;text-align:center;line-height:1.4;font-size:14px;transition:background-color .18s,color .18s,box-shadow .18s,transform .18s}
+.pinout-editor #reset:hover,.pinout-editor #reset:focus-visible{background:#2e6048;color:#fff;box-shadow:0 8px 24px #254d3c40;filter:none;transform:scale(1.04)}
+.pinout-editor #reset:active{transform:scale(.98)}
 @media(min-width:601px){.pinout-editor .pin-details{margin-top:160px}}
 @media(max-width:600px){.pinout-editor #reset{position:static;width:108px;height:108px;margin:12px 14px 0 auto;padding:12px;font-size:12px}}
 .extensions #otherSettings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
