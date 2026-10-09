@@ -250,3 +250,13 @@ header>.step-nav{grid-column:2;grid-row:1;width:min(100%,1050px);margin:0 auto;m
 .extensions #rgbPowerField{min-width:0;width:100%}
 .extensions #rgbPowerField label{display:flex;flex-direction:column;align-items:stretch;white-space:normal;min-width:0}
 .extensions #rgbPowerField select{display:block;width:100%;min-width:0;box-sizing:border-box}
+.pin-side{min-width:0}
+.function-overview{margin-top:20px;padding:18px 16px;border:1px solid #e5eae1;border-radius:10px;background:#f7f9f6}
+.function-overview h3{margin:0;color:#263d32;font-size:16px;line-height:1.4}
+.function-overview-count{margin:4px 0 14px;color:#72857a;font-size:12px}
+.function-overview-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.function-overview-item{min-width:0;padding:8px 9px;border:1px solid currentColor;border-radius:7px;font-size:11px;line-height:1.4}
+.function-overview-item span,.function-overview-item strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.function-overview-item strong{margin-top:2px;font-size:12px}
+.function-overview-item.is-assigned{color:#26734c;background:#eaf5ec;border-color:#b9d8c2}
+.function-overview-item.is-unassigned{color:#b75049;background:#fff0ee;border-color:#ecc7c2}
