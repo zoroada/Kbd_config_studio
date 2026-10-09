@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ZoroKB · 键盘配置工坊</title>
-<link rel="stylesheet" href="style.css?v=pin-dialog-close-20261009-1">
+<link rel="stylesheet" href="style.css?v=layout-json-export-20261009-1">
 <body>
 <header>
   <a class="brand" href="./">⌘ <b>ZoroKB</b><span>配置工坊</span></a>
@@ -31,7 +31,7 @@
     <section id="page-matrix" class="wizard-page" role="tabpanel" aria-labelledby="stepTab-matrix" data-panel="matrix">
       <div class="matrix-workspace">
         <aside class="matrix-config"><div id="matrixSettings"></div></aside>
-        <section class="editor matrix-editor"><div class="editorHead"><div><div class="step">01 / 键盘布局</div><h2>调整矩阵与键帽位置。</h2></div></div><nav class="layout-subnav" role="tablist" aria-label="布局工作区"><button id="layoutTab-editor" class="layout-subtab active" type="button" role="tab" aria-selected="true" aria-controls="layoutEditorPanel">布局编辑</button><button id="layoutTab-import" class="layout-subtab" type="button" role="tab" aria-selected="false" aria-controls="layoutImportPanel">导入 KLE</button></nav><section id="layoutImportPanel" class="layout-import-panel" role="tabpanel" aria-labelledby="layoutTab-import" hidden><label for="kle">KLE 布局 JSON<textarea id="kle" placeholder='[["Q","W","E"],["A","S","D"]]' aria-label="KLE 布局 JSON"></textarea></label><div class="layout-import-actions"><p class="muted">粘贴 KLE 的 Raw data JSON 或布局数组；导入后保留宽度、偏移、旋转、图例与矩阵点位。</p><button id="importKle">使用此布局</button></div></section><div id="layoutEditorPanel" role="tabpanel" aria-labelledby="layoutTab-editor"><div id="layout" class="layout"></div></div></section>
+        <section class="editor matrix-editor"><div class="editorHead"><div><div class="step">01 / 键盘布局</div><h2>调整矩阵与键帽位置。</h2></div></div><div class="layout-workspace-nav"><nav class="layout-subnav" role="tablist" aria-label="布局工作区"><button id="layoutTab-editor" class="layout-subtab active" type="button" role="tab" aria-selected="true" aria-controls="layoutEditorPanel">布局编辑</button><button id="layoutTab-import" class="layout-subtab" type="button" role="tab" aria-selected="false" aria-controls="layoutImportPanel">导入 KLE</button></nav><button id="exportLayout" class="secondary layout-export" type="button">导出 JSON ↓</button></div><section id="layoutImportPanel" class="layout-import-panel" role="tabpanel" aria-labelledby="layoutTab-import" hidden><label for="kle">KLE 布局 JSON<textarea id="kle" placeholder='[["Q","W","E"],["A","S","D"]]' aria-label="KLE 布局 JSON"></textarea></label><div class="layout-import-actions"><p class="muted">粘贴 KLE 的 Raw data JSON 或布局数组；导入后保留宽度、偏移、旋转、图例与矩阵点位。</p><button id="importKle">使用此布局</button></div></section><div id="layoutEditorPanel" role="tabpanel" aria-labelledby="layoutTab-editor"><div id="layout" class="layout"></div></div></section>
       </div>
     </section>
     <section id="page-download" class="wizard-page" role="tabpanel" aria-labelledby="stepTab-download" data-panel="download" hidden>
@@ -47,7 +47,7 @@
 <script src="app.js?v=background-preload-20261009-1"></script>
 <script src="pinout.js?v=pin-dialog-close-20261009-1"></script>
 <script src="custom.js?v=background-preload-20261009-1"></script>
-<script src="layout-editor.js?v=restore-layout-center-side-20261009-1"></script>
+<script src="layout-editor.js?v=layout-json-export-20261009-1"></script>
 <script src="lighting.js?v=usb-fields-20261009-1"></script>
 <script src="wizard.js"></script>
 </body>
