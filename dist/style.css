@@ -329,3 +329,6 @@ header>.step-nav{grid-column:2;grid-row:1;width:min(100%,1050px);margin:0 auto;m
 .matrix-chip-pin text{font-size:18px}
 .matrix-chip-pin .matrix-chip-map-label{font-size:15px}
 @media(max-width:760px){.matrix-hardware-page{padding:16px 4px 10px}.matrix-chip-diagram{padding:6px;gap:8px}.matrix-chip-pin text{font-size:16px}.matrix-chip-pin .matrix-chip-map-label{font-size:13px}}
+
+.matrix-chip-pin.control-assigned rect{fill:#e8f3e5;stroke:#67976e}.matrix-chip-pin.control-unassigned rect{fill:#fff0ee;stroke:#d65551}.matrix-chip-pin .matrix-chip-control-label{font-size:13px;font-weight:750;fill:#32704a}.matrix-chip-pin.control-unassigned .matrix-chip-control-label{fill:#cc4f4a}
+@media(max-width:760px){.matrix-chip-pin .matrix-chip-control-label{font-size:11px}}
