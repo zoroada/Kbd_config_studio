@@ -186,3 +186,7 @@ input,textarea,select,[contenteditable="true"]{user-select:text;-webkit-user-sel
 /* Reduce vertical space in the page header and step navigation. */
 header{min-height:78px;padding:8px 3%}.header-intro h1{font-size:24px;line-height:1.2;margin:2px 0}.header-intro p{font-size:12px;line-height:1.4;margin:2px 0 0}main{padding-top:12px}.step-nav{margin:8px auto 8px}.step-tab{min-height:46px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}.step-tab span{margin-right:0}.wizard-status{margin-bottom:8px;line-height:1.4}
 @media(max-width:600px){header{min-height:68px;padding:8px 16px}.header-intro h1{font-size:22px}.header-intro p{font-size:12px}.step-nav{margin:8px 0 6px}.step-tab{min-height:42px}}
+
+/* Make the pinout title compact and keep the package next to the chip name. */
+.pinout-panel{padding:14px 22px}.pinout-head h2{display:flex;align-items:baseline;gap:10px;margin:0}.pinout-head h2 span{display:inline;margin:0;font-size:14px}.pin-toolbar{margin-top:4px;min-height:18px;justify-content:flex-end}
+@media(max-width:600px){.pinout-panel{padding:14px}.pinout-head h2 span{font-size:12px}}
