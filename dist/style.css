@@ -214,3 +214,16 @@ header>.step-nav{grid-column:2;grid-row:1;width:min(100%,1050px);margin:0 auto;m
 /* Keep the compact ball-map package readable while fitting its pads inside the die. */
 .pin-svg svg.csp-package{width:min(100%,760px);margin:0 auto}
 .pin-svg svg.aqfn-package{width:100%;margin:0 auto}
+
+/* Compact the RGB controls into related two-column rows like the left settings rail. */
+.extensions #lightingSettings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.extensions #lightingSettings>label{grid-column:1/-1}
+.extensions #rgbFields{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.extensions #rgbFields>label{min-width:0;margin-top:12px;font-size:12px}
+.extensions #rgbFields>label:nth-of-type(3),.extensions #rgbFields>#rgbDataHelp,.extensions #rgbFields>.pair,.extensions #rgbFields>p:last-child{grid-column:1/-1}
+.extensions #rgbFields>label:nth-of-type(4){grid-column:1}
+.extensions #rgbFields>#rgbPowerField{grid-column:2;align-self:end}
+.extensions #rgbFields>#rgbPowerField label{margin-top:12px;font-size:12px}
+.extensions #rgbFields input,.extensions #rgbFields select{min-width:0;min-height:40px;padding:8px;font-size:13px}
+.extensions #rgbFields>.pair{gap:10px}
+@media(max-width:420px){.extensions #rgbFields{grid-template-columns:1fr}.extensions #rgbFields>label:nth-of-type(4),.extensions #rgbFields>#rgbPowerField{grid-column:1}.extensions #rgbFields>.pair{grid-template-columns:1fr 1fr}}
