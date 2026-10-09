@@ -263,5 +263,5 @@ header>.step-nav{grid-column:2;grid-row:1;width:min(100%,1050px);margin:0 auto;m
 .function-overview-item.is-assigned .function-overview-circle{border-color:#254d3c;background:#77838c;color:#fff}
 .function-overview-list.named{grid-template-columns:1fr;justify-items:stretch;gap:7px}
 .function-overview-list.named .function-overview-item{display:flex;align-items:center;gap:10px}
-.function-overview-list.named .function-overview-circle{width:34px;height:34px;border-width:4px;font-size:12px;flex:none}
-.function-overview-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#405b4a}
+.function-overview-list.named .function-overview-circle{width:20px;height:20px;border-width:4px;flex:none}
+.function-overview-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
