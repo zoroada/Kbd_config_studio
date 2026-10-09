@@ -206,6 +206,9 @@ header>.step-nav{grid-column:2;grid-row:1;width:min(100%,1050px);margin:0 auto;m
 .chip-config #chipSettings>.pair:empty{display:none}
 .chip-config #chipSettings>.pair>label,.extensions #otherSettings>.pair>label{min-width:0}
 .chip-config #chipSettings>.pair select,.extensions #otherSettings>.pair select{min-width:0;padding-left:8px;padding-right:6px;font-size:13px}
+.chip-config .vial-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.chip-config .vial-counts label{min-width:0;font-size:11px}
+.chip-config .vial-counts input{min-width:0;padding:8px;font-size:13px}
 .extensions #otherSettings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
 .extensions #otherSettings>h3,.extensions #otherSettings>.pair,.extensions #otherSettings>#ecSettings{grid-column:1/-1}
 .extensions #otherSettings>.pair{gap:10px}
