@@ -1,12 +1,12 @@
 let board40=null,hardwareTemplates=null,customReady=false,customSnapshot='',gridCodes={},kleLayout=null,uidByName=Object.create(null),muxChannels={};
 $('customForm').innerHTML=`<div id="chipSettings"><div class="step">02 / 芯片与引脚</div>
 <label>键盘名称（仅英文字母和数字）<input id="customName" value="MyKeyboard" maxlength="48" pattern="[A-Za-z0-9]+"></label>
+<div class="pair"><label>USB PID<input id="customPid" value="0x0040"></label><label>Vial 层数<input id="customLayers" type="number" value="12" min="1" max="32"></label></div>
 <div class="pair"><label>主控芯片<select id="chip"><option value="nrf54lm20a">nRF54LM20A</option><option value="nrf52833">nRF52833</option><option value="nrf52840">nRF52840</option></select></label><label>芯片封装<select id="packageSelect"></select></label></div>
 <label>键盘类型<select id="keyboardType"><option value="mechanical">机械键盘</option><option value="ec">静电容键盘</option></select></label>
 <div id="mechanicalFields"><div class="pair"><label>扫描方式<select id="scan"><option value="direct">GPIO 行列扫描</option><option value="hc595">74HC595 扫描</option></select></label><label>扫描电平<select id="polarity"><option value="high">高电平 / 下拉</option><option value="low">低电平 / 上拉</option></select></label></div></div>
 <label>低频时钟<select id="lfclock"><option value="rc">内部 RC</option><option value="xtal">外部 32.768 kHz 晶振</option></select></label>
 <details id="pinFormDetails"><summary>引脚分配表（与芯片图同步）</summary><div id="customPins"></div></details>
-<div class="pair"><label>USB PID<input id="customPid" value="0x0040"></label><label>Vial 层数<input id="customLayers" type="number" value="12" min="1" max="32"></label></div>
 <div class="pair"><label><span id="batteryLabel">电量 ADC</span><select id="battery"></select></label><label>Caps Lock 指示灯<select id="statusPin"></select></label></div>
 <details id="ecSettings" hidden><summary>静电容参数</summary><label>ADC 增益<select id="ecGain"><option value="NRF_SAADC_GAIN1">1 倍</option><option value="NRF_SAADC_GAIN2">2 倍</option></select></details></div>
 <div id="matrixSettings"><div class="step matrix-step">01 / 矩阵设置</div>
