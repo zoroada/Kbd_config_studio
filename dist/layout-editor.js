@@ -74,7 +74,10 @@ function renderKeyInspector(rows,cols){
   $('keyReflow').onchange=()=>{layoutReflow=$('keyReflow').checked};
 }
  $('importKle').onclick=()=>{try{const imported=parseKleLayout($('kle').value);layoutKeys=imported.keys;layoutLabels=imported.labels;layoutOrigin='import';selectedLayoutKey=null;selectedLayoutKeys.clear();layoutHistory=[];layoutRedoHistory=[];$('rows').value=imported.rows;$('cols').value=imported.cols;layoutDimensions=`${imported.rows},${imported.cols}`;syncLayout();refreshMatrix();setLayoutSubpage('editor');message(`已导入 ${layoutKeys.length} 个按键，保留尺寸、偏移和矩阵点位。点击键帽即可编辑。`)}catch(e){message('布局导入失败：'+e.message,true)}};
-if(typeof customReady!=='undefined'&&customReady){const[r,c]=dimensions();renderGrid(r,c)}
+// custom.js draws a temporary KC_NO matrix before this file loads. Always
+// replace it with the visual keyboard editor on the initial page; later
+// matrix refreshes call this renderGrid implementation directly.
+try{const[r,c]=dimensions();renderGrid(r,c)}catch(e){message('键盘布局初始化失败：'+e.message,true)}
 if(typeof document.addEventListener==='function')document.addEventListener('keydown',event=>{
   const direction={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[event.key];
   if(!direction||!selectedLayoutKey||!layoutKeys?.length||event.altKey||event.ctrlKey||event.metaKey)return;
