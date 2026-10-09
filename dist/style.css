@@ -296,3 +296,6 @@ header>.step-nav{grid-column:2;grid-row:1;width:min(100%,1050px);margin:0 auto;m
 .pin-role-option:hover,.pin-role-option:focus-visible{background:#edf2ee;outline:none}
 .pin-role-option.is-current{font-weight:700;background:#eaf1eb}
 @media(max-width:600px){.pin-details.is-dialog{padding:24px 20px;max-height:calc(100vh - 28px)}}
+
+.split-group-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 14px;border:1px solid #dfe7dd;border-radius:10px;background:#f6f8f4;color:#53685b;font-size:13px}.split-group-summary>div{display:flex;align-items:baseline;gap:10px}.split-group-title{font-weight:650}.split-group-summary strong{color:#254d3c;font-size:16px}.split-group-max{color:#7b8c80;font-size:12px;white-space:nowrap}
+@media(max-width:600px){.split-group-summary{padding:10px 12px}}

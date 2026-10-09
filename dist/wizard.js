@@ -1,5 +1,7 @@
 const wizardPages=['matrix','chip','download'];
-document.querySelector('.matrix-config').append($('matrixSettings'));
+const matrixConfig=document.querySelector('.matrix-config');
+matrixConfig.append($('matrixSettings'));
+matrixConfig.append($('splitGroupSummary'));
 function showWizardPage(name,{focus=false}={}){
   if(!wizardPages.includes(name))return;
   for(const id of wizardPages){
