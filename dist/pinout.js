@@ -53,7 +53,7 @@ function renderFunctionOverview(){
    list.append(item);
   });
  }
- const reset=$('reset'),resetArea=$('pinoutResetArea');if(reset&&resetArea)resetArea.append(reset)
+ const reset=$('reset');if(reset)header.append(reset)
 }
 function pinExplanation(pin){
  if(pin.gpio===null){
