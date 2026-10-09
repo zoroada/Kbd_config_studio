@@ -332,3 +332,23 @@ header>.step-nav{grid-column:2;grid-row:1;width:min(100%,1050px);margin:0 auto;m
 
 .matrix-chip-pin.control-assigned rect{fill:#e8f3e5;stroke:#67976e}.matrix-chip-pin.control-unassigned rect{fill:#fff0ee;stroke:#d65551}.matrix-chip-pin .matrix-chip-control-label{font-size:13px;font-weight:750;fill:#32704a}.matrix-chip-pin.control-unassigned .matrix-chip-control-label{fill:#cc4f4a}
 @media(max-width:760px){.matrix-chip-pin .matrix-chip-control-label{font-size:11px}}
+
+.matrix-col-dialog-backdrop{position:fixed;inset:0;z-index:10010;display:grid;place-items:center;padding:20px;background:#17271f66;backdrop-filter:blur(3px)}
+.matrix-col-dialog{position:relative;box-sizing:border-box;width:min(760px,100%);max-height:min(88vh,900px);overflow:auto;padding:34px 38px 30px;border:1px solid #dfe7dd;border-radius:18px;background:#f8faf7;color:#20332f;box-shadow:0 22px 70px #17271f40}
+.matrix-col-dialog-close{position:absolute;top:16px;right:16px;width:42px;height:42px;border:0;border-radius:50%;background:#eaf0e8;color:#405b4a;font-size:27px;line-height:1;cursor:pointer}
+.matrix-col-dialog-kicker{padding-right:48px;color:#7b8d83;font-size:15px;font-weight:600}
+.matrix-col-dialog h2{margin:18px 0 8px;color:#20332f;font-size:38px;line-height:1.15}
+.matrix-col-dialog-detail{margin:0;color:#536b5d;font-size:17px}
+.matrix-col-dialog-current{margin:18px 0;color:#171d19;font-size:18px;font-weight:700}
+.matrix-col-dialog-current.is-unassigned{color:#cf4f4a}
+.matrix-col-dialog hr{height:1px;margin:18px 0;border:0;background:#dfe7dd}
+.matrix-col-dialog h3{margin:0 0 10px;font-size:17px}
+.matrix-col-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px}
+.matrix-col-option{min-height:46px;padding:10px 12px;border:1px solid #dce5dc;border-radius:9px;background:#fff;text-align:left;font:inherit;font-size:15px;font-weight:650;cursor:pointer}
+.matrix-col-option.is-assigned{color:#202a24}
+.matrix-col-option.is-unassigned{color:#cf4f4a}
+.matrix-col-option.is-current{border-color:#67976e;background:#e8f3e5;box-shadow:0 0 0 2px #67976e30}
+.matrix-col-dialog-note{margin:13px 0 0;color:#7b8d83;font-size:13px}
+.matrix-col-dialog-confirm{width:100%;min-height:48px;margin-top:18px;border:0;border-radius:9px;background:#254d3c;color:white;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.matrix-col-dialog-confirm:hover{background:#2e6048}
+@media(max-width:600px){.matrix-col-dialog-backdrop{padding:12px}.matrix-col-dialog{padding:28px 20px 22px;border-radius:14px}.matrix-col-dialog h2{font-size:31px}.matrix-col-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.matrix-col-option{padding:9px;font-size:13px}}
