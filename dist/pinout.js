@@ -10,7 +10,7 @@ function setupPinout(){document.addEventListener('keydown',e=>{if(e.key==='Escap
 function roleAllowed(pin,role){if(['ec_adc','battery'].includes(role.id))return pin.ain!==null;if($('chip').value==='nrf54lm20a'&&['hc_data','hc_clock','rgbData'].includes(role.id)){const port=Math.floor(pin.gpio/32);return port===1||port===3}return true}
 function renderPinout(){const info=chipInfo();if(!info)return;const reset=$('reset'),panel=$('pinoutPanel');if(reset&&panel.contains(reset))panel.before(reset);panel.hidden=$('mode').value!=='custom';const assigned=pinAssignments(),conflicts=[...assigned.values()].filter(v=>v.length>1).length;
 $('batteryLabel').textContent='电量 ADC';
-$('pinoutPanel').innerHTML=`<div class="pinout-head"><span class="pin-summary ${conflicts?'conflict':''}">${assigned.size} 个引脚已分配${conflicts?' · '+conflicts+' 处冲突':''}</span></div><div class="pin-toolbar"><a href="${info.source}" target="_blank" rel="noopener">官方引脚表 ↗</a></div><div class="pinout-body"><div class="pin-svg" id="chipDiagram"></div><div class="pin-side"><div id="pinDetails" class="pin-details"></div><div id="functionOverview" class="function-overview"></div></div></div><div id="pinDialogBackdrop" class="pin-dialog-backdrop" hidden></div><div class="pin-legend"><span><i class="available"></i>可用 GPIO</span><span><i class="used"></i>已分配</span><span><i class="clock"></i>时钟 / 晶振</span><span><i class="dedicated"></i>专用引脚</span><span class="adc-legend">ADC 引脚（红字）</span><span><i class="conflict"></i>冲突</span></div>`;
+$('pinoutPanel').innerHTML=`<div class="pinout-head"><span class="pin-summary ${conflicts?'conflict':''}">${assigned.size} 个引脚已分配${conflicts?' · '+conflicts+' 处冲突':''}</span></div><div class="pin-toolbar"><a href="${info.source}" target="_blank" rel="noopener">官方引脚表 ↗</a></div><div class="pinout-body"><div class="pin-svg" id="chipDiagram"></div><div class="pin-side"><div id="pinDetails" class="pin-details"></div><div id="functionOverview" class="function-overview"></div><div id="pinoutResetArea" class="pinout-reset-area"></div></div></div><div id="pinDialogBackdrop" class="pin-dialog-backdrop" hidden></div><div class="pin-legend"><span><i class="available"></i>可用 GPIO</span><span><i class="used"></i>已分配</span><span><i class="clock"></i>时钟 / 晶振</span><span><i class="dedicated"></i>专用引脚</span><span class="adc-legend">ADC 引脚（红字）</span><span><i class="conflict"></i>冲突</span></div>`;
 const backdrop=$('pinDialogBackdrop');backdrop.onclick=()=>{selectedPackagePin=null;renderPinout()};
 const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),csp=info.layout==='csp',aq=info.layout==='aqfn';svg.classList.add(csp?'csp-package':aq?'aqfn-package':'qfn-package');svg.setAttribute('viewBox',csp?`0 0 880 ${info.rows*78+200}`:aq?'190 190 500 500':'115 110 650 610');svg.setAttribute('aria-label',info.label+' '+info.package+' 封装引脚图，顶视图');svg.setAttribute('role','group');$('chipDiagram').append(svg);const add=(tag,attrs,parent=svg,text)=>{const e=document.createElementNS(ns,tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;parent.append(e);return e};
 const letters=aq?['A','B','C','D','E','F','G','H','J','K','L','M','N','P','R','T','U','V','W','Y','AA','AB','AC','AD']:['A','B','C','D','E','F','G','H','J','K'];
@@ -32,7 +32,6 @@ function renderFunctionOverview(){
  const heading=document.createElement('h3');heading.textContent='功能分配';copy.append(heading);
  const count=document.createElement('p');count.className='function-overview-count';count.textContent=`已分配 ${assigned} / ${roles.length}`;copy.append(count);
  const legend=document.createElement('p');legend.className='function-overview-legend';legend.textContent='绿色已分配 · 红色未分配';copy.append(legend);
- const reset=$('reset');if(reset)header.append(reset)
  const groups=[['ROW',roles.filter(role=>/^row_\d+$/.test(role.id)),false],['COL',roles.filter(role=>/^col_\d+$/.test(role.id)),false],['其他功能',roles.filter(role=>!/^row_\d+$|^col_\d+$/.test(role.id)),true]];
  for(const [title,items,named] of groups){
   if(!items.length)continue;
@@ -54,6 +53,7 @@ function renderFunctionOverview(){
    list.append(item);
   });
  }
+ const reset=$('reset'),resetArea=$('pinoutResetArea');if(reset&&resetArea)resetArea.append(reset)
 }
 function pinExplanation(pin){
  if(pin.gpio===null){

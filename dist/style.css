@@ -252,8 +252,10 @@ header>.step-nav{grid-column:2;grid-row:1;width:min(100%,1050px);margin:0 auto;m
 .extensions #rgbPowerField select{display:block;width:100%;min-width:0;box-sizing:border-box}
 .pin-side{min-width:0}
 .function-overview{margin-top:0;padding:18px 16px;border:1px solid #e5eae1;border-radius:10px;background:#f7f9f6}
-.function-overview-head{display:grid;grid-template-columns:minmax(0,1fr) 76px;align-items:center;gap:12px;margin-bottom:14px}
+.function-overview-head{margin-bottom:14px}
 .function-overview-copy{min-width:0}
+.pinout-reset-area{display:flex;justify-content:center;margin:28px auto 0}
+.pinout-reset-area #reset{margin:0}
 .function-overview h3{margin:0;color:#263d32;font-size:16px;line-height:1.4}
 .function-overview-count{margin:4px 0;color:#72857a;font-size:12px}
 .function-overview-legend{margin:4px 0 0;color:#72857a;font-size:11px}
