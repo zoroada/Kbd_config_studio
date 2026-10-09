@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ZoroKB · 键盘配置工坊</title>
-<link rel="stylesheet" href="style.css?v=vial-counts-20261009-1">
+<link rel="stylesheet" href="style.css?v=pinout-reset-20261009-1">
 <body>
 <header>
   <a class="brand" href="./">⌘ <b>ZoroKB</b><span>配置工坊</span></a>
@@ -24,9 +24,8 @@
           <div id="customForm"></div>
           <div id="templateForm" hidden><div class="step">01 / 基础配置</div><label>键盘模板<select id="template"></select></label><p id="templateInfo" class="muted"></p><label>新键盘名称<input id="name" placeholder="MyKeyboard"></label><label>USB 产品名称<input id="product"></label><div class="pair"><label>USB PID<input id="pid"></label><label>动态层数<input id="layers" type="number" min="1" max="32"></label></div><div id="pins"></div></div>
           <div class="note" id="formNote">填写键盘名称、矩阵和引脚后生成文件。P1.01 会自动转换为固件使用的编号 33。</div>
-          <button class="secondary" id="reset">重置自定义配置</button>
         </aside>
-        <section class="editor pinout-editor"><div id="pinoutPanel" class="pinout-panel"></div></section>
+        <section class="editor pinout-editor"><button class="secondary pinout-reset" id="reset">重置自定义配置</button><div id="pinoutPanel" class="pinout-panel"></div></section>
         <aside id="extensions" class="extensions"><div class="step">02 / 引脚与扩展</div><h2>灯光与其他选项</h2><div id="lightingSettings"></div><div id="otherSettings"></div></aside>
       </div>
     </section>
