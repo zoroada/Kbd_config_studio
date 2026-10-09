@@ -126,7 +126,7 @@ main{max-width:2280px}.workspace{grid-template-columns:340px minmax(0,1fr) 300px
 .key-option-position{position:absolute;right:2px;bottom:1px;color:#314039;font:600 12px/1.1 Menlo,monospace;white-space:nowrap;pointer-events:none}
 .keycap.has-split-option .key-code{right:auto;left:3px}
 .keyboard-canvas{touch-action:none;user-select:none;-webkit-user-select:none}
-.selection-marquee{position:absolute;z-index:20;box-sizing:border-box;border:2px dashed #f04444;background:rgba(240,68,68,.035);pointer-events:none}
+.selection-marquee{position:fixed;z-index:20;box-sizing:border-box;border:2px dashed #f04444;background:rgba(240,68,68,.035);pointer-events:none}
 .keycap.selected::before,.keycap.selected .key-secondary{border-color:#e53935!important}
 .keycap:focus-visible{outline:none!important}
 body,body *{user-select:none;-webkit-user-select:none}
