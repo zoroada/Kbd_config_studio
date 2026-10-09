@@ -24,16 +24,26 @@ const action=()=>{selectedPackagePin=p.number;renderPinout()};g.onclick=action;g
 function renderFunctionOverview(){
  const panel=$('functionOverview');
  const roles=[...functionFields(),{id:'battery',label:'BAT_ADC',value:adcGpio()}];
- const assigned=roles.filter(role=>role.value!==''&&role.value!==undefined&&chipPins().some(pin=>pin.gpio===Number(role.value))).length;
+ const rolePin=role=>role.value!==''&&role.value!==undefined?chipPins().find(pin=>pin.gpio===Number(role.value)):null;
+ const assigned=roles.filter(rolePin).length;
  const heading=document.createElement('h3');heading.textContent='功能分配';panel.append(heading);
  const count=document.createElement('p');count.className='function-overview-count';count.textContent=`已分配 ${assigned} / ${roles.length}`;panel.append(count);
- const list=document.createElement('div');list.className='function-overview-list';panel.append(list);
- for(const role of roles){
-  const pin=role.value!==''&&role.value!==undefined?chipPins().find(item=>item.gpio===Number(role.value)):null;
-  const item=document.createElement('div');item.className='function-overview-item '+(pin?'is-assigned':'is-unassigned');
-  const name=document.createElement('span');name.textContent=role.label;
-  const status=document.createElement('strong');status.textContent=pin?pin.name:'未分配';
-  item.append(name,status);list.append(item);
+ const legend=document.createElement('p');legend.className='function-overview-legend';legend.textContent='绿色已分配 · 红色未分配';panel.append(legend);
+ const groups=[['ROW',roles.filter(role=>/^row_\d+$/.test(role.id)),false],['COL',roles.filter(role=>/^col_\d+$/.test(role.id)),false],['其他功能',roles.filter(role=>!/^row_\d+$|^col_\d+$/.test(role.id)),true]];
+ for(const [title,items,named] of groups){
+  if(!items.length)continue;
+  const group=document.createElement('section');group.className='function-overview-group';panel.append(group);
+  const label=document.createElement('h4');label.textContent=title;group.append(label);
+  const list=document.createElement('div');list.className='function-overview-list'+(named?' named':'');group.append(list);
+  items.forEach((role,index)=>{
+   const pin=rolePin(role),item=document.createElement('div');item.className='function-overview-item '+(pin?'is-assigned':'is-unassigned');
+   item.setAttribute('aria-label',`${role.label}：${pin?pin.name:'未分配'}`);
+   item.title=`${role.label} · ${pin?pin.name:'未分配'}`;
+   const circle=document.createElement('span');circle.className='function-overview-circle';circle.textContent=named?String(index+1):role.label.match(/\d+$/)?.[0]||String(index);
+   item.append(circle);
+   if(named){const name=document.createElement('span');name.className='function-overview-name';name.textContent=role.label;item.append(name)}
+   list.append(item);
+  });
  }
 }
 function pinExplanation(pin){
