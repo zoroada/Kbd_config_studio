@@ -259,7 +259,7 @@ header>.step-nav{grid-column:2;grid-row:1;width:min(100%,1050px);margin:0 auto;m
 .function-overview-group h4{margin:0 0 8px;color:#405b4a;font-size:12px;letter-spacing:.08em}
 .function-overview-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:8px 5px;justify-items:center}
 .function-overview-item{min-width:0;max-width:100%;font-size:12px}
-.function-overview-circle{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:40px;height:40px;border:5px solid #ed5b55;border-radius:50%;background:#fff;color:#c44e49;font-size:14px;font-weight:700;line-height:1}
+.function-overview-circle{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:32px;height:32px;border:4px solid #ed5b55;border-radius:50%;background:#fff;color:#c44e49;font-size:12px;font-weight:700;line-height:1}
 .function-overview-item.is-assigned .function-overview-circle{border-color:#254d3c;background:#77838c;color:#fff}
 .function-overview-list.named{grid-template-columns:repeat(2,minmax(0,1fr));justify-items:stretch;gap:8px 12px}
 .function-overview-list.named .function-overview-item{display:flex;align-items:center;gap:10px}

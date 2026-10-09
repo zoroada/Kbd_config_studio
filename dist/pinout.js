@@ -43,8 +43,8 @@ function renderFunctionOverview(){
    item.title=`${role.label} · ${pin?pin.name:'未分配'}`;
    item.style.cssText='display:flex;align-items:center;gap:9px;min-width:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none';
    const circle=document.createElement('span');circle.className='function-overview-circle';circle.textContent=named?'':role.label.match(/\d+$/)?.[0]||String(index);
-   const size=named?20:40;
-   circle.style.cssText=`display:flex;align-items:center;justify-content:center;box-sizing:border-box;flex:none;width:${size}px;height:${size}px;border:${named?4:5}px solid ${pin?'#254d3c':'#ed5b55'};border-radius:50%;background:${pin?'#77838c':'#fff'};color:${pin?'#fff':'#c44e49'};font-size:14px;font-weight:700;line-height:1;overflow:visible`;
+   const size=named?20:32;
+   circle.style.cssText=`display:flex;align-items:center;justify-content:center;box-sizing:border-box;flex:none;width:${size}px;height:${size}px;border:${named?4:4}px solid ${pin?'#254d3c':'#ed5b55'};border-radius:50%;background:${pin?'#77838c':'#fff'};color:${pin?'#fff':'#c44e49'};font-size:12px;font-weight:700;line-height:1;overflow:visible`;
    item.append(circle);
    if(named){const name=document.createElement('span');name.className='function-overview-name';name.textContent=role.label+(pin?' · '+pin.name:'');name.style.color=pin?'#26734c':'#b75049';item.append(name)}
    list.append(item);
