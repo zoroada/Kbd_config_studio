@@ -129,7 +129,6 @@ main{max-width:2280px}.workspace{grid-template-columns:340px minmax(0,1fr) 300px
 .keycap:focus-visible{outline:none!important}
 /* Three-column key inspector: matrix assignment, cap geometry, and split switches. */
 .key-inspector{grid-template-columns:minmax(300px,.8fr) minmax(500px,1.6fr) minmax(240px,.8fr);justify-items:stretch;align-items:start;gap:14px;text-align:left}
-.key-inspector.no-split-position{grid-template-columns:minmax(300px,.8fr) minmax(500px,1.6fr)}
 .key-inspector .detail-kicker,.key-inspector h3{grid-column:1/-1}
 .key-inspector .detail-kicker{justify-self:center}.key-inspector h3{justify-self:center;margin-bottom:2px}
 .inspector-group{min-width:0;padding:14px;border:1px solid #e0e7dc;border-radius:9px;background:#fff}
