@@ -40,6 +40,7 @@
         <h3>添加分裂按键</h3>
         <label>分裂组<select id="splitKeyGroup"></select></label>
         <label>配列<select id="splitKeyVariant"></select></label>
+        <label>矩阵点位（ROW,COL）<input id="splitKeyMatrixPoint" type="text" inputmode="numeric" placeholder="0,0" aria-label="矩阵点位，ROW逗号COL"></label>
         <label>按键长度（u）<input id="splitKeyWidth" type="number" min="0.25" max="20" step="0.25" value="1"></label>
         <div class="split-key-dialog-actions"><button id="splitKeyCancel" class="secondary" type="button">取消</button><button id="splitKeyConfirm" type="button">添加</button></div>
       </form>
@@ -57,8 +58,8 @@
 <script src="app.js?v=background-preload-20261009-1"></script>
 <script src="pinout.js?v=pin-dialog-close-20261009-1"></script>
 <script src="custom.js?v=identity-json-export-20261009-1"></script>
-<script src="layout-editor.js?v=split-key-create-dialog-20261009-1"></script>
+<script src="layout-editor.js?v=split-key-matrix-point-20261009-1"></script>
 <script src="lighting.js?v=usb-fields-20261009-1"></script>
-<script src="wizard.js?v=split-key-create-dialog-20261009-1"></script>
+<script src="wizard.js?v=split-key-matrix-point-20261009-1"></script>
 </body>
 </html>

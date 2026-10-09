@@ -63,8 +63,10 @@ function openSplitKeyDialog(rows,cols){
   for(let group=0;group<layoutLabels.length;group++){const option=document.createElement('option');option.value=String(group);option.textContent=`${group} · ${layoutLabels[group][0]||`分裂组 ${group+1}`}`;groupSelect.append(option)}
   const updateVariants=()=>{const group=Number(groupSelect.value),labels=layoutLabels[group]||[],count=Math.max(1,labels.length-1);variantSelect.replaceChildren();for(let variant=0;variant<count;variant++){const option=document.createElement('option');option.value=String(variant);option.textContent=`配列 ${variant+1} · ${labels[variant+1]||`配列 ${variant+1}`}`;variantSelect.append(option)}};
   groupSelect.onchange=updateVariants;updateVariants();$('splitKeyWidth').value='1';
+  const selected=layoutKeys.find(key=>key.id===selectedLayoutKey)||layoutKeys[0];
+  $('splitKeyMatrixPoint').value=selected?`${selected.row},${selected.col}`:'0,0';
   $('splitKeyCancel').onclick=()=>dialog.close();
-  $('splitKeyConfirm').onclick=()=>{const width=Number($('splitKeyWidth').value),group=Number(groupSelect.value),variant=Number(variantSelect.value);if(!Number.isFinite(width)||width<.25||width>20){message('按键长度需在 0.25u 到 20u 之间。',true);return}dialog.close();addLayoutKey('split',rows,cols,{group,variant,width})};
+  $('splitKeyConfirm').onclick=()=>{const width=Number($('splitKeyWidth').value),group=Number(groupSelect.value),variant=Number(variantSelect.value),pointMatch=$('splitKeyMatrixPoint').value.trim().match(/^(\d+)\s*,\s*(\d+)$/);if(!pointMatch){message('矩阵点位请按 ROW,COL 格式填写，例如 0,3。',true);return}const row=Number(pointMatch[1]),col=Number(pointMatch[2]);if(row>=rows||col>=cols){message(`矩阵点位超出范围，请填写 ROW 0–${rows-1}、COL 0–${cols-1}。`,true);return}if(!Number.isFinite(width)||width<.25||width>20){message('按键长度需在 0.25u 到 20u 之间。',true);return}dialog.close();addLayoutKey('split',rows,cols,{group,variant,width,row,col})};
   dialog.showModal();
 }
 function addLayoutKey(kind,rows,cols,splitOptions={}){
@@ -74,7 +76,9 @@ function addLayoutKey(kind,rows,cols,splitOptions={}){
   if(kind==='split'){
     const source=selected||layoutKeys[0];
     if(!source){message('请先创建一个矩阵按键。',true);return}
-    point={row:source.row,col:source.col,code:source.code};
+    const row=Number.isInteger(splitOptions.row)?splitOptions.row:source.row,col=Number.isInteger(splitOptions.col)?splitOptions.col:source.col;
+    const existing=layoutKeys.find(key=>key.row===row&&key.col===col);
+    point={row,col,code:existing?.code||gridCodes[`${row},${col}`]||'KC_NO'};
   }else{
     const used=new Set(layoutKeys.flatMap(key=>[`${key.row},${key.col}`,...(key.splitKey?(key.splitPoints||[]).map(item=>`${item.row},${item.col}`):[])]));
     for(let row=0;row<rows&&!point;row++)for(let col=0;col<cols;col++)if(!used.has(`${row},${col}`)){point={row,col,code:'KC_NO'};break}
