@@ -33,6 +33,7 @@ function pinExplanation(pin){
  return facts;
 }
 function pinRoleExplanation(id){
+ if(!id)return '此引脚暂不分配键盘功能。';
  if(/^row_\d+$/.test(id))return `ROW${id.slice(4)}：矩阵第 ${id.slice(4)} 行。`;
  if(/^col_\d+$/.test(id))return `COL${id.slice(4)}：矩阵第 ${id.slice(4)} 列。`;
  if(/^mux_sel_\d+$/.test(id))return '静电容通道选择线。';
@@ -50,10 +51,10 @@ function renderPinDetails(){
  add('div','current-role',pin.gpio===null?'固定功能管脚':roles.length?'当前分配：'+roles.map(f=>f.label).join(' / '):'当前未分配');
  if(pin.gpio===null)return;if(reserved){add('p','pin-unavailable','低频晶振占用；选择内部 RC 后可用。');return}
  const label=document.createElement('label');label.textContent='分配功能';const select=document.createElement('select');select.id='pinRole';select.setAttribute('aria-label','引脚分配功能');
+ const off=document.createElement('option');off.value='';off.textContent='未启用';select.append(off);
  const choices=functionFields().filter(f=>roleAllowed(pin,f));for(const f of choices){const option=document.createElement('option');option.value=f.id;option.textContent=f.label;select.append(option)}
  if(pin.ain!==null){const option=document.createElement('option');option.value='battery';option.textContent='BAT_ADC · AIN'+pin.ain;select.append(option)}
- select.value=roles.find(f=>f.id!=='lfclock')?.id||choices.find(f=>f.value==='')?.id||'row_0';label.append(select);panel.append(label);
- const help=add('p','pin-role-help',pinRoleExplanation(select.value));select.onchange=()=>help.textContent=pinRoleExplanation(select.value);
- const assign=add('button','','分配到此引脚');assign.onclick=()=>{const target=select.value;if((target==='battery'||target==='ec_adc')&&pin.ain===null){message('该引脚不支持 ADC，只能分配非 ADC 功能。',true);return}const claimed=roles.filter(f=>f.id!==target);if(claimed.length){message(pin.name+' 已用于 '+claimed.map(f=>f.label).join(' / ')+'，请先解除分配。',true);return}if(target==='battery')$('battery').value=String(pin.ain);else $(target).value=String(pin.gpio);renderPinout();message(pin.name+' → '+(target==='battery'?'BAT_ADC':$(target).getAttribute('aria-label')||'CAPS_LED'))};
- if(roles.length){const clear=add('button','secondary','解除分配');clear.onclick=()=>{for(const f of roles)$(f.id).value='';renderPinout();message(pin.name+' 已解除分配')}}
+ select.value=roles.find(f=>f.id!=='lfclock')?.id||'';label.append(select);panel.append(label);
+ add('p','pin-role-help',pinRoleExplanation(select.value));
+ select.onchange=()=>{const target=select.value;if((target==='battery'||target==='ec_adc')&&pin.ain===null){message('该引脚不支持 ADC。',true);renderPinout();return}for(const role of pinAssignments().get(pin.gpio)||[]){if(role.id==='battery')$('battery').value='';else if(role.id!=='lfclock')$(role.id).value=''}if(target==='battery')$('battery').value=String(pin.ain);else if(target)$(target).value=String(pin.gpio);renderPinout();message(target?pin.name+' → '+(target==='battery'?'BAT_ADC':$(target).getAttribute('aria-label')||'CAPS_LED'):pin.name+' 已设为未启用')};
 }
