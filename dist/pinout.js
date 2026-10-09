@@ -73,12 +73,12 @@ function pinRoleExplanation(id){
 }
 function renderPinDetails(){
  document.querySelectorAll('.pin-role-menu[data-portal="true"]').forEach(menu=>menu.remove());
- const pin=chipPins().find(p=>p.number===selectedPackagePin),panel=$('pinDetails');panel.replaceChildren();
+ const pin=chipPins().find(p=>p.number===selectedPackagePin),panel=$('pinDetails');panel.replaceChildren();panel.hidden=!pin;
  panel.classList.toggle('is-dialog',!!pin);
  const backdrop=$('pinDialogBackdrop');if(backdrop)backdrop.hidden=!pin;
  if(pin){panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-label',`引脚 ${pin.number} 详情`)}else{panel.removeAttribute('role');panel.removeAttribute('aria-modal');panel.removeAttribute('aria-label')}
  const add=(tag,className,text)=>{const el=document.createElement(tag);el.className=className;el.textContent=text;panel.append(el);return el};
- if(!pin){add('div','detail-kicker','引脚检查器');add('h3','','选择一个引脚。');add('p','','点击封装图中的管脚，查看实体位置、GPIO 编号和可分配功能。');return}
+ if(!pin)return;
  const close=document.createElement('button');close.type='button';close.className='pin-details-close';close.setAttribute('aria-label','关闭引脚详情');close.textContent='×';close.onclick=()=>{selectedPackagePin=null;renderPinout()};panel.append(close);
  const roles=pinAssignments().get(pin.gpio)||[],reserved=reservedPins().includes(pin.gpio);
  add('div','detail-kicker',`${chipInfo().package} · 管脚 ${pin.number}`);

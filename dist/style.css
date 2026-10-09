@@ -251,7 +251,7 @@ header>.step-nav{grid-column:2;grid-row:1;width:min(100%,1050px);margin:0 auto;m
 .extensions #rgbPowerField label{display:flex;flex-direction:column;align-items:stretch;white-space:normal;min-width:0}
 .extensions #rgbPowerField select{display:block;width:100%;min-width:0;box-sizing:border-box}
 .pin-side{min-width:0}
-.function-overview{margin-top:20px;padding:18px 16px;border:1px solid #e5eae1;border-radius:10px;background:#f7f9f6}
+.function-overview{margin-top:0;padding:18px 16px;border:1px solid #e5eae1;border-radius:10px;background:#f7f9f6}
 .function-overview h3{margin:0;color:#263d32;font-size:16px;line-height:1.4}
 .function-overview-count{margin:4px 0;color:#72857a;font-size:12px}
 .function-overview-legend{margin:4px 0 14px;color:#72857a;font-size:11px}
