@@ -265,3 +265,9 @@ header>.step-nav{grid-column:2;grid-row:1;width:min(100%,1050px);margin:0 auto;m
 .function-overview-list.named .function-overview-item{display:flex;align-items:center;gap:10px}
 .function-overview-list.named .function-overview-circle{width:20px;height:20px;border-width:4px;flex:none}
 .function-overview-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+.pin-dialog-backdrop{position:fixed;inset:0;z-index:999;background:rgba(20,35,29,.42);backdrop-filter:blur(2px)}
+.pin-dialog-backdrop[hidden]{display:none}
+.pin-details.is-dialog{position:fixed;z-index:1000;top:50%;left:50%;transform:translate(-50%,-50%);box-sizing:border-box;width:min(440px,calc(100vw - 32px));max-height:calc(100vh - 40px);margin:0;padding:28px 24px;overflow:auto;box-shadow:0 22px 70px rgba(22,39,31,.25)}
+.pin-details-close{position:absolute;top:10px;right:12px;width:34px!important;height:34px;min-height:34px!important;margin:0!important;padding:0!important;border:0;border-radius:50%;background:#eaf0e8;color:#405b4a;font-size:24px;line-height:1;cursor:pointer}
+.pin-details-close:hover{background:#dce8dc;color:#254d3c}
+@media(max-width:600px){.pin-details.is-dialog{padding:24px 20px;max-height:calc(100vh - 28px)}}
