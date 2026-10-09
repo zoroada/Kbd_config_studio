@@ -20,12 +20,12 @@ CSP 显示真实二维球位；aQFN73 显示实际交错外围球位；QFN 显�
 ## 扫描配置
 
 - GPIO 机械：ROW0～ROW(N-1)、COL0～COL(M-1)，低电平生成 ROW_IN。
-- 595 机械：ROW、595_DATA / 595_CLOCK / 595_LATCH；COL 对应移位寄存器输出。
+- 595 机械：ROW、595_DATA / 595_CLOCK / 595_LATCH；COL 可在键盘类型下方选择 595 芯片及 Q0～Q7 输出，显示物理引脚编号；映射写入配置和扫描驱动。
   高电平使用 HC595D_ENABLE，低电平使用 HC595_ONLY_ENABLE。驱动最多 8 行。
   NRF54 使用 SPIM20，DATA / CLOCK 限定为 P1 或 P3；随包生成 matrix_595.c。
   keyboard.cmake 延迟替换项目原矩阵源，保留其他驱动，原项目文件不被网页修改。
 - 静电容：ROW、DISCHARGE、EC_ADC、MUX_SEL0～2、MUX_EN0…。
-  COL 对应模拟多路器通道，每组 8 通道，可调整顺序；生成通道大小和映射数组。
+  键盘类型下方自动展开 4051 列映射，每组 8 列对应一颗 4051（MUX_EN），可选择 CH0～CH7 并显示物理引脚编号；生成通道大小和映射数组。
   EC_ADC 只能选择支持 AIN 的管脚，并生成 ANALOG_ADC_PIN / ANALOG_NUM_PIN。
   触发/校准参数继承 Soap40EC；NRF54 采样时间采用 Zero65 示例的数值 39。
   持久化存储大小为 9 + 2 × ROW × COL，与项目 PACKED 结构一致。
