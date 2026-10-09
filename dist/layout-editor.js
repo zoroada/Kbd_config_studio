@@ -9,7 +9,35 @@ function explicitSplitPosition(key){if(Number.isInteger(key.splitGroup)&&Number.
 function splitPositions(keys){const result=new Map(),groups=new Map(),usedGroups=new Set(),cells=new Map();for(const key of keys||[]){const cell=`${key.row},${key.col}`,members=cells.get(cell)||[];members.push(key);cells.set(cell,members);const position=explicitSplitPosition(key);if(position){result.set(key.id,position);usedGroups.add(position.group)}}let nextGroup=0;for(const members of cells.values()){if(members.length<2)continue;const existing=members.map(key=>result.get(key.id)).find(Boolean);let group=existing?.group;if(group===undefined){while(usedGroups.has(nextGroup))nextGroup++;group=nextGroup++;usedGroups.add(group)}const taken=groups.get(group)||new Set();for(const key of members){const position=result.get(key.id);if(position?.group===group)taken.add(position.variant)}for(const key of members)if(!result.has(key.id)){let variant=0;while(taken.has(variant))variant++;result.set(key.id,{group,variant});taken.add(variant)}groups.set(group,taken)}return result}
 function splitGroupRequirements(){const positions=[...splitPositions(layoutKeys||[]).values()],maxGroup=positions.length?Math.max(...positions.map(position=>position.group)):-1,variantMax=Array.from({length:maxGroup+1},(_,group)=>positions.filter(position=>position.group===group).reduce((max,position)=>Math.max(max,position.variant),-1));return{maxGroup,variantMax}}
 function ensureSplitLabels(){const requirements=splitGroupRequirements();if(!layoutLabels&&requirements.maxGroup<0)return;layoutLabels=Array.isArray(layoutLabels)?layoutLabels:[];while(layoutLabels.length<=requirements.maxGroup)layoutLabels.push([`分裂组 ${layoutLabels.length+1}`,'配列 0']);for(let group=0;group<layoutLabels.length;group++){if(!Array.isArray(layoutLabels[group]))layoutLabels[group]=[`分裂组 ${group+1}`,'配列 0'];if(!layoutLabels[group][0])layoutLabels[group][0]=`分裂组 ${group+1}`;const minVariant=requirements.variantMax[group]??-1;while(layoutLabels[group].length<Math.max(2,minVariant+2))layoutLabels[group].push(`配列 ${layoutLabels[group].length-1}`)}}
-function renderSplitGroupSettings(){const host=$('splitGroupSettings'),countInput=$('splitGroupCountInput');if(!host||!countInput)return;const requirements=splitGroupRequirements();ensureSplitLabels();const count=Math.max(layoutLabels?.length||0,requirements.maxGroup+1);countInput.value=String(count);countInput.min=String(requirements.maxGroup+1);host.replaceChildren();if(!count){const empty=document.createElement('p');empty.className='split-group-empty';empty.textContent='暂无分裂组，可增加组数后设置名称和配列上限。';host.append(empty);return}for(let group=0;group<count;group++){const labels=layoutLabels[group],actualMax=requirements.variantMax[group]??-1,row=document.createElement('div');row.className='split-group-row';row.innerHTML=`<div class="split-group-row-title">组 ${group}</div><label>名称<input type="text" maxlength="32" value=""></label><label>最大配列号<input type="number" min="${Math.max(0,actualMax)}" max="31" value="${Math.max(0,labels.length-2)}"></label>`;const nameInput=row.querySelector('input[type="text"]'),maxInput=row.querySelector('input[type="number"]');nameInput.value=labels[0]||`分裂组 ${group+1}`;nameInput.oninput=()=>{labels[0]=nameInput.value||`分裂组 ${group+1}`};maxInput.onchange=()=>{const max=Math.min(31,Math.max(actualMax,Number(maxInput.value)||0));maxInput.value=String(max);const target=max+2;while(labels.length<target)labels.push(`配列 ${labels.length-1}`);labels.length=target;renderSplitGroupSettings()};host.append(row)}}
+function renderSplitGroupSettings(){
+  const host=$('splitGroupSettings'),countInput=$('splitGroupCountInput');
+  if(!host||!countInput)return;
+  const requirements=splitGroupRequirements();
+  ensureSplitLabels();
+  const count=Math.max(layoutLabels?.length||0,requirements.maxGroup+1);
+  countInput.value=String(count);
+  countInput.min=String(requirements.maxGroup+1);
+  host.replaceChildren();
+  if(!count){const empty=document.createElement('p');empty.className='split-group-empty';empty.textContent='暂无分裂组，可增加组数后设置名称和配列上限。';host.append(empty);return}
+  for(let group=0;group<count;group++){
+    const labels=layoutLabels[group],actualMax=requirements.variantMax[group]??-1;
+    const row=document.createElement('div');row.className='split-group-row';
+    row.innerHTML=`<div class="split-group-row-head"><span class="split-group-row-title">${group}</span><label>名称<input class="split-group-name" type="text" maxlength="32"></label><label>最大配列号<input class="split-group-max-input" type="number" min="${Math.max(0,actualMax)}" max="31" value="${Math.max(0,labels.length-2)}"></label></div><div class="split-variant-settings"></div>`;
+    const nameInput=row.querySelector('.split-group-name'),maxInput=row.querySelector('.split-group-max-input'),variants=row.querySelector('.split-variant-settings');
+    nameInput.value=labels[0]||`分裂组 ${group+1}`;
+    nameInput.oninput=()=>{labels[0]=nameInput.value||`分裂组 ${group+1}`};
+    maxInput.onchange=()=>{const max=Math.min(31,Math.max(actualMax,Number(maxInput.value)||0));maxInput.value=String(max);const target=max+2;while(labels.length<target)labels.push(`配列 ${labels.length-1}`);labels.length=target;renderSplitGroupSettings()};
+    const maxVariant=Math.max(0,labels.length-2);
+    for(let variant=0;variant<=maxVariant;variant++){
+      const item=document.createElement('label');item.className='split-variant-item';
+      item.innerHTML=`配列 ${variant}<input type="text" maxlength="32" aria-label="组 ${group} 配列 ${variant} 名称">`;
+      const input=item.querySelector('input');input.value=labels[variant+1]||`配列 ${variant}`;
+      input.oninput=()=>{labels[variant+1]=input.value||`配列 ${variant}`};
+      variants.append(item);
+    }
+    host.append(row);
+  }
+}
 function updateSplitGroupSummary(){const maxLabel=$('splitGroupMax');if(!maxLabel)return;const {maxGroup}=splitGroupRequirements();maxLabel.textContent=maxGroup<0?'最大组号：无':`最大组号：${maxGroup}`;renderSplitGroupSettings()}
 $('splitGroupCountInput').onchange=()=>{const input=$('splitGroupCountInput'),requirements=splitGroupRequirements(),count=Math.min(32,Math.max(requirements.maxGroup+1,Number(input.value)||0));ensureSplitLabels();layoutLabels=Array.isArray(layoutLabels)?layoutLabels:[];while(layoutLabels.length<count)layoutLabels.push([`分裂组 ${layoutLabels.length+1}`,'配列 0']);layoutLabels.length=count;renderSplitGroupSettings()}
 function splitLegend(key,position){let tail=String(key.tail||'');if(!position)return tail;const lines=tail?tail.slice(1).split('\n'):[];while(lines.length<3)lines.push('');lines[2]=`${position.group},${position.variant}`;return '\n'+lines.join('\n')}
