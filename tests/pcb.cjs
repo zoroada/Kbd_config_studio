@@ -13,9 +13,18 @@ const result=context.buildKicadPcb(keys,templates),pcb=result.content;
 if(result.components!==5||result.sockets!==3||result.diodes!==2)throw Error('BAT54C 应按同一 ROW 的两键共用封装。');
 if(!pcb.includes('(footprint "Keyboard:MX_KEY"')||!pcb.includes('(footprint "Keyboard:BAT54C"'))throw Error('缺少参考板封装。');
 for(const net of ['ROW0','ROW1','COL0','COL1','KEY_0_0','KEY_0_1','KEY_1_0'])if(!new RegExp(`\\(net \\d+ \"${net}\"\\)`).test(pcb))throw Error(`缺少网络 ${net}。`);
-for(const [ref,pad,net] of [['SW1','1','COL0'],['SW1','2','KEY_0_0'],['D1','1','KEY_0_0'],['D1','2','KEY_0_1'],['D1','3','ROW0'],['SW2','1','COL1'],['D2','1','KEY_1_0'],['D2','3','ROW1']]){
+for(const [ref,pad,net] of [['D1','3','ROW0'],['D2','3','ROW1']]){
   const start=pcb.indexOf(`(property "Reference" "${ref}"`),begin=pcb.lastIndexOf('(footprint ',start),end=pcb.indexOf('\n  )',start),footprint=pcb.slice(begin,end);
   if(!footprint.includes(`(pad "${pad}"`)||!footprint.includes(`(net `)||!footprint.includes(`"${net}"`))throw Error(`${ref} 的 ${pad} 网络没有对应 ${net}。`);
 }
+for(const assignment of result.socketAssignments){
+  const start=pcb.indexOf(`(property "Reference" "${assignment.ref}"`),begin=pcb.lastIndexOf('(footprint ',start),end=pcb.indexOf('\n  )',start),footprint=pcb.slice(begin,end);
+  for(const [pad,net] of [[assignment.nearPad,assignment.nearNet],[assignment.farPad,assignment.farNet]])if(!footprint.includes(`(pad "${pad}"`)||!footprint.includes(`"${net}"`))throw Error(`${assignment.ref} 的 ${pad} 网络未按二极管距离设置为 ${net}。`);
+  const diodeStart=pcb.indexOf(`(property "Reference" "D${assignment.row===0?'1':'2'}"`),diodeBegin=pcb.lastIndexOf('(footprint ',diodeStart),diodeEnd=pcb.indexOf('\n  )',diodeStart),diode=pcb.slice(diodeBegin,diodeEnd);
+  if(!diode.includes(`(pad "${assignment.diodePad}"`)||!diode.includes(`"${assignment.nearNet}"`))throw Error(`${assignment.ref} 的二极管引脚没有与最近轴座引脚共享网络。`);
+}
+if((pcb.match(/\(fp_text user "BAT54C"/g)||[]).length!==result.diodes)throw Error('BAT54C 丝印名称缺失。');
+if(/\(property "Reference" "SW\d+"[^\n]*\(layer "B\.SilkS"\)/.test(pcb))throw Error('轴座参考编号不应压在丝印轮廓上。');
+for(const arc of pcb.match(/\(fp_arc[^\n]+/g)||[]){const start=arc.match(/\(start ([^ ]+) ([^)]+)\)/),mid=arc.match(/\(mid ([^ ]+) ([^)]+)\)/),end=arc.match(/\(end ([^ ]+) ([^)]+)\)/);if(!start||!mid||!end)throw Error('丝印弧线格式错误。');}
 let depth=0;for(const c of pcb){if(c==='(')depth++;if(c===')')depth--;if(depth<0)throw Error('KiCad PCB 文件括号格式错误。')}if(depth!==0)throw Error('KiCad PCB 文件括号未闭合。');
 console.log('PCB generation checks passed.');
