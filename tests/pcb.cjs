@@ -41,6 +41,15 @@ const spatialKeys=[
 ];
 const spatial=context.buildKicadPcb(spatialKeys,templates);
 if(spatial.diodes!==2||spatial.diodeAssignments.length!==2)throw Error('每两个同 ROW 的实体按键应共用一颗 BAT54C。');
+const overlappingSplit=context.buildKicadPcb([
+  {x:0,y:0,w:1,h:1,r:0,rx:0,ry:0,row:3,col:0,splitGroup:0,splitVariant:0},
+  {x:10,y:0,w:1,h:1,r:0,rx:0,ry:0,row:3,col:0,splitGroup:0,splitVariant:1},
+  {x:2,y:0,w:1,h:1,r:0,rx:0,ry:0,row:3,col:1}
+],templates);
+if(overlappingSplit.sockets!==2||overlappingSplit.diodes!==1||overlappingSplit.geometry.ignoredOverlaps!==1)throw Error('重合分裂配列应按唯一 ROW/COL 点位计算轴座与二极管，忽略较远的分裂位置。');
+const splitDiode=overlappingSplit.items.find(item=>item.template==='BAT54C');
+if(Math.abs(splitDiode.at.x-28.575)>1e-4)throw Error('分裂重合后，BAT54C 应放在保留的近侧按键与相邻按键正中间。');
+if(!overlappingSplit.diodeAssignments[0].members.includes('SW1')||overlappingSplit.diodeAssignments[0].members.includes('SW3'))throw Error('距离相邻按键较远的分裂变体不得进入 PCB 配对。');
 const vertical=context.buildKicadPcb([
   {x:0,y:0,w:1,h:1,r:0,rx:0,ry:0,row:0,col:0},
   {x:0,y:4,w:1,h:1,r:0,rx:0,ry:0,row:1,col:0}

@@ -5,7 +5,20 @@
   const isRotaryEncoder=key=>key?.rotaryEncoder===true||/\n{8,}e\s*$/i.test(String(key?.tail??key?.label??''));
   function pcbGeometry(keys,pitch=19.05,margin=9.525){
     if(!Array.isArray(keys)||!keys.length)throw Error('布局没有按键，无法生成 PCB。');
-    const physicalKeys=keys.filter(key=>!isRotaryEncoder(key));
+    const candidates=keys.filter(key=>!isRotaryEncoder(key));
+    // Split variants can describe the same electrical ROW/COL point at two
+    // alternative physical positions. A PCB has one switch and one diode for
+    // that matrix point, so keep the variant nearest to another real switch.
+    const cells=new Map();
+    for(const key of candidates){const cell=`${Number(key.row)},${Number(key.col)}`,members=cells.get(cell)||[];members.push(key);cells.set(cell,members)}
+    const centers=new Map(candidates.map(key=>[key,{x:Number(key.x)+Number(key.w)/2,y:Number(key.y)+Number(key.h)/2}]));
+    const physicalKeys=[];
+    for(const members of cells.values()){
+      if(members.length===1){physicalKeys.push(members[0]);continue}
+      const otherKeys=candidates.filter(key=>!members.includes(key)&&Number(key.row)===Number(members[0].row));
+      const score=key=>otherKeys.length?Math.min(...otherKeys.map(other=>Math.hypot(centers.get(key).x-centers.get(other).x,centers.get(key).y-centers.get(other).y))):0;
+      physicalKeys.push(members.reduce((best,key)=>score(key)<score(best)?key:best));
+    }
     if(!physicalKeys.length)throw Error('布局中没有需要放置轴座的普通按键。');
     const points=physicalKeys.map(key=>{
       if(!Number.isFinite(key.x)||!Number.isFinite(key.y)||!Number.isFinite(key.w)||!Number.isFinite(key.h))throw Error('布局按键坐标无效。');
@@ -16,7 +29,7 @@
     // KLE and KiCad both use increasing Y toward the bottom of the board view.
     // Keeping that direction places offset keys on the same side as the layout
     // preview (the previous maxY - p.y mirrored those keys vertically).
-    return{keys:points.map(p=>({...p,x:margin+(p.x-minX)*pitch,y:margin+(p.y-minY)*pitch})),width:(maxX-minX)*pitch+2*margin,height:(maxY-minY)*pitch+2*margin};
+    return{keys:points.map(p=>({...p,x:margin+(p.x-minX)*pitch,y:margin+(p.y-minY)*pitch})),width:(maxX-minX)*pitch+2*margin,height:(maxY-minY)*pitch+2*margin,ignoredOverlaps:candidates.length-physicalKeys.length};
   }
   function buildKicadPcb(keys,templates){
     const geo=pcbGeometry(keys),nets=new Map([['',0]]),netId=name=>{if(!nets.has(name))nets.set(name,nets.size);return nets.get(name)};
@@ -32,7 +45,7 @@
       while(remaining.length>1){let bestI=0,bestJ=1,bestDistance=Infinity;for(let i=0;i<remaining.length;i++)for(let j=i+1;j<remaining.length;j++){const a=remaining[i].point,b=remaining[j].point,distance=Math.hypot(a.x-b.x,a.y-b.y);if(distance<bestDistance){bestDistance=distance;bestI=i;bestJ=j}}const pair=[remaining[bestI],remaining[bestJ]];remaining.splice(bestJ,1);remaining.splice(bestI,1);pairs.push(pair)}
       if(remaining.length)pairs.push([remaining[0]]);
       for(const members of pairs){const[first,second]=members;let rotation,center;
-      if(second){const dx=second.point.x-first.point.x,dy=second.point.y-first.point.y,length=Math.hypot(dx,dy)||1,axis=Math.atan2(dy,dx),normal={x:-Math.sin(axis),y:Math.cos(axis)},sign=normal.y<0?-1:1;rotation=axis*180/Math.PI;center={x:(first.point.x+second.point.x)/2+normal.x*sign*.889,y:(first.point.y+second.point.y)/2+normal.y*sign*.889}}
+      if(second){const dx=second.point.x-first.point.x,dy=second.point.y-first.point.y,axis=Math.atan2(dy,dx);rotation=axis*180/Math.PI;center={x:(first.point.x+second.point.x)/2,y:(first.point.y+second.point.y)/2}}
       else{const angle=(Number(first.key.r)||0)*Math.PI/180,axis={x:Math.cos(angle),y:Math.sin(angle)},normal={x:-axis.y,y:axis.x},towardCenter=(geo.width/2-first.point.x)*axis.x+(geo.height/2-first.point.y)*axis.y,side=towardCenter>=0?1:-1;rotation=angle*180/Math.PI;center={x:first.point.x+axis.x*side*8+normal.x*.889,y:first.point.y+axis.y*side*8+normal.y*.889}}
       // Preserve the reference BAT54C silkscreen geometry. Route each switch's
       // diode-side pad to the physically nearest diode input, with the other
