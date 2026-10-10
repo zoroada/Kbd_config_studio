@@ -393,3 +393,8 @@ header>.step-nav{grid-column:2;grid-row:1;width:min(100%,1050px);margin:0 auto;m
 .matrix-workspace.layout-preview-active .layout-subnav{flex-wrap:nowrap}
 #cadPreviewSvg,#pcbPreviewSvg{width:min(90%,1500px);height:auto;max-width:1500px;max-height:92%;overflow:hidden}
 @media(max-width:600px){.layout-workspace-nav,.matrix-workspace.layout-preview-active .layout-workspace-nav{align-items:stretch;flex-direction:column}.layout-subnav{width:100%}.layout-subnav .layout-subtab{padding:9px 5px;font-size:11px}.cad-preview-stage,.pcb-preview-page .cad-preview-stage{height:min(55vh,480px);min-height:220px;padding:10px}#cadPreviewSvg,#pcbPreviewSvg{width:96%;height:auto;max-height:92%}}
+
+/* Keep the key inspector title, matrix position and split-key note on one line. */
+.key-inspector .inspector-summary{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:18px;min-width:0;flex-wrap:wrap}
+.key-inspector .inspector-summary .detail-kicker,.key-inspector .inspector-summary h3{grid-column:auto;margin:0}
+.key-inspector .inspector-summary .split-key-status{margin:0;white-space:nowrap}

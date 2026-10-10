@@ -101,9 +101,9 @@ function addLayoutKey(kind,rows,cols,splitOptions={}){
 function escapeAttribute(value){return String(value).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
 function renderKeyInspector(rows,cols){
   const key=layoutKeys.find(k=>k.id===selectedLayoutKey),panel=$('keyInspector'),revision=++keyInspectorRevision;
-  if(!key){panel.onfocusout=null;panel.innerHTML='<div class="detail-kicker">按键属性</div><h3>选择一个键帽</h3>';return}
+  if(!key){panel.onfocusout=null;panel.innerHTML='<div class="inspector-summary"><div class="detail-kicker">按键属性</div><h3>选择一个键帽</h3></div>';return}
   const secondary=key.secondary||{},position=splitPositions(layoutKeys).get(key.id),sharedPoint=duplicateMatrixCells(layoutKeys).has(`${key.row},${key.col}`);ensureSplitLabels();const configuredGroups=layoutLabels||[];
-  panel.innerHTML=`<div class="detail-kicker">按键属性</div><h3>ROW${key.row} / COL${key.col}</h3>${sharedPoint?'<p class="split-key-status">分裂按键 · 与其他键帽共用此矩阵点位</p>':''}
+  panel.innerHTML=`<div class="inspector-summary"><div class="detail-kicker">按键属性</div><h3>ROW${key.row} / COL${key.col}</h3>${sharedPoint?'<p class="split-key-status">分裂按键 · 与其他键帽共用此矩阵点位</p>':''}</div>
   <section class="inspector-group inspector-matrix"><h4>矩阵点位</h4><div class="inspector-pair">
   <label class="key-property">ROW<input id="keyRow" type="number" min="0" max="${rows-1}" value="${key.row}"></label><label class="key-property">COL<input id="keyCol" type="number" min="0" max="${cols-1}" value="${key.col}"></label></div>
   <label class="key-property">默认键码<input id="keyCode" value="${escapeAttribute(key.code)}" placeholder="KC_A"></label></section>
