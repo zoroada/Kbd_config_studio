@@ -63,6 +63,13 @@ const wideOverlap=context.buildKicadPcb([
 ],templates);
 if(wideOverlap.sockets!==2||wideOverlap.geometry.keys[0].key.w!==1||wideOverlap.geometry.keys[0].key.x!==8)throw Error('7u 大键与普通键点位重合时，必须忽略大键并采用普通键中心。');
 if(wideOverlap.diodes!==1||Math.abs(wideOverlap.items.find(item=>item.template==='BAT54C').at.x-28.575)>1e-4)throw Error('重合大键场景中的二极管应根据普通键与相邻键的中心计算。');
+const sharedMatrixKeys=context.buildKicadPcb([
+  {x:0,y:0,w:1,h:1,r:0,rx:0,ry:0,row:1,col:4},
+  {x:2,y:0,w:1,h:1,r:0,rx:0,ry:0,row:1,col:4},
+  {x:3,y:0,w:1,h:1,r:0,rx:0,ry:0,row:1,col:5}
+],templates);
+if(sharedMatrixKeys.sockets!==3||sharedMatrixKeys.socketAssignments.length!==3)throw Error('不同物理位置的普通按键即使共享 ROW/COL，也必须各自生成轴座并分配二极管引脚。');
+if(sharedMatrixKeys.items.filter(item=>item.template==='MX_KEY').length!==3)throw Error('PCB 输出中每个普通物理按键都必须有 MX_KEY 封装。');
 const diodeModes=context.buildKicadPcb([
   {x:0,y:0,w:1,h:1,r:0,rx:0,ry:0,row:0,col:0,separateDiode:true},
   {x:1,y:0,w:1,h:1,r:0,rx:0,ry:0,row:0,col:1},

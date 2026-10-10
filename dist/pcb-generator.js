@@ -3,22 +3,39 @@
   'use strict';
   const fmt=n=>Number(n.toFixed(4)).toString();
   const isRotaryEncoder=key=>key?.rotaryEncoder===true||/\n{8,}e\s*$/i.test(String(key?.tail??key?.label??''));
+  const splitPosition=key=>{
+    if(Number.isInteger(key?.splitGroup)&&Number.isInteger(key?.splitVariant))return{group:key.splitGroup,variant:key.splitVariant};
+    const match=String(key?.tail??key?.label??'').match(/\n\n\n(\d+),(\d+)(?:\n|$)/);
+    return match?{group:Number(match[1]),variant:Number(match[2])}:null;
+  };
   function pcbGeometry(keys,pitch=19.05,margin=9.525){
     if(!Array.isArray(keys)||!keys.length)throw Error('布局没有按键，无法生成 PCB。');
     const candidates=keys.filter(key=>!isRotaryEncoder(key));
-    // Split variants can describe the same electrical ROW/COL point at two
-    // alternative physical positions. A PCB has one switch and one diode for
-    // that matrix point, so keep the variant nearest to another real switch.
+    // Only explicit split variants describe alternative physical positions.
+    // Ordinary keys may intentionally share a ROW/COL point and still each
+    // need a physical MX_KEY footprint in the exported board.
     const cells=new Map();
     for(const key of candidates){const cell=`${Number(key.row)},${Number(key.col)}`,members=cells.get(cell)||[];members.push(key);cells.set(cell,members)}
     const centers=new Map(candidates.map(key=>[key,{x:Number(key.x)+Number(key.w)/2,y:Number(key.y)+Number(key.h)/2}]));
     const physicalKeys=[];
     for(const members of cells.values()){
-      if(members.length===1){physicalKeys.push(members[0]);continue}
-      const otherKeys=candidates.filter(key=>!members.includes(key)&&Number(key.row)===Number(members[0].row));
-      const score=key=>otherKeys.length?Math.min(...otherKeys.map(other=>Math.hypot(centers.get(key).x-centers.get(other).x,centers.get(key).y-centers.get(other).y))):0;
-      const normalKeys=members.filter(key=>Math.max(Number(key.w)||1,Number(key.secondary?.w2)||0)<6.75),eligible=normalKeys.length?normalKeys:members;
-      physicalKeys.push(eligible.reduce((best,key)=>score(key)<score(best)?key:best));
+      const splitGroups=new Map();
+      for(const key of members){const split=splitPosition(key);if(!split)continue;const alternatives=splitGroups.get(split.group)||[];alternatives.push(key);splitGroups.set(split.group,alternatives)}
+      const replaced=new Set();
+      for(const alternatives of splitGroups.values()){
+        if(alternatives.length<2)continue;
+        const otherKeys=candidates.filter(key=>!alternatives.includes(key)&&Number(key.row)===Number(alternatives[0].row));
+        const score=key=>otherKeys.length?Math.min(...otherKeys.map(other=>Math.hypot(centers.get(key).x-centers.get(other).x,centers.get(key).y-centers.get(other).y))):0;
+        const normalKeys=alternatives.filter(key=>Math.max(Number(key.w)||1,Number(key.secondary?.w2)||0)<6.75),eligible=normalKeys.length?normalKeys:alternatives;
+        const kept=eligible.reduce((best,key)=>score(key)<score(best)?key:best);
+        for(const key of alternatives)if(key!==kept)replaced.add(key);
+      }
+      // When a regular key and a 7u+ key use the same matrix point, the wide
+      // key is the alternate representation described by the layout; keep the
+      // normal switch center for the socket and its diode placement.
+      const normalKeys=members.filter(key=>Math.max(Number(key.w)||1,Number(key.secondary?.w2)||0)<6.75&&!replaced.has(key));
+      if(normalKeys.length)for(const key of members)if(Math.max(Number(key.w)||1,Number(key.secondary?.w2)||0)>=6.75)replaced.add(key);
+      for(const key of members)if(!replaced.has(key))physicalKeys.push(key);
     }
     if(!physicalKeys.length)throw Error('布局中没有需要放置轴座的普通按键。');
     const points=physicalKeys.map(key=>{
