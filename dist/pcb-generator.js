@@ -2,7 +2,7 @@
 (function(root){
   'use strict';
   const fmt=n=>Number(n.toFixed(4)).toString();
-  function pcbGeometry(keys,pitch=19.05,margin=20){
+  function pcbGeometry(keys,pitch=19.05,margin=9.525){
     if(!Array.isArray(keys)||!keys.length)throw Error('布局没有按键，无法生成 PCB。');
     const points=keys.map(key=>{
       if(!Number.isFinite(key.x)||!Number.isFinite(key.y)||!Number.isFinite(key.w)||!Number.isFinite(key.h))throw Error('布局按键坐标无效。');
