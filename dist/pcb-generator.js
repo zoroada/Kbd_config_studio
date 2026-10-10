@@ -14,12 +14,20 @@
   }
   function buildKicadPcb(keys,templates){
     const geo=pcbGeometry(keys),nets=new Map([['',0]]),netId=name=>{if(!nets.has(name))nets.set(name,nets.size);return nets.get(name)};
-    const items=[],rows=new Map(),socketAssignments=[];
+    const items=[],rows=new Map(),socketAssignments=[],diodeAssignments=[];
     const transform=(origin,offset,rotation)=>{const angle=rotation*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle);return{x:origin.x+offset[0]*c-offset[1]*s,y:origin.y+offset[0]*s+offset[1]*c}};
     geo.keys.forEach((point,index)=>{const key=point.key,row=Number(key.row),col=Number(key.col),internal=`KEY_${row}_${col}`,cnet=`COL${col}`;netId(`ROW${row}`);netId(cnet);netId(internal);const socketItem={template:'MX_KEY',ref:'SW'+(index+1),value:'MX_KEY',at:point,rotation:Number(key.r)||0,padNets:{}};items.push(socketItem);const group=rows.get(row)||[];group.push({point,key,internal,cnet,socketItem});rows.set(row,group)});
     let diodeIndex=1;
     const socketSignalPads=templates.MX_KEY.pads.filter(p=>p.number==='1'||p.number==='2'),diodeInputPads=templates.BAT54C.pads.filter(p=>p.number==='1'||p.number==='2');
-    for(const[row,group]of rows){group.sort((a,b)=>Number(a.key.col)-Number(b.key.col));for(let i=0;i<group.length;i+=2){const first=group[i],second=group[i+1],members=second?[first,second]:[first],rotation=Number(first.key.r)||0,angle=rotation*Math.PI/180;let center;if(second){center={x:(first.point.x+second.point.x)/2,y:(first.point.y+second.point.y)/2+0.889}}else{const dx=-13.2969,dy=0.889;center={x:first.point.x+dx*Math.cos(angle)-dy*Math.sin(angle),y:first.point.y+dx*Math.sin(angle)+dy*Math.cos(angle)}}
+    for(const[row,group]of rows){
+      // Matrix columns describe wiring, not physical order. Pair each row's
+      // switches by physical proximity so a shared diode lands between them.
+      const remaining=group.slice(),pairs=[];
+      while(remaining.length>1){let bestI=0,bestJ=1,bestDistance=Infinity;for(let i=0;i<remaining.length;i++)for(let j=i+1;j<remaining.length;j++){const a=remaining[i].point,b=remaining[j].point,distance=Math.hypot(a.x-b.x,a.y-b.y);if(distance<bestDistance){bestDistance=distance;bestI=i;bestJ=j}}const pair=[remaining[bestI],remaining[bestJ]];remaining.splice(bestJ,1);remaining.splice(bestI,1);pairs.push(pair)}
+      if(remaining.length)pairs.push([remaining[0]]);
+      for(const members of pairs){const[first,second]=members;let rotation,center;
+      if(second){const dx=second.point.x-first.point.x,dy=second.point.y-first.point.y,length=Math.hypot(dx,dy)||1,axis=Math.atan2(dy,dx),normal={x:-Math.sin(axis),y:Math.cos(axis)},sign=normal.y<0?-1:1;rotation=axis*180/Math.PI;center={x:(first.point.x+second.point.x)/2+normal.x*sign*.889,y:(first.point.y+second.point.y)/2+normal.y*sign*.889}}
+      else{const angle=(Number(first.key.r)||0)*Math.PI/180,axis={x:Math.cos(angle),y:Math.sin(angle)},normal={x:-axis.y,y:axis.x},towardCenter=(geo.width/2-first.point.x)*axis.x+(geo.height/2-first.point.y)*axis.y,side=towardCenter>=0?1:-1;rotation=angle*180/Math.PI;center={x:first.point.x+axis.x*side*8+normal.x*.889,y:first.point.y+axis.y*side*8+normal.y*.889}}
       // Preserve the reference BAT54C silkscreen geometry. Route each switch's
       // diode-side pad to the physically nearest diode input, with the other
       // switch pad carrying the column net.
@@ -28,8 +36,8 @@
       let best=null;
       if(second){for(const left of assignments[0].choices)for(const right of assignments[1].choices)for(const swap of [false,true]){const p0=diodeWorld[swap?1:0],p1=diodeWorld[swap?0:1],cost=Math.hypot(left.point.x-p0.point.x,left.point.y-p0.point.y)+Math.hypot(right.point.x-p1.point.x,right.point.y-p1.point.y);if(!best||cost<best.cost)best={cost,pairs:[{...left,diodePad:p0.diodePad},{...right,diodePad:p1.diodePad}]}}}
       else{for(const choice of assignments[0].choices)for(const diode of diodeWorld){const cost=Math.hypot(choice.point.x-diode.point.x,choice.point.y-diode.point.y);if(!best||cost<best.cost)best={cost,pairs:[{...choice,diodePad:diode.diodePad}]}}}
-      const padNets={'3':`ROW${row}`};for(const pair of best.pairs){const{member,socketPad,diodePad}=pair;member.socketItem.padNets[socketPad.number]=member.internal;member.socketItem.padNets[socketSignalPads.find(p=>p.number!==socketPad.number).number]=member.cnet;padNets[diodePad.number]=member.internal;socketAssignments.push({row:Number(row),col:Number(member.key.col),ref:member.socketItem.ref,nearPad:socketPad.number,farPad:socketSignalPads.find(p=>p.number!==socketPad.number).number,diodePad:diodePad.number,nearNet:member.internal,farNet:member.cnet})}
-      items.push({template:'BAT54C',ref:'D'+diodeIndex++,value:'BAT54C',at:center,rotation,padNets})}}
+      const diodeRef='D'+diodeIndex++,padNets={'3':`ROW${row}`};for(const pair of best.pairs){const{member,socketPad,diodePad}=pair;member.socketItem.padNets[socketPad.number]=member.internal;member.socketItem.padNets[socketSignalPads.find(p=>p.number!==socketPad.number).number]=member.cnet;padNets[diodePad.number]=member.internal;socketAssignments.push({row:Number(row),col:Number(member.key.col),ref:member.socketItem.ref,diodeRef,nearPad:socketPad.number,farPad:socketSignalPads.find(p=>p.number!==socketPad.number).number,diodePad:diodePad.number,nearNet:member.internal,farNet:member.cnet})}
+      items.push({template:'BAT54C',ref:diodeRef,value:'BAT54C',at:center,rotation,padNets});diodeAssignments.push({ref:diodeRef,row:Number(row),members:members.map(member=>member.socketItem.ref),at:center})}}
     const q=[];q.push('(kicad_pcb (version 20250114) (generator "keyboard-layout-studio")','  (general (thickness 1.6))','  (paper "A4")','  (layers (0 "F.Cu" signal) (31 "B.Cu" signal) (36 "B.SilkS" user "b.silkscreen") (37 "F.SilkS" user "f.silkscreen") (44 "Edge.Cuts" user))','  (setup (pad_to_mask_clearance 0) (allow_soldermask_bridges_in_footprints no))');
     for(const[name,id]of nets)if(name)q.push(`  (net ${id} ${JSON.stringify(name)})`);
     const padLines=(fp,item)=>fp.pads.map(p=>{
@@ -48,7 +56,7 @@
       for(const a of fp.silkArcs){let sweep=(a.end-a.start)%360;if(sweep<0)sweep+=360;const point=angle=>[a.center[0]+a.radius*Math.cos(angle*Math.PI/180),a.center[1]-a.radius*Math.sin(angle*Math.PI/180)],start=point(a.start),mid=point(a.start+sweep/2),end=point(a.start+sweep);q.push(`    (fp_arc (start ${start.map(fmt).join(' ')}) (mid ${mid.map(fmt).join(' ')}) (end ${end.map(fmt).join(' ')}) (stroke (width ${fmt(a.width)}) (type default)) (layer "B.SilkS"))`)}
       q.push(padLines(fp,item),'  )');
     }
-    q.push(`  (gr_rect (start 0 0) (end ${fmt(geo.width)} ${fmt(geo.height)}) (stroke (width 0.05) (type default)) (fill none) (layer "Edge.Cuts"))`,'  )');return{content:q.join('\n')+'\n',geometry:geo,components:items.length,sockets:geo.keys.length,diodes:diodeIndex-1,nets:[...nets.keys()].filter(Boolean),socketAssignments};
+    q.push(`  (gr_rect (start 0 0) (end ${fmt(geo.width)} ${fmt(geo.height)}) (stroke (width 0.05) (type default)) (fill none) (layer "Edge.Cuts"))`,'  )');return{content:q.join('\n')+'\n',geometry:geo,items,components:items.length,sockets:geo.keys.length,diodes:diodeIndex-1,nets:[...nets.keys()].filter(Boolean),socketAssignments,diodeAssignments};
   }
   root.pcbGeometry=pcbGeometry;root.buildKicadPcb=buildKicadPcb;
 })(globalThis);

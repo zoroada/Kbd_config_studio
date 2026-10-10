@@ -11,6 +11,7 @@ const keys=[
 ];
 const result=context.buildKicadPcb(keys,templates),pcb=result.content;
 if(result.components!==5||result.sockets!==3||result.diodes!==2)throw Error('BAT54C 应按同一 ROW 的两键共用封装。');
+for(const diode of result.items.filter(item=>item.template==='BAT54C'))if(diode.at.x<1.5||diode.at.y<1.5||diode.at.x>result.geometry.width-1.5||diode.at.y>result.geometry.height-1.5)throw Error('奇数键行的 BAT54C 封装不能超出 PCB 外框。');
 if(!pcb.includes('(footprint "Keyboard:MX_KEY"')||!pcb.includes('(footprint "Keyboard:BAT54C"'))throw Error('缺少参考板封装。');
 for(const net of ['ROW0','ROW1','COL0','COL1','KEY_0_0','KEY_0_1','KEY_1_0'])if(!new RegExp(`\\(net \\d+ \"${net}\"\\)`).test(pcb))throw Error(`缺少网络 ${net}。`);
 for(const [ref,pad,net] of [['D1','3','ROW0'],['D2','3','ROW1']]){
@@ -20,7 +21,7 @@ for(const [ref,pad,net] of [['D1','3','ROW0'],['D2','3','ROW1']]){
 for(const assignment of result.socketAssignments){
   const start=pcb.indexOf(`(property "Reference" "${assignment.ref}"`),begin=pcb.lastIndexOf('(footprint ',start),end=pcb.indexOf('\n  )',start),footprint=pcb.slice(begin,end);
   for(const [pad,net] of [[assignment.nearPad,assignment.nearNet],[assignment.farPad,assignment.farNet]])if(!footprint.includes(`(pad "${pad}"`)||!footprint.includes(`"${net}"`))throw Error(`${assignment.ref} 的 ${pad} 网络未按二极管距离设置为 ${net}。`);
-  const diodeStart=pcb.indexOf(`(property "Reference" "D${assignment.row===0?'1':'2'}"`),diodeBegin=pcb.lastIndexOf('(footprint ',diodeStart),diodeEnd=pcb.indexOf('\n  )',diodeStart),diode=pcb.slice(diodeBegin,diodeEnd);
+  const diodeStart=pcb.indexOf(`(property "Reference" "${assignment.diodeRef}"`),diodeBegin=pcb.lastIndexOf('(footprint ',diodeStart),diodeEnd=pcb.indexOf('\n  )',diodeStart),diode=pcb.slice(diodeBegin,diodeEnd);
   if(!diode.includes(`(pad "${assignment.diodePad}"`)||!diode.includes(`"${assignment.nearNet}"`))throw Error(`${assignment.ref} 的二极管引脚没有与最近轴座引脚共享网络。`);
 }
 if((pcb.match(/\(fp_text user "BAT54C"/g)||[]).length!==result.diodes)throw Error('BAT54C 丝印名称缺失。');
@@ -30,3 +31,14 @@ for(const arc of arcs){const start=arc.match(/\(start ([^ ]+) ([^)]+)\)/),mid=ar
 for(const expected of [['3.8106 -2.6924','4.8266 -3.7084'],['-3.8094 -6.7564','-6.0954 -4.4704'],['-1.0371 -2.6924','-2.1506 -1.9127']])if(!arcs.some(arc=>arc.includes(`(start ${expected[0]})`)&&arc.includes(`(end ${expected[1]})`)))throw Error(`轴座圆弧没有连接到原始丝印端点：${expected.join(' → ')}`);
 let depth=0;for(const c of pcb){if(c==='(')depth++;if(c===')')depth--;if(depth<0)throw Error('KiCad PCB 文件括号格式错误。')}if(depth!==0)throw Error('KiCad PCB 文件括号未闭合。');
 console.log('PCB generation checks passed.');
+const spatialKeys=[
+  {x:0,y:0,w:1,h:1,r:0,rx:0,ry:0,row:2,col:8},
+  {x:1,y:0,w:1,h:1,r:0,rx:0,ry:0,row:2,col:0},
+  {x:6,y:0,w:1,h:1,r:0,rx:0,ry:0,row:2,col:1},
+  {x:7,y:0,w:1,h:1,r:0,rx:0,ry:0,row:2,col:9}
+];
+const spatial=context.buildKicadPcb(spatialKeys,templates);
+if(spatial.diodes!==2||spatial.diodeAssignments.length!==2)throw Error('每两个同 ROW 的实体按键应共用一颗 BAT54C。');
+for(const pair of spatial.diodeAssignments){if(pair.members.length!==2)throw Error('同 ROW 的二极管配对数量不正确。');const a=spatial.geometry.keys[Number(pair.members[0].slice(2))-1],b=spatial.geometry.keys[Number(pair.members[1].slice(2))-1];if(Math.abs(a.x-b.x)>19.051)throw Error('BAT54C 应优先放在物理相邻按键之间，而不是按 COL 顺序配对。');}
+for(const diode of spatial.items.filter(item=>item.template==='BAT54C'))if(diode.at.x<1.5||diode.at.y<1.5||diode.at.x>spatial.geometry.width-1.5||diode.at.y>spatial.geometry.height-1.5)throw Error('BAT54C 封装超出 PCB 外框。');
+console.log('BAT54C pairing follows physical key proximity and preview/export placements share one source.');
