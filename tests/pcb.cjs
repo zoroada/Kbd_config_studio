@@ -12,6 +12,8 @@ const keys=[
 ];
 const result=context.buildKicadPcb(keys,templates),pcb=result.content;
 if(result.components!==5||result.sockets!==3||result.diodes!==2)throw Error('BAT54C 应按同一 ROW 的两键共用封装，且旋钮不得生成轴座。');
+for(const socket of result.items.filter(item=>item.template==='MX_KEY'))for(const pad of ['1','2'])if(!socket.padNets[pad])throw Error(`${socket.ref} 的轴座焊盘 ${pad} 没有分配网络。`);
+for(const diode of result.items.filter(item=>item.template==='BAT54C'))for(const pad of ['1','2','3'])if(!diode.padNets[pad])throw Error(`${diode.ref} 的 BAT54C 焊盘 ${pad} 没有分配网络。`);
 if(result.geometry.keys.length!==3||result.geometry.width>57.2)throw Error('旋钮不得计入 PCB 实体或外框范围。');
 for(const diode of result.items.filter(item=>item.template==='BAT54C'))if(diode.at.x<1.5||diode.at.y<1.5||diode.at.x>result.geometry.width-1.5||diode.at.y>result.geometry.height-1.5)throw Error('奇数键行的 BAT54C 封装不能超出 PCB 外框。');
 if(!pcb.includes('(footprint "Keyboard:MX_KEY"')||!pcb.includes('(footprint "Keyboard:BAT54C"'))throw Error('缺少参考板封装。');
@@ -65,6 +67,8 @@ const diodeModes=context.buildKicadPcb([
 ],templates);
 if(diodeModes.diodes!==3)throw Error('独立二极管键应单独计算，同一行剩余键可共享，不同行不得共用。');
 if(!diodeModes.diodeAssignments.some(group=>group.members.length===1&&group.members[0]==='SW1'))throw Error('标记为独立二极管的按键必须单独分配 BAT54C。');
+const independentDiode=diodeModes.items.find(item=>item.template==='BAT54C'&&diodeModes.diodeAssignments.find(group=>group.ref===item.ref)?.members.length===1);
+if(!independentDiode||independentDiode.padNets['1']!==independentDiode.padNets['2'])throw Error('单键独立 BAT54C 的两个输入焊盘都必须连接到该键网络，不能遗留悬空引脚。');
 if(diodeModes.diodeAssignments.some(group=>new Set(group.members.map(ref=>diodeModes.items.find(item=>item.ref===ref)?.at.y)).size>1))throw Error('BAT54C 共享配对不得跨矩阵行。');
 const physicalRows=context.buildKicadPcb([
   {x:0,y:0,w:1,h:1,r:0,rx:0,ry:0,row:0,col:0,separateDiode:true},
