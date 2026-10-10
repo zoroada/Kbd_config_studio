@@ -1,0 +1,21 @@
+const fs=require('fs');
+const vm=require('vm');
+const path=require('path');
+const context={};vm.createContext(context);
+vm.runInContext(fs.readFileSync(path.join(__dirname,'../dist/pcb-generator.js'),'utf8'),context);
+const templates=JSON.parse(fs.readFileSync(path.join(__dirname,'../dist/pcb-footprints.json'),'utf8'));
+const keys=[
+  {x:0,y:0,w:1,h:1,r:0,rx:0,ry:0,row:0,col:0},
+  {x:1,y:0,w:2,h:1,r:0,rx:0,ry:0,row:0,col:1},
+  {x:0.25,y:1,r:0,rx:0,ry:0,w:1,h:1,row:1,col:0}
+];
+const result=context.buildKicadPcb(keys,templates),pcb=result.content;
+if(result.components!==6)throw Error('每个键必须生成一个轴座和一个二极管。');
+if(!pcb.includes('(footprint "Keyboard:MX_KEY"')||!pcb.includes('(footprint "Keyboard:BAT54C"'))throw Error('缺少参考板封装。');
+for(const net of ['ROW0','ROW1','COL0','COL1','KEY_0_0','KEY_0_1','KEY_1_0'])if(!new RegExp(`\\(net \\d+ \"${net}\"\\)`).test(pcb))throw Error(`缺少网络 ${net}。`);
+for(const [ref,pad,net] of [['SW1','1','COL0'],['SW1','2','KEY_0_0'],['D1','2','KEY_0_0'],['D1','3','ROW0'],['SW2','1','COL1'],['D3','3','ROW1']]){
+  const start=pcb.indexOf(`(property "Reference" "${ref}"`),begin=pcb.lastIndexOf('(footprint ',start),end=pcb.indexOf('\n  )',start),footprint=pcb.slice(begin,end);
+  if(!footprint.includes(`(pad "${pad}"`)||!footprint.includes(`(net `)||!footprint.includes(`"${net}"`))throw Error(`${ref} 的 ${pad} 网络没有对应 ${net}。`);
+}
+let depth=0;for(const c of pcb){if(c==='(')depth++;if(c===')')depth--;if(depth<0)throw Error('KiCad PCB 文件括号格式错误。')}if(depth!==0)throw Error('KiCad PCB 文件括号未闭合。');
+console.log('PCB generation checks passed.');
