@@ -1,0 +1,16 @@
+const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('assert');
+const source=fs.readFileSync(path.join(__dirname,'../dist/layout-editor.js'),'utf8');
+const elements={};
+const context={$:id=>elements[id]||={value:'',onclick:null},gridCodes:{},kleLayout:null,customReady:false,renderGrid:()=>{},structuredClone,message(){},Number,Math,JSON,document:{}};
+vm.createContext(context);
+vm.runInContext(source,context);
+const snap=value=>vm.runInContext(`snapLayoutDelta(${value})`,context);
+assert.equal(snap(.12),0,'sub-threshold drag should not move a key');
+assert.equal(snap(.13),.25,'positive mouse drag should snap to a quarter unit');
+assert.equal(snap(.37),.25,'drag should stay on quarter-unit increments');
+assert.equal(snap(.38),.5,'drag should round to the nearest quarter unit');
+assert.equal(snap(-.13),-.25,'negative mouse drag should snap symmetrically');
+assert.equal(snap(-.38),-.5,'negative drag should round to quarter-unit increments');
+assert.match(source,/const dx=snapLayoutDelta\(rawDx\),dy=snapLayoutDelta\(rawDy\)/,'pointer dragging must apply the quarter-unit snap before moving keys');
+assert.match(source,/if\(!layoutPointer\.moved&&dx===0&&dy===0\)return/,'sub-quarter drags should not create movement or undo history');
+console.log('Pointer dragging snaps regular keys and rotary directions to 0.25u increments.');
