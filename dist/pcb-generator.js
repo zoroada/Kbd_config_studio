@@ -65,6 +65,8 @@
       if(!second){const unused=diodeInputPads.find(p=>!padNets[p.number]);padNets[unused.number]=first.internal}
       items.push({template:'BAT54C',ref:diodeRef,value:'BAT54C',at:center,rotation,padNets});diodeAssignments.push({ref:diodeRef,row:Number(row),members:members.map(member=>member.socketItem.ref),at:center})}}
     for(const item of items){const pads=templates[item.template].pads.filter(p=>p.number);for(const pad of pads)if(!item.padNets[pad.number])throw Error(`${item.ref} 的 ${item.template} 焊盘 ${pad.number} 没有分配网络。`)}
+    if(socketAssignments.length!==geo.keys.length)throw Error('有轴座没有分配到 BAT54C 二极管引脚。');
+    for(const assignment of socketAssignments){const diode=items.find(item=>item.ref===assignment.diodeRef);if(!diode||diode.padNets[assignment.diodePad]!==assignment.nearNet)throw Error(`${assignment.ref} 没有连接到对应的 BAT54C 二极管引脚。`)}
     const q=[];q.push('(kicad_pcb (version 20250114) (generator "keyboard-layout-studio")','  (general (thickness 1.6))','  (paper "A4")','  (layers (0 "F.Cu" signal) (31 "B.Cu" signal) (36 "B.SilkS" user "b.silkscreen") (37 "F.SilkS" user "f.silkscreen") (44 "Edge.Cuts" user))','  (setup (pad_to_mask_clearance 0) (allow_soldermask_bridges_in_footprints no))');
     for(const[name,id]of nets)if(name)q.push(`  (net ${id} ${JSON.stringify(name)})`);
     const padLines=(fp,item)=>fp.pads.map(p=>{
