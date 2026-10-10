@@ -14,14 +14,10 @@
   }
   function buildKicadPcb(keys,templates){
     const geo=pcbGeometry(keys),nets=new Map([['',0]]),netId=name=>{if(!nets.has(name))nets.set(name,nets.size);return nets.get(name)};
-    const items=[];
-    geo.keys.forEach((point,index)=>{
-      const key=point.key,row=Number(key.row),col=Number(key.col),ref='SW'+(index+1),dref='D'+(index+1),internal=`KEY_${row}_${col}`;
-      const rnet=`ROW${row}`,cnet=`COL${col}`;netId(rnet);netId(cnet);netId(internal);
-      items.push({template:'MX_KEY',ref,value:'MX_KEY',at:point,rotation:Number(key.r)||0,padNets:{'1':cnet,'2':internal}});
-      const angle=(Number(key.r)||0)*Math.PI/180,dx=-13.2969,dy=0.889;
-      items.push({template:'BAT54C',ref:dref,value:'BAT54C',at:{x:point.x+dx*Math.cos(angle)-dy*Math.sin(angle),y:point.y+dx*Math.sin(angle)+dy*Math.cos(angle)},rotation:Number(key.r)||0,padNets:{'2':internal,'3':rnet}});
-    });
+    const items=[],rows=new Map();
+    geo.keys.forEach((point,index)=>{const key=point.key,row=Number(key.row),col=Number(key.col),internal=`KEY_${row}_${col}`,cnet=`COL${col}`;netId(`ROW${row}`);netId(cnet);netId(internal);items.push({template:'MX_KEY',ref:'SW'+(index+1),value:'MX_KEY',at:point,rotation:Number(key.r)||0,padNets:{'1':cnet,'2':internal}});const group=rows.get(row)||[];group.push({point,key,internal});rows.set(row,group)});
+    let diodeIndex=1;
+    for(const[row,group]of rows){group.sort((a,b)=>Number(a.key.col)-Number(b.key.col));for(let i=0;i<group.length;i+=2){const first=group[i],second=group[i+1],members=second?[first,second]:[first],rotation=Number(first.key.r)||0,angle=rotation*Math.PI/180;let center;if(second){center={x:(first.point.x+second.point.x)/2,y:(first.point.y+second.point.y)/2+0.889}}else{const dx=-13.2969,dy=0.889;center={x:first.point.x+dx*Math.cos(angle)-dy*Math.sin(angle),y:first.point.y+dx*Math.sin(angle)+dy*Math.cos(angle)}}const padNets={'1':first.internal,'3':`ROW${row}`};if(second)padNets['2']=second.internal;items.push({template:'BAT54C',ref:'D'+diodeIndex++,value:'BAT54C',at:center,rotation,padNets})}}
     const q=[];q.push('(kicad_pcb (version 20250114) (generator "keyboard-layout-studio")','  (general (thickness 1.6))','  (paper "A4")','  (layers (0 "F.Cu" signal) (31 "B.Cu" signal) (36 "B.SilkS" user "b.silkscreen") (37 "F.SilkS" user "f.silkscreen") (44 "Edge.Cuts" user))','  (setup (pad_to_mask_clearance 0) (allow_soldermask_bridges_in_footprints no))');
     for(const[name,id]of nets)if(name)q.push(`  (net ${id} ${JSON.stringify(name)})`);
     const padLines=(fp,item)=>fp.pads.map(p=>{
@@ -39,7 +35,7 @@
       for(const a of fp.silkArcs)q.push(`    (fp_arc (start ${a.center.map(fmt).join(' ')}) (mid ${fmt(a.center[0]+a.radius*Math.cos((a.start+a.end)*Math.PI/360))} ${fmt(a.center[1]+a.radius*Math.sin((a.start+a.end)*Math.PI/360))}) (end ${fmt(a.center[0]+a.radius*Math.cos(a.end*Math.PI/180))} ${fmt(a.center[1]+a.radius*Math.sin(a.end*Math.PI/180))}) (stroke (width ${fmt(a.width)}) (type default)) (layer "B.SilkS"))`);
       q.push(padLines(fp,item),'  )');
     }
-    q.push(`  (gr_rect (start 0 0) (end ${fmt(geo.width)} ${fmt(geo.height)}) (stroke (width 0.05) (type default)) (fill none) (layer "Edge.Cuts"))`,'  )');return{content:q.join('\n')+'\n',geometry:geo,components:items.length,nets:[...nets.keys()].filter(Boolean)};
+    q.push(`  (gr_rect (start 0 0) (end ${fmt(geo.width)} ${fmt(geo.height)}) (stroke (width 0.05) (type default)) (fill none) (layer "Edge.Cuts"))`,'  )');return{content:q.join('\n')+'\n',geometry:geo,components:items.length,sockets:geo.keys.length,diodes:diodeIndex-1,nets:[...nets.keys()].filter(Boolean)};
   }
   root.pcbGeometry=pcbGeometry;root.buildKicadPcb=buildKicadPcb;
 })(globalThis);
