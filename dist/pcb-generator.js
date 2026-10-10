@@ -19,7 +19,8 @@
       const key=point.key,row=Number(key.row),col=Number(key.col),ref='SW'+(index+1),dref='D'+(index+1),internal=`KEY_${row}_${col}`;
       const rnet=`ROW${row}`,cnet=`COL${col}`;netId(rnet);netId(cnet);netId(internal);
       items.push({template:'MX_KEY',ref,value:'MX_KEY',at:point,rotation:Number(key.r)||0,padNets:{'1':cnet,'2':internal}});
-      items.push({template:'BAT54C',ref:dref,value:'BAT54C',at:{x:point.x-13.2969,y:point.y+0.889},rotation:Number(key.r)||0,padNets:{'2':internal,'3':rnet}});
+      const angle=(Number(key.r)||0)*Math.PI/180,dx=-13.2969,dy=0.889;
+      items.push({template:'BAT54C',ref:dref,value:'BAT54C',at:{x:point.x+dx*Math.cos(angle)-dy*Math.sin(angle),y:point.y+dx*Math.sin(angle)+dy*Math.cos(angle)},rotation:Number(key.r)||0,padNets:{'2':internal,'3':rnet}});
     });
     const q=[];q.push('(kicad_pcb (version 20250114) (generator "keyboard-layout-studio")','  (general (thickness 1.6))','  (paper "A4")','  (layers (0 "F.Cu" signal) (31 "B.Cu" signal) (36 "B.SilkS" user "b.silkscreen") (37 "F.SilkS" user "f.silkscreen") (44 "Edge.Cuts" user))','  (setup (pad_to_mask_clearance 0) (allow_soldermask_bridges_in_footprints no))');
     for(const[name,id]of nets)if(name)q.push(`  (net ${id} ${JSON.stringify(name)})`);

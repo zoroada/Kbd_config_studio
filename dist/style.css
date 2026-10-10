@@ -380,3 +380,7 @@ header>.step-nav{grid-column:2;grid-row:1;width:min(100%,1050px);margin:0 auto;m
 .pcb-preview-page .cad-preview-stage{min-height:360px;background:#edf1ed}
 #pcbPreviewSvg{display:block;width:100%;height:auto;max-height:72vh;overflow:visible}
 .cad-preview-note{margin-top:12px;padding:12px 16px;border-radius:9px;background:#fff8e9;color:#80683b;font-size:13px}
+.matrix-workspace.layout-preview-active{grid-template-columns:minmax(0,1fr)}
+.matrix-workspace.layout-preview-active .matrix-editor{grid-column:1;min-width:0}
+.matrix-workspace.layout-preview-active .layout-workspace-nav{width:100%;box-sizing:border-box}
+.matrix-workspace.layout-preview-active .layout-subnav{flex-wrap:wrap}
