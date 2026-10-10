@@ -181,11 +181,16 @@ $('exportLayout').onclick=async()=>{try{if(typeof ensureChipPage==='function'&&!
 // replace it with the visual keyboard editor on the initial page; later
 // matrix refreshes call this renderGrid implementation directly.
 try{const[r,c]=dimensions();renderGrid(r,c)}catch(e){message('键盘布局初始化失败：'+e.message,true)}
+function focusLayoutKey(button){if(!button)return false;const id=button.dataset.layoutKey;selectedLayoutKey=id;selectedLayoutKeys=new Set([id]);document.querySelectorAll('#layout .keycap').forEach(item=>item.classList.toggle('selected',item.dataset.layoutKey===id));const[r,c]=dimensions();renderKeyInspector(r,c);button.focus();return true}
+function nearestDirectionalKey(current,direction){const candidates=[...document.querySelectorAll('#layout .keycap')].filter(button=>button.getClientRects().length&&button!==current&&button.dataset.layoutKey!==current?.dataset.layoutKey),a=current?.getBoundingClientRect();if(!a)return null;const ax=a.left+a.width/2,ay=a.top+a.height/2,rank=button=>{const b=button.getBoundingClientRect(),dx=b.left+b.width/2-ax,dy=b.top+b.height/2-ay,main=direction==='ArrowLeft'?-dx:direction==='ArrowRight'?dx:direction==='ArrowUp'?-dy:dy,cross=direction==='ArrowLeft'||direction==='ArrowRight'?Math.abs(dy):Math.abs(dx);return main>2?main+cross*2:Infinity};return candidates.map(button=>({button,score:rank(button)})).filter(item=>Number.isFinite(item.score)).sort((a,b)=>a.score-b.score)[0]?.button||null}
 if(typeof document.addEventListener==='function')document.addEventListener('keydown',event=>{
   if(event.key==='Delete'||event.key==='Del'){const target=event.target;if(target?.closest?.('input,select,textarea,[contenteditable="true"]')||$('page-matrix').hidden)return;const[r,c]=dimensions();if(deleteSelectedLayoutKeys(r,c))event.preventDefault();return}
   const direction={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[event.key];
-  if(!direction||!selectedLayoutKey||!layoutKeys?.length||event.altKey||event.ctrlKey||event.metaKey)return;
   const target=event.target;
+  if(event.altKey||event.ctrlKey||event.metaKey||!layoutKeys?.length)return;
+  if(target?.matches?.('.layout-subtab')&&event.key==='ArrowDown'){const keys=[...document.querySelectorAll('#layout .keycap')].filter(button=>button.getClientRects().length),tab=target.getBoundingClientRect(),x=tab.left+tab.width/2;if(keys.length){const firstRow=Math.min(...keys.map(button=>button.getBoundingClientRect().top));const button=keys.filter(item=>Math.abs(item.getBoundingClientRect().top-firstRow)<4).sort((a,b)=>Math.abs(a.getBoundingClientRect().left+a.getBoundingClientRect().width/2-x)-Math.abs(b.getBoundingClientRect().left+b.getBoundingClientRect().width/2-x))[0];if(focusLayoutKey(button))event.preventDefault()}return}
+  if(target?.matches?.('#layout .keycap')&&!event.shiftKey&&direction){const next=nearestDirectionalKey(target,event.key);if(next){focusLayoutKey(next);event.preventDefault();return}if(event.key==='ArrowUp'){const tab=document.querySelector('.layout-subtab.active');if(tab){tab.focus();event.preventDefault()}return}return}
+  if(!direction||!selectedLayoutKey||!layoutKeys?.length||!event.shiftKey)return;
   if(target?.closest?.('input,select,textarea,[contenteditable="true"]'))return;
   if(target?.closest?.('button:not(.keycap)'))return;
   const keys=[...selectedLayoutKeys].map(id=>layoutKeys.find(item=>item.id===id)).filter(Boolean),key=layoutKeys.find(item=>item.id===selectedLayoutKey);if(!keys.length&&key)keys.push(key);if(!keys.length)return;
