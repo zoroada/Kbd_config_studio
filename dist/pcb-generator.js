@@ -17,19 +17,41 @@
     const cells=new Map();
     for(const key of candidates){const cell=`${Number(key.row)},${Number(key.col)}`,members=cells.get(cell)||[];members.push(key);cells.set(cell,members)}
     const centers=new Map(candidates.map(key=>[key,{x:Number(key.x)+Number(key.w)/2,y:Number(key.y)+Number(key.h)/2}]));
+    const replaced=new Set(),splitGroups=new Map();
+    for(const key of candidates){const split=splitPosition(key);if(!split)continue;const group=splitGroups.get(split.group)||[];group.push({key,split});splitGroups.set(split.group,group)}
+    const chooseAlternative=alternatives=>{
+      if(alternatives.length<2)return;
+      const keysInGroup=alternatives.map(entry=>entry.key);
+      const otherKeys=candidates.filter(key=>!keysInGroup.includes(key)&&Number(key.row)===Number(keysInGroup[0].row));
+      const score=key=>otherKeys.length?Math.min(...otherKeys.map(other=>Math.hypot(centers.get(key).x-centers.get(other).x,centers.get(key).y-centers.get(other).y))):0;
+      const normalKeys=keysInGroup.filter(key=>Math.max(Number(key.w)||1,Number(key.secondary?.w2)||0)<6.75),eligible=normalKeys.length?normalKeys:keysInGroup;
+      const kept=eligible.reduce((best,key)=>score(key)<score(best)?key:best);
+      for(const key of keysInGroup)if(key!==kept)replaced.add(key);
+    };
+    for(const group of splitGroups.values()){
+      const consumed=new Set(),byCell=new Map();
+      // Match explicit alternatives that share the same electrical point
+      // first. This prevents a wide alternate key from bridging two adjacent
+      // keys that belong to the other split variant.
+      for(const entry of group){const cell=`${Number(entry.key.row)},${Number(entry.key.col)}`,members=byCell.get(cell)||[];members.push(entry);byCell.set(cell,members)}
+      for(const members of byCell.values())if(new Set(members.map(entry=>entry.split.variant)).size>1){chooseAlternative(members);for(const entry of members)consumed.add(entry.key)}
+      const remaining=group.filter(entry=>!consumed.has(entry.key));
+      // Some variants use different ROW/COL points for the same physical
+      // switch. Collapse only one-to-one overlapping alternatives; do not
+      // form transitive clusters that can swallow neighboring split keys.
+      const overlapPairs=[];
+      for(let i=0;i<remaining.length;i++)for(let j=i+1;j<remaining.length;j++){
+        const a=remaining[i],b=remaining[j];if(a.split.variant===b.split.variant)continue;
+        const ax=Number(a.key.x),ay=Number(a.key.y),aw=Number(a.key.w),ah=Number(a.key.h),bx=Number(b.key.x),by=Number(b.key.y),bw=Number(b.key.w),bh=Number(b.key.h);
+        const overlapW=Math.max(0,Math.min(ax+aw,bx+bw)-Math.max(ax,bx)),overlapH=Math.max(0,Math.min(ay+ah,by+bh)-Math.max(ay,by));
+        const smallerArea=Math.min(aw*ah,bw*bh),ratio=smallerArea>0?overlapW*overlapH/smallerArea:0;
+        if(ratio>=.6)overlapPairs.push({a,b,ratio});
+      }
+      overlapPairs.sort((a,b)=>b.ratio-a.ratio);
+      for(const pair of overlapPairs){if(consumed.has(pair.a.key)||consumed.has(pair.b.key))continue;chooseAlternative([pair.a,pair.b]);consumed.add(pair.a.key);consumed.add(pair.b.key)}
+    }
     const physicalKeys=[];
     for(const members of cells.values()){
-      const splitGroups=new Map();
-      for(const key of members){const split=splitPosition(key);if(!split)continue;const alternatives=splitGroups.get(split.group)||[];alternatives.push(key);splitGroups.set(split.group,alternatives)}
-      const replaced=new Set();
-      for(const alternatives of splitGroups.values()){
-        if(alternatives.length<2)continue;
-        const otherKeys=candidates.filter(key=>!alternatives.includes(key)&&Number(key.row)===Number(alternatives[0].row));
-        const score=key=>otherKeys.length?Math.min(...otherKeys.map(other=>Math.hypot(centers.get(key).x-centers.get(other).x,centers.get(key).y-centers.get(other).y))):0;
-        const normalKeys=alternatives.filter(key=>Math.max(Number(key.w)||1,Number(key.secondary?.w2)||0)<6.75),eligible=normalKeys.length?normalKeys:alternatives;
-        const kept=eligible.reduce((best,key)=>score(key)<score(best)?key:best);
-        for(const key of alternatives)if(key!==kept)replaced.add(key);
-      }
       // When a regular key and a 7u+ key use the same matrix point, the wide
       // key is the alternate representation described by the layout; keep the
       // normal switch center for the socket and its diode placement.
