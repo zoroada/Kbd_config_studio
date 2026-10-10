@@ -25,6 +25,8 @@ for(const assignment of result.socketAssignments){
 }
 if((pcb.match(/\(fp_text user "BAT54C"/g)||[]).length!==result.diodes)throw Error('BAT54C 丝印名称缺失。');
 if(/\(property "Reference" "SW\d+"[^\n]*\(layer "B\.SilkS"\)/.test(pcb))throw Error('轴座参考编号不应压在丝印轮廓上。');
-for(const arc of pcb.match(/\(fp_arc[^\n]+/g)||[]){const start=arc.match(/\(start ([^ ]+) ([^)]+)\)/),mid=arc.match(/\(mid ([^ ]+) ([^)]+)\)/),end=arc.match(/\(end ([^ ]+) ([^)]+)\)/);if(!start||!mid||!end)throw Error('丝印弧线格式错误。');}
+const arcs=pcb.match(/\(fp_arc[^\n]+/g)||[];if(arcs.length!==9)throw Error('轴座参考丝印弧线数量不正确。');
+for(const arc of arcs){const start=arc.match(/\(start ([^ ]+) ([^)]+)\)/),mid=arc.match(/\(mid ([^ ]+) ([^)]+)\)/),end=arc.match(/\(end ([^ ]+) ([^)]+)\)/);if(!start||!mid||!end)throw Error('丝印弧线格式错误。');}
+for(const expected of [['3.8106 -2.6924','4.8266 -3.7084'],['-3.8094 -6.7564','-6.0954 -4.4704'],['-1.0371 -2.6924','-2.1506 -1.9127']])if(!arcs.some(arc=>arc.includes(`(start ${expected[0]})`)&&arc.includes(`(end ${expected[1]})`)))throw Error(`轴座圆弧没有连接到原始丝印端点：${expected.join(' → ')}`);
 let depth=0;for(const c of pcb){if(c==='(')depth++;if(c===')')depth--;if(depth<0)throw Error('KiCad PCB 文件括号格式错误。')}if(depth!==0)throw Error('KiCad PCB 文件括号未闭合。');
 console.log('PCB generation checks passed.');
