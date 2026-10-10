@@ -154,7 +154,7 @@ input,textarea,select,[contenteditable="true"]{user-select:text;-webkit-user-sel
 .key-inspector .detail-kicker,.key-inspector h3{grid-column:1/-1}
 .key-inspector .detail-kicker{justify-self:center}.key-inspector h3{justify-self:center;margin-bottom:2px}
 .inspector-group{min-width:0;padding:14px;border:1px solid #e0e7dc;border-radius:9px;background:#fff}
-.inspector-group h4{margin:0 0 10px;font-size:12px;color:#60776a;letter-spacing:.04em}
+.inspector-group h4{margin:0 0 10px;font-size:12px;color:#60776a;letter-spacing:.04em}.encoder-index{margin:4px 0;color:#365946;font-weight:600}.inspector-encoder .key-property{max-width:220px}.inspector-encoder p{margin:8px 0 0;color:#75867a;font-size:11px;line-height:1.6}
 .inspector-matrix{justify-self:start;width:min(100%,350px);max-width:100%}
 .inspector-matrix .inspector-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
 .inspector-matrix>.key-property{max-width:190px}
