@@ -141,7 +141,7 @@ function layoutCadGeometry(keys,pitch=19.05,edgeOffset=9.525){
 function generateLayoutDxf(keys){
   const geometry=layoutCadGeometry(keys),fmt=value=>Number(value.toFixed(4)).toString(),parts=[];
   const add=(...items)=>parts.push(...items);
-  add('0','SECTION','2','HEADER','9','$ACADVER','1','AC1015','9','$INSBASE','10','0','20','0','30','0','9','$INSUNITS','70','4','9','$MEASUREMENT','70','1','9','$LUNITS','70','2','9','$LUPREC','70','3','9','$EXTMIN','10','0','20','0','30','0','9','$EXTMAX','10',fmt(geometry.width),'20',fmt(geometry.height),'30','0','9','$HANDSEED','5','1000','0','ENDSEC');
+  add('0','SECTION','2','HEADER','9','$ACADVER','1','AC1024','9','$ACADMAINTVER','70','6','9','$INSBASE','10','0','20','0','30','0','9','$INSUNITS','70','4','9','$MEASUREMENT','70','1','9','$LUNITS','70','2','9','$LUPREC','70','3','9','$EXTMIN','10','0','20','0','30','0','9','$EXTMAX','10',fmt(geometry.width),'20',fmt(geometry.height),'30','0','9','$HANDSEED','5','1000','0','ENDSEC');
   add('0','SECTION','2','TABLES','0','TABLE','2','LTYPE','5','20','100','AcDbSymbolTable','70','3');
   for(const[name,handle,description]of[['BYBLOCK','21','特殊线型 BYBLOCK'],['BYLAYER','22','特殊线型 BYLAYER'],['CONTINUOUS','23','实线']])add('0','LTYPE','5',handle,'100','AcDbSymbolTableRecord','100','AcDbLinetypeTableRecord','2',name,'70','0','3',description,'72','65','73','0','40','0');
   add('0','ENDTAB','0','TABLE','2','LAYER','5','24','100','AcDbSymbolTable','70','3');

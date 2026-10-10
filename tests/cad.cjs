@@ -11,6 +11,7 @@ assert.equal(Number(centers[1].x.toFixed(3)),28.575);assert.equal(Number(centers
 assert.equal(geometry.width,38.1);assert.equal(geometry.height,19.05);
 const dxf=vm.runInContext('generateLayoutDxf(keys)',ctx);
 assert.match(dxf,/\$INSUNITS\r\n70\r\n4/);assert.match(dxf,/AcDbSymbolTableRecord\r\n100\r\nAcDbLayerTableRecord/);assert.match(dxf,/\$HANDSEED\r\n5\r\n1000/);assert.match(dxf,/40\r\n1\.125/);assert.match(dxf,/OUTLINE/);assert.match(dxf,/10\r\n38\.1/);
+assert.match(dxf,/\$ACADVER\r\n1\r\nAC1024/);assert.match(dxf,/\$ACADMAINTVER\r\n70\r\n6/);
 assert.equal((dxf.match(/\r\nCIRCLE\r\n/g)||[]).length,2);
 assert.equal((dxf.match(/\r\nLWPOLYLINE\r\n/g)||[]).length,1);
 assert.match(dxf,/\*Model_Space/);assert.match(dxf,/\*Paper_Space/);assert.ok(dxf.endsWith('0\r\nEOF\r\n'));
