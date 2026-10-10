@@ -1,0 +1,18 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const elements={};
+const ctx={$:id=>elements[id]||={value:'',onclick:null},gridCodes:{},customReady:false,renderGrid(){},structuredClone,message(){},Number,Math,JSON,document:{}};
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync('dist/layout-editor.js','utf8'),ctx);
+ctx.keys=[{id:'a',x:0,y:0,w:1,h:1,r:0,rx:0,ry:0},{id:'b',x:1,y:0,w:1,h:1,r:0,rx:0,ry:0}];
+let geometry=vm.runInContext('layoutCadGeometry(keys)',ctx);
+const centers=JSON.parse(JSON.stringify(geometry.centers));
+assert.equal(Number(centers[0].x.toFixed(3)),9.525);assert.equal(Number(centers[0].y.toFixed(3)),9.525);
+assert.equal(Number(centers[1].x.toFixed(3)),28.575);assert.equal(Number(centers[1].y.toFixed(3)),9.525);
+assert.equal(geometry.width,38.1);assert.equal(geometry.height,19.05);
+const dxf=vm.runInContext('generateLayoutDxf(keys)',ctx);
+assert.match(dxf,/\$INSUNITS\n70\n4/);assert.match(dxf,/KEY_CENTERS/);assert.match(dxf,/40\n1\.125/);assert.match(dxf,/OUTLINE/);assert.match(dxf,/10\n38\.1/);
+assert.equal((dxf.match(/\nCIRCLE\n/g)||[]).length,2);
+ctx.keys=ctx.keys.map(key=>({...key,r:90,rx:0,ry:0}));
+geometry=vm.runInContext('layoutCadGeometry(keys)',ctx);
+assert.equal(geometry.width,19.05);assert.equal(geometry.height,38.1);
+console.log('DXF millimeter units, key-center circles, rotation, and 9.525 mm outline margin passed');
