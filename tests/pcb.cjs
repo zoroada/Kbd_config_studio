@@ -52,32 +52,32 @@ const overlappingSplit=context.buildKicadPcb([
   {x:10,y:0,w:1,h:1,r:0,rx:0,ry:0,row:3,col:0,splitGroup:0,splitVariant:1},
   {x:2,y:0,w:1,h:1,r:0,rx:0,ry:0,row:3,col:1}
 ],templates);
-if(overlappingSplit.sockets!==2||overlappingSplit.diodes!==1||overlappingSplit.geometry.ignoredOverlaps!==1)throw Error('重合分裂配列应按唯一 ROW/COL 点位计算轴座与二极管，忽略较远的分裂位置。');
+if(overlappingSplit.sockets!==3||overlappingSplit.diodes!==2||overlappingSplit.geometry.ignoredOverlaps!==0)throw Error('分裂位置的轴座都应保留；远端分裂键单独分配二极管。');
 const splitDiode=overlappingSplit.items.find(item=>item.template==='BAT54C');
 if(Math.abs(splitDiode.at.x-28.575)>1e-4)throw Error('分裂重合后，BAT54C 应放在保留的近侧按键与相邻按键正中间。');
-if(!overlappingSplit.diodeAssignments[0].members.includes('SW1')||overlappingSplit.diodeAssignments[0].members.includes('SW3'))throw Error('距离相邻按键较远的分裂变体不得进入 PCB 配对。');
+if(!overlappingSplit.diodeAssignments[0].members.includes('SW1')||!overlappingSplit.diodeAssignments[0].members.includes('SW3')||overlappingSplit.diodeAssignments.some(group=>group.members.includes('SW2')&&group.members.length!==1))throw Error('远端分裂变体仍须保留封装和独立二极管，但不能影响近侧共享二极管的位置。');
 const splitWithBase=context.buildKicadPcb([
   {x:0,y:-1,w:2,h:1,r:0,rx:0,ry:0,row:0,col:0},
   {x:0,y:0,w:1,h:1,r:0,rx:0,ry:0,row:0,col:0,splitGroup:2,splitVariant:0},
   {x:1,y:0,w:1,h:1,r:0,rx:0,ry:0,row:0,col:0,splitGroup:2,splitVariant:1},
   {x:2,y:0,w:1,h:1,r:0,rx:0,ry:0,row:0,col:1}
 ],templates);
-if(splitWithBase.sockets!==2||splitWithBase.diodes!==1||splitWithBase.geometry.ignoredOverlaps!==2)throw Error('同一 ROW/COL 点位上的普通键与分裂备选必须合并为一个实际轴座，再与相邻键共用二极管。');
-if(splitWithBase.geometry.keys.filter(point=>point.key.col===0).length!==1||splitWithBase.geometry.keys.find(point=>point.key.col===0)?.key.w!==1)throw Error('重叠分裂中的远端大键不能与实际分裂轴座同时导出。');
-if(splitWithBase.socketAssignments.length!==splitWithBase.sockets||splitWithBase.socketAssignments.some(assignment=>!assignment.diodeRef||!assignment.diodePad))throw Error('每个保留的分裂轴座都必须分配 BAT54C 输入引脚。');
+if(splitWithBase.sockets!==4||splitWithBase.diodes!==3||splitWithBase.geometry.ignoredOverlaps!==0)throw Error('同一 ROW/COL 点位的普通键和全部分裂位置都应导出，并分配二极管。');
+if(splitWithBase.geometry.keys.filter(point=>point.key.col===0).length!==3)throw Error('同一矩阵点位的普通键与两个分裂位置都应保留轴座封装。');
+if(splitWithBase.socketAssignments.length!==splitWithBase.sockets||splitWithBase.socketAssignments.some(assignment=>!assignment.diodeRef||!assignment.diodePad))throw Error('每个分裂轴座都必须分配 BAT54C 输入引脚。');
 const splitWithBaseAlone=context.buildKicadPcb([
   {x:0,y:-1,w:2,h:1,r:0,rx:0,ry:0,row:0,col:0},
   {x:0,y:0,w:1,h:1,r:0,rx:0,ry:0,row:0,col:0,splitGroup:3,splitVariant:0}
 ],templates);
-if(splitWithBaseAlone.sockets!==1||splitWithBaseAlone.geometry.keys[0].key.splitGroup!==3)throw Error('没有相邻键时，同点位的分裂封装也必须优先保留分裂按键的位置。');
+if(splitWithBaseAlone.sockets!==2||splitWithBaseAlone.geometry.keys.filter(point=>point.key.col===0).length!==2)throw Error('没有相邻键时，同点位的普通键和分裂封装也都必须保留。');
 const overlappingSplitDifferentCells=context.buildKicadPcb([
   {x:-1,y:0,w:1,h:1,r:0,rx:0,ry:0,row:2,col:11},
   {x:0,y:0,w:2.25,h:1,r:0,rx:0,ry:0,row:2,col:13,splitGroup:0,splitVariant:0},
   {x:0,y:0,w:1,h:1,r:0,rx:0,ry:0,row:2,col:12,splitGroup:0,splitVariant:1},
   {x:2.25,y:0,w:1,h:1,r:0,rx:0,ry:0,row:2,col:14}
 ],templates);
-if(overlappingSplitDifferentCells.sockets!==3||overlappingSplitDifferentCells.geometry.ignoredOverlaps!==1)throw Error('不同矩阵点位但实体重叠的分裂配列，应只忽略同组的远端替代键。');
-if(overlappingSplitDifferentCells.geometry.keys.some(point=>point.key.col===13)||!overlappingSplitDifferentCells.geometry.keys.some(point=>point.key.col===12))throw Error('分裂替代位置应采用更靠近同一行相邻键的常规按键中心。');
+if(overlappingSplitDifferentCells.sockets!==4||overlappingSplitDifferentCells.geometry.ignoredOverlaps!==0)throw Error('不同矩阵点位但实体重叠的分裂配列也必须保留全部轴座。');
+if(!overlappingSplitDifferentCells.geometry.keys.some(point=>point.key.col===13)||!overlappingSplitDifferentCells.geometry.keys.some(point=>point.key.col===12))throw Error('同组的两个分裂矩阵位置都应生成轴座。');
 const splitKeyBesideWideAlternative=context.buildKicadPcb([
   {x:0,y:0,w:1,h:1,r:0,rx:0,ry:0,row:3,col:2},
   {x:1,y:0,w:1.25,h:1,r:0,rx:0,ry:0,row:3,col:0,splitGroup:1,splitVariant:1},
@@ -85,8 +85,8 @@ const splitKeyBesideWideAlternative=context.buildKicadPcb([
   {x:2.25,y:0,w:1,h:1,r:0,rx:0,ry:0,row:3,col:1,splitGroup:1,splitVariant:1},
   {x:3.25,y:0,w:1,h:1,r:0,rx:0,ry:0,row:3,col:3}
 ],templates);
-if(splitKeyBesideWideAlternative.sockets!==4||splitKeyBesideWideAlternative.geometry.ignoredOverlaps!==1)throw Error('宽分裂替代键覆盖相邻配列的两个键时，只应折叠同矩阵点位的替代键，不能吞掉旁边的实体按键。');
-if(!splitKeyBesideWideAlternative.geometry.keys.some(point=>point.key.col===1))throw Error('相邻分裂配列中的第二个实体按键必须保留轴座封装。');if(splitKeyBesideWideAlternative.geometry.keys.find(point=>point.key.col===0)?.key.w!==1.25)throw Error('分裂大键与相邻键重叠时，必须保留不遮挡相邻键的普通替代位置。');
+if(splitKeyBesideWideAlternative.sockets!==5||splitKeyBesideWideAlternative.geometry.ignoredOverlaps!==0)throw Error('分裂替代键和相邻实体键的轴座都必须保留。');
+if(!splitKeyBesideWideAlternative.geometry.keys.some(point=>point.key.col===1))throw Error('相邻分裂配列中的第二个实体按键必须保留轴座封装。');if(splitKeyBesideWideAlternative.geometry.keys.filter(point=>point.key.col===0).length!==2)throw Error('同点位的两种分裂按键位置都必须有轴座封装。');
 const wideOverlap=context.buildKicadPcb([
   {x:0,y:0,w:7,h:1,r:0,rx:0,ry:0,row:0,col:0},
   {x:8,y:0,w:1,h:1,r:0,rx:0,ry:0,row:0,col:0},

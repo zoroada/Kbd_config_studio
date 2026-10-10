@@ -13,9 +13,10 @@ layoutContext.sample=[
 const parsed=vm.runInContext('parseKleLayout(sample)',layoutContext),pcbContext={};vm.createContext(pcbContext);vm.runInContext(fs.readFileSync(path.join(root,'dist/pcb-generator.js'),'utf8'),pcbContext);
 const templates=JSON.parse(fs.readFileSync(path.join(root,'dist/pcb-footprints.json'),'utf8')),result=pcbContext.buildKicadPcb(parsed.keys,templates),splitKeys=result.geometry.keys.map(point=>point.key).filter(key=>key.tail?.match(/\n\n\n\d+,\d+/));
 assert.equal(parsed.keys.length,74,'sample should retain all 73 matrix keys and its rotary encoder');
-assert.equal(result.sockets,70,'only three redundant split alternatives should be collapsed');
-assert.equal(result.diodes,38,'diodes should be generated for every retained switch');
-assert.equal(result.geometry.ignoredOverlaps,3,'exactly the three alternate split representations should be skipped');
+assert.equal(result.sockets,73,'every non-rotary split and regular key should get a socket footprint');
+assert.equal(result.geometry.ignoredOverlaps,0,'split alternatives should retain their own socket footprints');
+assert.equal(result.socketAssignments.length,73,'every exported socket must be assigned to a diode pin');
+assert.equal(result.socketAssignments.filter(assignment=>assignment.nearPad==='2').length,73,'every switch pin 2 must connect to a diode');
 assert(splitKeys.some(key=>key.row===3&&key.col===0&&key.w===1.25),'the narrow ROW3/COL0 split variant should remain so its adjacent switch is not obscured');
 assert(splitKeys.some(key=>key.row===3&&key.col===1),'the neighboring ROW3/COL1 split key must also get a footprint');
-console.log('Provided KLE split layout exports all retained switch footprints; only three overlapping alternatives are omitted.');
+console.log('Provided KLE split layout exports every switch footprint and assigns a diode pin to every switch.');

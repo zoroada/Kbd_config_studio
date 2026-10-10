@@ -17,7 +17,7 @@
     const cells=new Map();
     for(const key of candidates){const cell=`${Number(key.row)},${Number(key.col)}`,members=cells.get(cell)||[];members.push(key);cells.set(cell,members)}
     const centers=new Map(candidates.map(key=>[key,{x:Number(key.x)+Number(key.w)/2,y:Number(key.y)+Number(key.h)/2}]));
-    const replaced=new Set(),splitGroups=new Map();
+    const replaced=new Set(),diodeSoloKeys=new Set(),splitGroups=new Map();
     for(const key of candidates){const split=splitPosition(key);if(!split)continue;const group=splitGroups.get(split.group)||[];group.push({key,split});splitGroups.set(split.group,group)}
     const chooseAlternative=alternatives=>{
       if(alternatives.length<2)return;
@@ -28,7 +28,7 @@
       const collisionScore=key=>otherKeys.reduce((sum,other)=>sum+overlapArea(key,other),0);
       const normalKeys=keysInGroup.filter(key=>Math.max(Number(key.w)||1,Number(key.secondary?.w2)||0)<6.75),eligible=normalKeys.length?normalKeys:keysInGroup;
       const kept=eligible.reduce((best,key)=>{const collision=collisionScore(key),bestCollision=collisionScore(best),distance=score(key),bestDistance=score(best),explicit=splitPosition(key)?1:0,bestExplicit=splitPosition(best)?1:0;return collision<bestCollision-1e-6||Math.abs(collision-bestCollision)<1e-6&&(distance<bestDistance-1e-6||Math.abs(distance-bestDistance)<1e-6&&explicit>bestExplicit)?key:best});
-      for(const key of keysInGroup)if(key!==kept)replaced.add(key);
+      for(const key of keysInGroup)if(key!==kept)diodeSoloKeys.add(key);
     };
     for(const group of splitGroups.values()){
       const consumed=new Set(),byCell=new Map();
@@ -59,10 +59,6 @@
       // representations of one electrical switch, so choose one physical
       // footprint across the whole cell instead of keeping the untagged base
       // key alongside the selected split representative.
-      const active=members.filter(key=>!replaced.has(key));
-      if(active.length>1&&active.some(key=>splitPosition(key))){
-        chooseAlternative(active.map(key=>({key,split:splitPosition(key)||{group:-1,variant:-1}})));
-      }
       // When a regular key and a 7u+ key use the same matrix point, the wide
       // key is the alternate representation described by the layout; keep the
       // normal switch center for the socket and its diode placement.
@@ -80,7 +76,7 @@
     // KLE and KiCad both use increasing Y toward the bottom of the board view.
     // Keeping that direction places offset keys on the same side as the layout
     // preview (the previous maxY - p.y mirrored those keys vertically).
-    return{keys:points.map(p=>({...p,x:margin+(p.x-minX)*pitch,y:margin+(p.y-minY)*pitch})),width:(maxX-minX)*pitch+2*margin,height:(maxY-minY)*pitch+2*margin,ignoredOverlaps:candidates.length-physicalKeys.length};
+    return{keys:points.map(p=>({...p,x:margin+(p.x-minX)*pitch,y:margin+(p.y-minY)*pitch})),width:(maxX-minX)*pitch+2*margin,height:(maxY-minY)*pitch+2*margin,ignoredOverlaps:candidates.length-physicalKeys.length,diodeSoloKeys};
   }
   function buildKicadPcb(keys,templates){
     const geo=pcbGeometry(keys),nets=new Map([['',0]]),netId=name=>{if(!nets.has(name))nets.set(name,nets.size);return nets.get(name)};
@@ -96,7 +92,7 @@
       // Walk each physical row from left to right. Pair consecutive keys
       // (1+2, 3+4, ...) so a diode can never skip over a nearer key.
       const ordered=[...group].sort((a,b)=>a.point.x-b.point.x||a.point.y-b.point.y),pairs=[];
-      for(let i=0;i<ordered.length;){if(ordered[i].key.separateDiode===true){pairs.push([ordered[i]]);i++;continue}if(i+1<ordered.length&&ordered[i+1].key.separateDiode!==true){pairs.push([ordered[i],ordered[i+1]]);i+=2;continue}pairs.push([ordered[i]]);i++}
+      for(let i=0;i<ordered.length;){if(ordered[i].key.separateDiode===true||geo.diodeSoloKeys.has(ordered[i].key)){pairs.push([ordered[i]]);i++;continue}if(i+1<ordered.length&&ordered[i+1].key.separateDiode!==true&&!geo.diodeSoloKeys.has(ordered[i+1].key)){pairs.push([ordered[i],ordered[i+1]]);i+=2;continue}pairs.push([ordered[i]]);i++}
       for(const members of pairs){const[first,second]=members;let rotation,center;
       if(second){const dx=second.point.x-first.point.x,dy=second.point.y-first.point.y,axis=Math.atan2(dy,dx);rotation=axis*180/Math.PI;center={x:(first.point.x+second.point.x)/2,y:(first.point.y+second.point.y)/2}}
       else{const angle=(Number(first.key.r)||0)*Math.PI/180,axis={x:Math.cos(angle),y:Math.sin(angle)},normal={x:-axis.y,y:axis.x},towardCenter=(geo.width/2-first.point.x)*axis.x+(geo.height/2-first.point.y)*axis.y,side=towardCenter>=0?1:-1;rotation=angle*180/Math.PI;center={x:first.point.x+axis.x*side*8+normal.x*.889,y:first.point.y+axis.y*side*8+normal.y*.889}}
