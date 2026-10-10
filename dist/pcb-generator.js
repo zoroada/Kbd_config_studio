@@ -54,11 +54,13 @@
       // Preserve the reference BAT54C silkscreen geometry. Route each switch's
       // diode-side pad to the physically nearest diode input, with the other
       // switch pad carrying the column net.
-      const assignments=members.map(member=>({member,choices:socketSignalPads.map(socketPad=>({member,socketPad,point:transform(member.point,socketPad.at,Number(member.key.r)||0)}))}));
+      // The reference MX_KEY footprint uses pad 2 for the diode-side signal
+      // and pad 1 for the column. Keep this pinout fixed for every switch.
+      const assignments=members.map(member=>{const socketPad=socketSignalPads.find(p=>p.number==='2');return{member,socketPad,point:transform(member.point,socketPad.at,Number(member.key.r)||0)}});
       const diodeWorld=diodeInputPads.map(diodePad=>({diodePad,point:transform(center,diodePad.at,rotation)}));
       let best=null;
-      if(second){for(const left of assignments[0].choices)for(const right of assignments[1].choices)for(const swap of [false,true]){const p0=diodeWorld[swap?1:0],p1=diodeWorld[swap?0:1],cost=Math.hypot(left.point.x-p0.point.x,left.point.y-p0.point.y)+Math.hypot(right.point.x-p1.point.x,right.point.y-p1.point.y);if(!best||cost<best.cost)best={cost,pairs:[{...left,diodePad:p0.diodePad},{...right,diodePad:p1.diodePad}]}}}
-      else{for(const choice of assignments[0].choices)for(const diode of diodeWorld){const cost=Math.hypot(choice.point.x-diode.point.x,choice.point.y-diode.point.y);if(!best||cost<best.cost)best={cost,pairs:[{...choice,diodePad:diode.diodePad}]}}}
+      if(second){for(const swap of [false,true]){const left=assignments[0],right=assignments[1],p0=diodeWorld[swap?1:0],p1=diodeWorld[swap?0:1],cost=Math.hypot(left.point.x-p0.point.x,left.point.y-p0.point.y)+Math.hypot(right.point.x-p1.point.x,right.point.y-p1.point.y);if(!best||cost<best.cost)best={cost,pairs:[{...left,diodePad:p0.diodePad},{...right,diodePad:p1.diodePad}]}}}
+      else{const choice=assignments[0];for(const diode of diodeWorld){const cost=Math.hypot(choice.point.x-diode.point.x,choice.point.y-diode.point.y);if(!best||cost<best.cost)best={cost,pairs:[{...choice,diodePad:diode.diodePad}]}}}
       const diodeRef='D'+diodeIndex++,padNets={'3':`ROW${row}`};for(const pair of best.pairs){const{member,socketPad,diodePad}=pair;member.socketItem.padNets[socketPad.number]=member.internal;member.socketItem.padNets[socketSignalPads.find(p=>p.number!==socketPad.number).number]=member.cnet;padNets[diodePad.number]=member.internal;socketAssignments.push({row:Number(row),col:Number(member.key.col),ref:member.socketItem.ref,diodeRef,nearPad:socketPad.number,farPad:socketSignalPads.find(p=>p.number!==socketPad.number).number,diodePad:diodePad.number,nearNet:member.internal,farNet:member.cnet})}
       // A singleton still uses the full BAT54C footprint. Connect its unused
       // junction input to the same key net so no diode pad is left floating.
@@ -66,7 +68,7 @@
       items.push({template:'BAT54C',ref:diodeRef,value:'BAT54C',at:center,rotation,padNets});diodeAssignments.push({ref:diodeRef,row:Number(row),members:members.map(member=>member.socketItem.ref),at:center})}}
     for(const item of items){const pads=templates[item.template].pads.filter(p=>p.number);for(const pad of pads)if(!item.padNets[pad.number])throw Error(`${item.ref} 的 ${item.template} 焊盘 ${pad.number} 没有分配网络。`)}
     if(socketAssignments.length!==geo.keys.length)throw Error('有轴座没有分配到 BAT54C 二极管引脚。');
-    for(const assignment of socketAssignments){const diode=items.find(item=>item.ref===assignment.diodeRef);if(!diode||diode.padNets[assignment.diodePad]!==assignment.nearNet)throw Error(`${assignment.ref} 没有连接到对应的 BAT54C 二极管引脚。`)}
+    for(const assignment of socketAssignments){const diode=items.find(item=>item.ref===assignment.diodeRef),socket=items.find(item=>item.ref===assignment.ref);if(assignment.nearPad!=='2'||assignment.farPad!=='1'||socket?.padNets['2']!==assignment.nearNet||socket?.padNets['1']!==assignment.farNet||!diode||diode.padNets[assignment.diodePad]!==assignment.nearNet)throw Error(`${assignment.ref} 必须使用轴座 2 脚连接对应 BAT54C，1 脚连接列网络。`)}
     const q=[];q.push('(kicad_pcb (version 20250114) (generator "keyboard-layout-studio")','  (general (thickness 1.6))','  (paper "A4")','  (layers (0 "F.Cu" signal) (31 "B.Cu" signal) (36 "B.SilkS" user "b.silkscreen") (37 "F.SilkS" user "f.silkscreen") (44 "Edge.Cuts" user))','  (setup (pad_to_mask_clearance 0) (allow_soldermask_bridges_in_footprints no))');
     for(const[name,id]of nets)if(name)q.push(`  (net ${id} ${JSON.stringify(name)})`);
     const padLines=(fp,item)=>fp.pads.map(p=>{

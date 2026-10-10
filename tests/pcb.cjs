@@ -23,6 +23,7 @@ for(const [ref,pad,net] of [['D1','3','ROW0'],['D2','3','ROW1']]){
   if(!footprint.includes(`(pad "${pad}"`)||!footprint.includes(`(net `)||!footprint.includes(`"${net}"`))throw Error(`${ref} 的 ${pad} 网络没有对应 ${net}。`);
 }
 for(const assignment of result.socketAssignments){
+  if(assignment.nearPad!=='2'||assignment.farPad!=='1')throw Error(`${assignment.ref} 应固定使用轴座 2 脚连接 BAT54C、1 脚连接列网络。`);
   const start=pcb.indexOf(`(property "Reference" "${assignment.ref}"`),begin=pcb.lastIndexOf('(footprint ',start),end=pcb.indexOf('\n  )',start),footprint=pcb.slice(begin,end);
   for(const [pad,net] of [[assignment.nearPad,assignment.nearNet],[assignment.farPad,assignment.farNet]])if(!footprint.includes(`(pad "${pad}"`)||!footprint.includes(`"${net}"`))throw Error(`${assignment.ref} 的 ${pad} 网络未按二极管距离设置为 ${net}。`);
   const diodeStart=pcb.indexOf(`(property "Reference" "${assignment.diodeRef}"`),diodeBegin=pcb.lastIndexOf('(footprint ',diodeStart),diodeEnd=pcb.indexOf('\n  )',diodeStart),diode=pcb.slice(diodeBegin,diodeEnd);
