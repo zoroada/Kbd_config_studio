@@ -17,7 +17,8 @@
       if(members.length===1){physicalKeys.push(members[0]);continue}
       const otherKeys=candidates.filter(key=>!members.includes(key)&&Number(key.row)===Number(members[0].row));
       const score=key=>otherKeys.length?Math.min(...otherKeys.map(other=>Math.hypot(centers.get(key).x-centers.get(other).x,centers.get(key).y-centers.get(other).y))):0;
-      physicalKeys.push(members.reduce((best,key)=>score(key)<score(best)?key:best));
+      const normalKeys=members.filter(key=>Math.max(Number(key.w)||1,Number(key.secondary?.w2)||0)<6.75),eligible=normalKeys.length?normalKeys:members;
+      physicalKeys.push(eligible.reduce((best,key)=>score(key)<score(best)?key:best));
     }
     if(!physicalKeys.length)throw Error('布局中没有需要放置轴座的普通按键。');
     const points=physicalKeys.map(key=>{
@@ -41,7 +42,7 @@
     for(const[row,group]of rows){
       // Matrix columns describe wiring, not physical order. Pair each row's
       // switches by physical proximity so a shared diode lands between them.
-      const remaining=group.slice(),pairs=[];
+      const pairs=group.filter(member=>member.key.separateDiode===true).map(member=>[member]),remaining=group.filter(member=>member.key.separateDiode!==true);
       while(remaining.length>1){let bestI=0,bestJ=1,bestDistance=Infinity;for(let i=0;i<remaining.length;i++)for(let j=i+1;j<remaining.length;j++){const a=remaining[i].point,b=remaining[j].point,distance=Math.hypot(a.x-b.x,a.y-b.y);if(distance<bestDistance){bestDistance=distance;bestI=i;bestJ=j}}const pair=[remaining[bestI],remaining[bestJ]];remaining.splice(bestJ,1);remaining.splice(bestI,1);pairs.push(pair)}
       if(remaining.length)pairs.push([remaining[0]]);
       for(const members of pairs){const[first,second]=members;let rotation,center;
