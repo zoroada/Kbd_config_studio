@@ -10,7 +10,10 @@
       return{x:key.rx+(x-key.rx)*c-(y-key.ry)*s,y:key.ry+(x-key.rx)*s+(y-key.ry)*c,key};
     });
     const minX=Math.min(...points.map(p=>p.x)),maxX=Math.max(...points.map(p=>p.x)),minY=Math.min(...points.map(p=>p.y)),maxY=Math.max(...points.map(p=>p.y));
-    return{keys:points.map(p=>({...p,x:margin+(p.x-minX)*pitch,y:margin+(maxY-p.y)*pitch})),width:(maxX-minX)*pitch+2*margin,height:(maxY-minY)*pitch+2*margin};
+    // KLE and KiCad both use increasing Y toward the bottom of the board view.
+    // Keeping that direction places offset keys on the same side as the layout
+    // preview (the previous maxY - p.y mirrored those keys vertically).
+    return{keys:points.map(p=>({...p,x:margin+(p.x-minX)*pitch,y:margin+(p.y-minY)*pitch})),width:(maxX-minX)*pitch+2*margin,height:(maxY-minY)*pitch+2*margin};
   }
   function buildKicadPcb(keys,templates){
     const geo=pcbGeometry(keys),nets=new Map([['',0]]),netId=name=>{if(!nets.has(name))nets.set(name,nets.size);return nets.get(name)};

@@ -39,6 +39,12 @@ const spatialKeys=[
 ];
 const spatial=context.buildKicadPcb(spatialKeys,templates);
 if(spatial.diodes!==2||spatial.diodeAssignments.length!==2)throw Error('每两个同 ROW 的实体按键应共用一颗 BAT54C。');
+const vertical=context.buildKicadPcb([
+  {x:0,y:0,w:1,h:1,r:0,rx:0,ry:0,row:0,col:0},
+  {x:0,y:4,w:1,h:1,r:0,rx:0,ry:0,row:1,col:0}
+],templates);
+if(vertical.geometry.keys[0].y>=vertical.geometry.keys[1].y)throw Error('PCB 的上下顺序必须与 KLE 布局一致，不能把顶部按键翻到板底。');
+if(vertical.items.filter(item=>item.template==='MX_KEY').length!==2)throw Error('PCB 轴座数量必须与输入布局按键数量一致。');
 for(const pair of spatial.diodeAssignments){if(pair.members.length!==2)throw Error('同 ROW 的二极管配对数量不正确。');const a=spatial.geometry.keys[Number(pair.members[0].slice(2))-1],b=spatial.geometry.keys[Number(pair.members[1].slice(2))-1];if(Math.abs(a.x-b.x)>19.051)throw Error('BAT54C 应优先放在物理相邻按键之间，而不是按 COL 顺序配对。');}
 for(const diode of spatial.items.filter(item=>item.template==='BAT54C'))if(diode.at.x<1.5||diode.at.y<1.5||diode.at.x>spatial.geometry.width-1.5||diode.at.y>spatial.geometry.height-1.5)throw Error('BAT54C 封装超出 PCB 外框。');
 console.log('BAT54C pairing follows physical key proximity and preview/export placements share one source.');
