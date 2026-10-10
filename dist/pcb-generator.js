@@ -34,12 +34,15 @@
   }
   function buildKicadPcb(keys,templates){
     const geo=pcbGeometry(keys),nets=new Map([['',0]]),netId=name=>{if(!nets.has(name))nets.set(name,nets.size);return nets.get(name)};
-    const items=[],rows=new Map(),socketAssignments=[],diodeAssignments=[];
+    const items=[],rows=new Map(),rowCandidates=new Map(),socketAssignments=[],diodeAssignments=[];
     const transform=(origin,offset,rotation)=>{const angle=rotation*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle);return{x:origin.x+offset[0]*c-offset[1]*s,y:origin.y+offset[0]*s+offset[1]*c}};
-    geo.keys.forEach((point,index)=>{const key=point.key,row=Number(key.row),col=Number(key.col),internal=`KEY_${row}_${col}`,cnet=`COL${col}`;netId(`ROW${row}`);netId(cnet);netId(internal);const socketItem={template:'MX_KEY',ref:'SW'+(index+1),value:'MX_KEY',at:point,rotation:Number(key.r)||0,padNets:{}};items.push(socketItem);const group=rows.get(row)||[];group.push({point,key,internal,cnet,socketItem});rows.set(row,group)});
+    geo.keys.forEach((point,index)=>{const key=point.key,row=Number(key.row),col=Number(key.col),internal=`KEY_${row}_${col}`,cnet=`COL${col}`;netId(`ROW${row}`);netId(cnet);netId(internal);const socketItem={template:'MX_KEY',ref:'SW'+(index+1),value:'MX_KEY',at:point,rotation:Number(key.r)||0,padNets:{}};items.push(socketItem);const group=rowCandidates.get(row)||[];group.push({point,key,internal,cnet,socketItem});rowCandidates.set(row,group)});
+    // Keep physical keyboard rows isolated too: duplicated or sparse matrix ROW
+    // assignments must never make switches on different visual lines share a diode.
+    for(const[row,group]of rowCandidates){group.sort((a,b)=>a.point.y-b.point.y);let line=-1,anchor=null;for(const member of group){if(anchor===null||member.point.y-anchor>19.05*.55){line++;anchor=member.point.y}const id=`${row}:${line}`,entry=rows.get(id)||{row,group:[]};entry.group.push(member);rows.set(id,entry)}}
     let diodeIndex=1;
     const socketSignalPads=templates.MX_KEY.pads.filter(p=>p.number==='1'||p.number==='2'),diodeInputPads=templates.BAT54C.pads.filter(p=>p.number==='1'||p.number==='2');
-    for(const[row,group]of rows){
+    for(const{row,group}of rows.values()){
       // Matrix columns describe wiring, not physical order. Pair each row's
       // switches by physical proximity so a shared diode lands between them.
       const pairs=group.filter(member=>member.key.separateDiode===true).map(member=>[member]),remaining=group.filter(member=>member.key.separateDiode!==true);

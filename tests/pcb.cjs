@@ -66,6 +66,16 @@ const diodeModes=context.buildKicadPcb([
 if(diodeModes.diodes!==3)throw Error('独立二极管键应单独计算，同一行剩余键可共享，不同行不得共用。');
 if(!diodeModes.diodeAssignments.some(group=>group.members.length===1&&group.members[0]==='SW1'))throw Error('标记为独立二极管的按键必须单独分配 BAT54C。');
 if(diodeModes.diodeAssignments.some(group=>new Set(group.members.map(ref=>diodeModes.items.find(item=>item.ref===ref)?.at.y)).size>1))throw Error('BAT54C 共享配对不得跨矩阵行。');
+const physicalRows=context.buildKicadPcb([
+  {x:0,y:0,w:1,h:1,r:0,rx:0,ry:0,row:0,col:0,separateDiode:true},
+  {x:1,y:1.2,w:1,h:1,r:0,rx:0,ry:0,row:0,col:1}
+],templates);
+if(physicalRows.diodes!==2||physicalRows.diodeAssignments.some(group=>group.members.length!==1))throw Error('单独分配的物理行不能与另一物理行拼用二极管，即使矩阵 ROW 相同。');
+const staggeredRow=context.buildKicadPcb([
+  {x:0,y:0,w:1,h:1,r:0,rx:0,ry:0,row:2,col:0},
+  {x:1,y:.2,w:1,h:1,r:0,rx:0,ry:0,row:2,col:1}
+],templates);
+if(staggeredRow.diodes!==1||staggeredRow.diodeAssignments[0].members.length!==2)throw Error('同一物理行的错位按键仍应允许共享二极管。');
 const vertical=context.buildKicadPcb([
   {x:0,y:0,w:1,h:1,r:0,rx:0,ry:0,row:0,col:0},
   {x:0,y:4,w:1,h:1,r:0,rx:0,ry:0,row:1,col:0}
