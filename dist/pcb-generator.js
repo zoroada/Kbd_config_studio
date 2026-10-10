@@ -2,9 +2,12 @@
 (function(root){
   'use strict';
   const fmt=n=>Number(n.toFixed(4)).toString();
+  const isRotaryEncoder=key=>key?.rotaryEncoder===true||/\n{8,}e\s*$/i.test(String(key?.tail??key?.label??''));
   function pcbGeometry(keys,pitch=19.05,margin=9.525){
     if(!Array.isArray(keys)||!keys.length)throw Error('布局没有按键，无法生成 PCB。');
-    const points=keys.map(key=>{
+    const physicalKeys=keys.filter(key=>!isRotaryEncoder(key));
+    if(!physicalKeys.length)throw Error('布局中没有需要放置轴座的普通按键。');
+    const points=physicalKeys.map(key=>{
       if(!Number.isFinite(key.x)||!Number.isFinite(key.y)||!Number.isFinite(key.w)||!Number.isFinite(key.h))throw Error('布局按键坐标无效。');
       const a=(Number(key.r)||0)*Math.PI/180,c=Math.cos(a),s=Math.sin(a),x=key.x+key.w/2,y=key.y+key.h/2;
       return{x:key.rx+(x-key.rx)*c-(y-key.ry)*s,y:key.ry+(x-key.rx)*s+(y-key.ry)*c,key};

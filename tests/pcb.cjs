@@ -7,10 +7,12 @@ const templates=JSON.parse(fs.readFileSync(path.join(__dirname,'../dist/pcb-foot
 const keys=[
   {x:0,y:0,w:1,h:1,r:0,rx:0,ry:0,row:0,col:0},
   {x:1,y:0,w:2,h:1,r:0,rx:0,ry:0,row:0,col:1},
-  {x:0.25,y:1,r:0,rx:0,ry:0,w:1,h:1,row:1,col:0}
+  {x:0.25,y:1,r:0,rx:0,ry:0,w:1,h:1,row:1,col:0},
+  {x:20,y:20,r:0,rx:0,ry:0,w:1,h:1,row:2,col:2,rotaryEncoder:true,tail:'\n'.repeat(9)+'e'}
 ];
 const result=context.buildKicadPcb(keys,templates),pcb=result.content;
-if(result.components!==5||result.sockets!==3||result.diodes!==2)throw Error('BAT54C 应按同一 ROW 的两键共用封装。');
+if(result.components!==5||result.sockets!==3||result.diodes!==2)throw Error('BAT54C 应按同一 ROW 的两键共用封装，且旋钮不得生成轴座。');
+if(result.geometry.keys.length!==3||result.geometry.width>57.2)throw Error('旋钮不得计入 PCB 实体或外框范围。');
 for(const diode of result.items.filter(item=>item.template==='BAT54C'))if(diode.at.x<1.5||diode.at.y<1.5||diode.at.x>result.geometry.width-1.5||diode.at.y>result.geometry.height-1.5)throw Error('奇数键行的 BAT54C 封装不能超出 PCB 外框。');
 if(!pcb.includes('(footprint "Keyboard:MX_KEY"')||!pcb.includes('(footprint "Keyboard:BAT54C"'))throw Error('缺少参考板封装。');
 for(const net of ['ROW0','ROW1','COL0','COL1','KEY_0_0','KEY_0_1','KEY_1_0'])if(!new RegExp(`\\(net \\d+ \"${net}\"\\)`).test(pcb))throw Error(`缺少网络 ${net}。`);

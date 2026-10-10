@@ -143,6 +143,10 @@ main{max-width:2280px}.workspace{grid-template-columns:340px minmax(0,1fr) 300px
 .selection-marquee{position:fixed;z-index:20;box-sizing:border-box;border:2px dashed #f04444;background:rgba(240,68,68,.035);pointer-events:none}
 .keycap.selected::before,.keycap.selected .key-secondary{border-color:#e53935!important}
 .keycap:focus-visible{outline:none!important}
+.keycap.key-rotary-encoder::before{border-radius:50%;background:#dcebe1;border-color:#438666}
+.keycap.key-rotary-encoder .key-face{inset:5px;border-radius:50%;background:#f7fbf7;border-color:#aac6b2}
+.keycap.key-rotary-encoder .key-point{font-size:10px;color:#52735d}
+.key-rotary-mark{position:absolute;z-index:6;left:50%;top:50%;transform:translate(-50%,-50%);font-size:25px;line-height:1;color:#347956;pointer-events:none}
 body,body *{user-select:none;-webkit-user-select:none}
 input,textarea,select,[contenteditable="true"]{user-select:text;-webkit-user-select:text}
 /* Three-column key inspector: matrix assignment, cap geometry, and split switches. */

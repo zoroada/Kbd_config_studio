@@ -4,12 +4,12 @@ const ctx={$:id=>elements[id]||={value:'',onclick:null},gridCodes:{},customReady
 ctx.cadDxfTemplate=fs.readFileSync('dist/cad-template-2010.dxf','utf8');
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync('dist/layout-editor.js','utf8'),ctx);
-ctx.keys=[{id:'a',x:0,y:0,w:1,h:1,r:0,rx:0,ry:0},{id:'b',x:1,y:0,w:1,h:1,r:0,rx:0,ry:0}];
+ctx.keys=[{id:'a',x:0,y:0,w:1,h:1,r:0,rx:0,ry:0},{id:'b',x:1,y:0,w:1,h:1,r:0,rx:0,ry:0},{id:'knob',row:0,col:0,x:10,y:10,w:1,h:1,r:0,rx:0,ry:0,rotaryEncoder:true,tail:'\n'.repeat(9)+'e'}];
 let geometry=vm.runInContext('layoutCadGeometry(keys)',ctx);
 const centers=JSON.parse(JSON.stringify(geometry.centers));
 assert.equal(Number(centers[0].x.toFixed(3)),9.525);assert.equal(Number(centers[0].y.toFixed(3)),9.525);
 assert.equal(Number(centers[1].x.toFixed(3)),28.575);assert.equal(Number(centers[1].y.toFixed(3)),9.525);
-assert.equal(geometry.width,38.1);assert.equal(geometry.height,19.05);
+assert.equal(geometry.width,38.1);assert.equal(geometry.height,19.05);assert.equal(geometry.centers.length,2,'旋钮不应加入 CAD 圆心或影响外框尺寸');
 const dxf=vm.runInContext('generateLayoutDxf(keys,cadDxfTemplate)',ctx);
 assert.match(dxf,/\$INSUNITS\r\n[ ]*70\r\n4/);assert.match(dxf,/AcDbSymbolTableRecord\r\n[ ]*100\r\nAcDbLayerTableRecord/);assert.match(dxf,/\$HANDSEED\r\n[ ]*5\r\n[0-9A-F]+/);assert.match(dxf,/\r\n[ ]*40\r\n1\.125/);assert.match(dxf,/OUTLINE/);assert.match(dxf,/\r\n[ ]*10\r\n38\.1/);
 assert.match(dxf,/\$ACADVER\r\n[ ]*1\r\nAC1024/);assert.match(dxf,/\$ACADMAINTVER\r\n[ ]*70\r\n6/);
