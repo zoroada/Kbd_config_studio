@@ -44,6 +44,9 @@ const spatialKeys=[
 ];
 const spatial=context.buildKicadPcb(spatialKeys,templates);
 if(spatial.diodes!==2||spatial.diodeAssignments.length!==2)throw Error('每两个同 ROW 的实体按键应共用一颗 BAT54C。');
+if(spatial.diodeAssignments.some(group=>group.members.length!==2||group.members[1].slice(2)!==String(Number(group.members[0].slice(2))+1)))throw Error('每行应从最左侧按键开始，按相邻顺序 1+2、3+4 配对。');
+const leftToRight=context.buildKicadPcb([0,10,11,21].map((x,index)=>({x,y:0,w:1,h:1,r:0,rx:0,ry:0,row:0,col:index})),templates);
+if(leftToRight.diodeAssignments.map(group=>group.members.join('+')).join(',')!=='SW1+SW2,SW3+SW4')throw Error('二极管配对必须从每行最左键开始顺序配对，不能通过最近距离跳过中间按键。');
 const overlappingSplit=context.buildKicadPcb([
   {x:0,y:0,w:1,h:1,r:0,rx:0,ry:0,row:3,col:0,splitGroup:0,splitVariant:0},
   {x:10,y:0,w:1,h:1,r:0,rx:0,ry:0,row:3,col:0,splitGroup:0,splitVariant:1},

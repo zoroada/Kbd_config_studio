@@ -43,11 +43,10 @@
     let diodeIndex=1;
     const socketSignalPads=templates.MX_KEY.pads.filter(p=>p.number==='1'||p.number==='2'),diodeInputPads=templates.BAT54C.pads.filter(p=>p.number==='1'||p.number==='2');
     for(const{row,group}of rows.values()){
-      // Matrix columns describe wiring, not physical order. Pair each row's
-      // switches by physical proximity so a shared diode lands between them.
-      const pairs=group.filter(member=>member.key.separateDiode===true).map(member=>[member]),remaining=group.filter(member=>member.key.separateDiode!==true);
-      while(remaining.length>1){let bestI=0,bestJ=1,bestDistance=Infinity;for(let i=0;i<remaining.length;i++)for(let j=i+1;j<remaining.length;j++){const a=remaining[i].point,b=remaining[j].point,distance=Math.hypot(a.x-b.x,a.y-b.y);if(distance<bestDistance){bestDistance=distance;bestI=i;bestJ=j}}const pair=[remaining[bestI],remaining[bestJ]];remaining.splice(bestJ,1);remaining.splice(bestI,1);pairs.push(pair)}
-      if(remaining.length)pairs.push([remaining[0]]);
+      // Walk each physical row from left to right. Pair consecutive keys
+      // (1+2, 3+4, ...) so a diode can never skip over a nearer key.
+      const ordered=[...group].sort((a,b)=>a.point.x-b.point.x||a.point.y-b.point.y),pairs=[];
+      for(let i=0;i<ordered.length;){if(ordered[i].key.separateDiode===true){pairs.push([ordered[i]]);i++;continue}if(i+1<ordered.length&&ordered[i+1].key.separateDiode!==true){pairs.push([ordered[i],ordered[i+1]]);i+=2;continue}pairs.push([ordered[i]]);i++}
       for(const members of pairs){const[first,second]=members;let rotation,center;
       if(second){const dx=second.point.x-first.point.x,dy=second.point.y-first.point.y,axis=Math.atan2(dy,dx);rotation=axis*180/Math.PI;center={x:(first.point.x+second.point.x)/2,y:(first.point.y+second.point.y)/2}}
       else{const angle=(Number(first.key.r)||0)*Math.PI/180,axis={x:Math.cos(angle),y:Math.sin(angle)},normal={x:-axis.y,y:axis.x},towardCenter=(geo.width/2-first.point.x)*axis.x+(geo.height/2-first.point.y)*axis.y,side=towardCenter>=0?1:-1;rotation=angle*180/Math.PI;center={x:first.point.x+axis.x*side*8+normal.x*.889,y:first.point.y+axis.y*side*8+normal.y*.889}}
