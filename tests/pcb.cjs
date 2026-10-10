@@ -72,7 +72,7 @@ const splitKeyBesideWideAlternative=context.buildKicadPcb([
   {x:3.25,y:0,w:1,h:1,r:0,rx:0,ry:0,row:3,col:3}
 ],templates);
 if(splitKeyBesideWideAlternative.sockets!==4||splitKeyBesideWideAlternative.geometry.ignoredOverlaps!==1)throw Error('宽分裂替代键覆盖相邻配列的两个键时，只应折叠同矩阵点位的替代键，不能吞掉旁边的实体按键。');
-if(!splitKeyBesideWideAlternative.geometry.keys.some(point=>point.key.col===1))throw Error('相邻分裂配列中的第二个实体按键必须保留轴座封装。');
+if(!splitKeyBesideWideAlternative.geometry.keys.some(point=>point.key.col===1))throw Error('相邻分裂配列中的第二个实体按键必须保留轴座封装。');if(splitKeyBesideWideAlternative.geometry.keys.find(point=>point.key.col===0)?.key.w!==1.25)throw Error('分裂大键与相邻键重叠时，必须保留不遮挡相邻键的普通替代位置。');
 const wideOverlap=context.buildKicadPcb([
   {x:0,y:0,w:7,h:1,r:0,rx:0,ry:0,row:0,col:0},
   {x:8,y:0,w:1,h:1,r:0,rx:0,ry:0,row:0,col:0},

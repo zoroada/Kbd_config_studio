@@ -24,8 +24,10 @@
       const keysInGroup=alternatives.map(entry=>entry.key);
       const otherKeys=candidates.filter(key=>!keysInGroup.includes(key)&&Number(key.row)===Number(keysInGroup[0].row));
       const score=key=>otherKeys.length?Math.min(...otherKeys.map(other=>Math.hypot(centers.get(key).x-centers.get(other).x,centers.get(key).y-centers.get(other).y))):0;
+      const overlapArea=(key,other)=>Math.max(0,Math.min(Number(key.x)+Number(key.w),Number(other.x)+Number(other.w))-Math.max(Number(key.x),Number(other.x)))*Math.max(0,Math.min(Number(key.y)+Number(key.h),Number(other.y)+Number(other.h))-Math.max(Number(key.y),Number(other.y)));
+      const collisionScore=key=>otherKeys.reduce((sum,other)=>sum+overlapArea(key,other),0);
       const normalKeys=keysInGroup.filter(key=>Math.max(Number(key.w)||1,Number(key.secondary?.w2)||0)<6.75),eligible=normalKeys.length?normalKeys:keysInGroup;
-      const kept=eligible.reduce((best,key)=>score(key)<score(best)?key:best);
+      const kept=eligible.reduce((best,key)=>collisionScore(key)<collisionScore(best)-1e-6||Math.abs(collisionScore(key)-collisionScore(best))<1e-6&&score(key)<score(best)?key:best);
       for(const key of keysInGroup)if(key!==kept)replaced.add(key);
     };
     for(const group of splitGroups.values()){
