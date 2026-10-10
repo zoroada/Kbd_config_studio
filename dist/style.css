@@ -335,7 +335,10 @@ header>.step-nav{grid-column:2;grid-row:1;width:min(100%,1050px);margin:0 auto;m
 
 .matrix-col-dialog-backdrop{position:fixed;inset:0;z-index:10010;display:grid;place-items:center;padding:20px;background:#17271f66;backdrop-filter:blur(3px)}
 .matrix-col-dialog{position:relative;box-sizing:border-box;width:min(760px,100%);max-height:min(88vh,900px);overflow:auto;padding:34px 38px 30px;border:1px solid #dfe7dd;border-radius:18px;background:#f8faf7;color:#20332f;box-shadow:0 22px 70px #17271f40}
-.matrix-col-dialog-close{position:absolute;top:16px;right:16px;width:42px;height:42px;border:0;border-radius:50%;background:#eaf0e8;color:#405b4a;font-size:27px;line-height:1;cursor:pointer}
+.matrix-col-dialog-close{position:absolute;top:16px;right:16px;display:grid;place-items:center;width:42px;height:42px;padding:0;border:0;border-radius:50%;background:#eaf0e8;color:transparent;font-size:0;line-height:1;cursor:pointer}
+.matrix-col-dialog-close::before,.matrix-col-dialog-close::after{position:absolute;top:50%;left:50%;width:17px;height:3px;border-radius:2px;background:#405b4a;content:""}
+.matrix-col-dialog-close::before{transform:translate(-50%,-50%) rotate(45deg)}
+.matrix-col-dialog-close::after{transform:translate(-50%,-50%) rotate(-45deg)}
 .matrix-col-dialog-kicker{padding-right:48px;color:#7b8d83;font-size:15px;font-weight:600}
 .matrix-col-dialog h2{margin:18px 0 8px;color:#20332f;font-size:38px;line-height:1.15}
 .matrix-col-dialog-detail{margin:0;color:#536b5d;font-size:17px}
