@@ -355,3 +355,12 @@ header>.step-nav{grid-column:2;grid-row:1;width:min(100%,1050px);margin:0 auto;m
 
 .matrix-chip-pin .matrix-chip-number,.matrix-chip-pin.selectable .matrix-chip-number{font-size:14px;font-weight:750;fill:#f1f5f5}
 @media(max-width:760px){.matrix-chip-pin .matrix-chip-number,.matrix-chip-pin.selectable .matrix-chip-number{font-size:12px}}
+
+/* Use the full available hardware panel for the 595 / 4051 cards. */
+.matrix-chip-diagram{width:100%;max-width:none;margin-top:10px;padding:6px;gap:8px}
+.matrix-chip-card{padding:2px}
+.matrix-chip-diagram[data-chip-count="1"]{grid-template-columns:minmax(0,1fr)}
+.matrix-chip-diagram[data-chip-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.matrix-chip-diagram[data-chip-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1200px){.matrix-chip-diagram[data-chip-count="3"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.matrix-chip-diagram[data-chip-count="2"],.matrix-chip-diagram[data-chip-count="3"]{grid-template-columns:1fr}}
