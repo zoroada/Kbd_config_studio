@@ -144,9 +144,9 @@ main{max-width:2280px}.workspace{grid-template-columns:340px minmax(0,1fr) 300px
 .keycap.selected::before,.keycap.selected .key-secondary{border-color:#e53935!important}
 .keycap:focus-visible{outline:none!important}
 .keycap.key-rotary-encoder::before{border-radius:50%;background:#dcebe1;border-color:#438666}
-.keycap.key-rotary-encoder .key-face{inset:5px;border-radius:50%;background:#f7fbf7;border-color:#aac6b2}
-.keycap.key-rotary-encoder .key-point{font-size:10px;color:#52735d}
-.key-rotary-mark{position:absolute;z-index:6;left:50%;top:50%;transform:translate(-50%,-50%);font-size:25px;line-height:1;color:#347956;pointer-events:none}
+.keycap.key-rotary-encoder .key-face{inset:5px!important;border-radius:50%!important;background:#f7fbf7!important;border-color:#aac6b2!important}
+.keycap.key-rotary-encoder .key-point,.keycap.key-rotary-encoder .key-code,.keycap.key-rotary-encoder .key-legend,.keycap.key-rotary-encoder .key-option-position,.keycap.key-rotary-encoder .key-split-points,.keycap.key-rotary-encoder .key-secondary,.keycap.key-rotary-encoder .key-secondary-face,.keycap.key-rotary-encoder .key-shell-bridge,.keycap.key-rotary-encoder .key-face-bridge{display:none!important}
+.key-rotary-mark{position:absolute;z-index:6;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:38px;height:38px;border:2px solid #438666;border-radius:50%;font-size:25px;line-height:1;color:#347956;pointer-events:none}
 body,body *{user-select:none;-webkit-user-select:none}
 input,textarea,select,[contenteditable="true"]{user-select:text;-webkit-user-select:text}
 /* Three-column key inspector: matrix assignment, cap geometry, and split switches. */

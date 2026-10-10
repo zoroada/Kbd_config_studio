@@ -1,5 +1,8 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
 const elements={};
+const css=fs.readFileSync(path.join(__dirname,'../dist/style.css'),'utf8');
+assert.match(css,/keycap\.key-rotary-encoder \.key-face\{inset:5px!important;border-radius:50%!important/,'rotary inner face must stay circular despite generic key-face overrides');
+assert.match(css,/keycap\.key-rotary-encoder \.key-point[\s\S]*?display:none!important/,'rotary key metadata must not overlap the knob');
 const ctx={$:id=>elements[id]||={value:'',onclick:null},gridCodes:{},kleLayout:null,customReady:false,renderGrid:()=>{},structuredClone,message(){},Number,Math,JSON,document:{}};
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(__dirname,'../dist/layout-editor.js'),'utf8'),ctx);
