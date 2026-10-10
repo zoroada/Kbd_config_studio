@@ -386,10 +386,10 @@ header>.step-nav{grid-column:2;grid-row:1;width:min(100%,1050px);margin:0 auto;m
 .matrix-workspace.layout-preview-active .layout-subnav{flex-wrap:wrap}
 
 /* Keep the shared layout toolbar stationary while CAD and PCB drawings fit the same preview frame. */
-.cad-preview-stage{height:clamp(360px,62vh,760px);min-height:360px;overflow:hidden}
+.cad-preview-stage{height:clamp(320px,52vh,600px);min-height:320px;overflow:hidden}
 .layout-workspace-nav{flex-wrap:nowrap}
 .layout-subnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:1;min-width:0;overflow:hidden;max-height:none}
 .layout-subnav .layout-subtab{width:auto;min-width:0;text-align:center;white-space:nowrap;padding:10px 12px}
 .matrix-workspace.layout-preview-active .layout-subnav{flex-wrap:nowrap}
-#cadPreviewSvg,#pcbPreviewSvg{width:min(60%,1100px);height:92%;max-width:1100px;max-height:680px;overflow:hidden}
-@media(max-width:600px){.layout-workspace-nav,.matrix-workspace.layout-preview-active .layout-workspace-nav{align-items:stretch;flex-direction:column}.layout-subnav{width:100%}.layout-subnav .layout-subtab{padding:9px 5px;font-size:11px}.cad-preview-stage,.pcb-preview-page .cad-preview-stage{height:min(55vh,480px);min-height:220px;padding:10px}#cadPreviewSvg,#pcbPreviewSvg{width:96%;height:94%;max-height:94%}}
+#cadPreviewSvg,#pcbPreviewSvg{width:min(90%,1500px);height:auto;max-width:1500px;max-height:92%;overflow:hidden}
+@media(max-width:600px){.layout-workspace-nav,.matrix-workspace.layout-preview-active .layout-workspace-nav{align-items:stretch;flex-direction:column}.layout-subnav{width:100%}.layout-subnav .layout-subtab{padding:9px 5px;font-size:11px}.cad-preview-stage,.pcb-preview-page .cad-preview-stage{height:min(55vh,480px);min-height:220px;padding:10px}#cadPreviewSvg,#pcbPreviewSvg{width:96%;height:auto;max-height:92%}}
