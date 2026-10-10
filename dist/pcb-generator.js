@@ -27,7 +27,7 @@
       const overlapArea=(key,other)=>Math.max(0,Math.min(Number(key.x)+Number(key.w),Number(other.x)+Number(other.w))-Math.max(Number(key.x),Number(other.x)))*Math.max(0,Math.min(Number(key.y)+Number(key.h),Number(other.y)+Number(other.h))-Math.max(Number(key.y),Number(other.y)));
       const collisionScore=key=>otherKeys.reduce((sum,other)=>sum+overlapArea(key,other),0);
       const normalKeys=keysInGroup.filter(key=>Math.max(Number(key.w)||1,Number(key.secondary?.w2)||0)<6.75),eligible=normalKeys.length?normalKeys:keysInGroup;
-      const kept=eligible.reduce((best,key)=>collisionScore(key)<collisionScore(best)-1e-6||Math.abs(collisionScore(key)-collisionScore(best))<1e-6&&score(key)<score(best)?key:best);
+      const kept=eligible.reduce((best,key)=>{const collision=collisionScore(key),bestCollision=collisionScore(best),distance=score(key),bestDistance=score(best),explicit=splitPosition(key)?1:0,bestExplicit=splitPosition(best)?1:0;return collision<bestCollision-1e-6||Math.abs(collision-bestCollision)<1e-6&&(distance<bestDistance-1e-6||Math.abs(distance-bestDistance)<1e-6&&explicit>bestExplicit)?key:best});
       for(const key of keysInGroup)if(key!==kept)replaced.add(key);
     };
     for(const group of splitGroups.values()){
@@ -54,6 +54,15 @@
     }
     const physicalKeys=[];
     for(const members of cells.values()){
+      // A hand-built split can contain the original unsplit key plus several
+      // explicit split variants at the same ROW/COL point. They are alternate
+      // representations of one electrical switch, so choose one physical
+      // footprint across the whole cell instead of keeping the untagged base
+      // key alongside the selected split representative.
+      const active=members.filter(key=>!replaced.has(key));
+      if(active.length>1&&active.some(key=>splitPosition(key))){
+        chooseAlternative(active.map(key=>({key,split:splitPosition(key)||{group:-1,variant:-1}})));
+      }
       // When a regular key and a 7u+ key use the same matrix point, the wide
       // key is the alternate representation described by the layout; keep the
       // normal switch center for the socket and its diode placement.
