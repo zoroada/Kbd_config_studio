@@ -407,3 +407,6 @@ header>.step-nav{grid-column:2;grid-row:1;width:min(100%,1050px);margin:0 auto;m
 
 .diode-option{margin-top:12px;padding-top:11px;border-top:1px solid #e5ebe2}.diode-option h4{margin:0 0 8px!important}
 .diode-switches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.diode-switches .split-switch{justify-content:flex-start;gap:7px;white-space:normal;line-height:1.35;font-size:10px}.diode-option h4{margin:0 0 8px!important}
+/* Keep drag gestures inside the keyboard canvas so moving a rotary action never pans the page. */
+.keyboard-scroll{overscroll-behavior:contain}
+.keyboard-canvas,.keyboard-canvas .keycap{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
