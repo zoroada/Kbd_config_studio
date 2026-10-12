@@ -36,7 +36,7 @@ CSP 显示真实二维球位；aQFN73 显示实际交错外围球位；QFN 显�
 
 ZIP 包含 keyboard/<name> 和 boards/zorokb/<name>。
 Vial 定义头文件由原项目 python/vial_generate_definition.py 在构建时生成。
-NRF54 保留 cpuapp、cpuflpr 和非安全域 board 依赖；键盘应用目标：
+NRF54 生成独立的 `cpuapp` qualifier 板级配置，使用 qualified DTS、YAML 和 defconfig 文件名；当前只输出安全域键盘应用目标：
 
 ```sh
 west build -b MyKeyboard/nrf54lm20a/cpuapp -- -DBOARD_ROOT=.
