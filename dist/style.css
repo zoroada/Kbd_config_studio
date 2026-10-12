@@ -311,6 +311,23 @@ header>.step-nav{grid-column:2;grid-row:1;width:min(100%,1050px);margin:0 auto;m
 .pin-role-option.is-current{font-weight:700;background:#eaf1eb}
 @media(max-width:600px){.pin-details.is-dialog{padding:24px 20px;max-height:calc(100vh - 28px)}}
 
+/* Pin assignment uses the same visible choice tiles as the matrix-output picker. */
+.pin-details.is-dialog{width:min(920px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:24px 26px;overflow:auto;overscroll-behavior:contain}
+.pin-details.is-dialog h3{margin:8px 0;font-size:clamp(25px,4vw,38px)}
+.pin-details.is-dialog .pin-facts{padding-bottom:6px;margin-bottom:8px}
+.pin-details.is-dialog .pin-facts p{margin:0;font-size:13px;line-height:1.45}
+.pin-details.is-dialog .current-role{margin:8px 0 12px;font-size:15px}
+.pin-role-field>label{display:block;margin:0 0 8px!important;font-weight:650}
+.pin-role-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px;max-height:none;overflow:visible}
+.pin-details .pin-role-option{box-sizing:border-box;display:flex;align-items:center;min-width:0;min-height:40px;width:100%;margin:0!important;padding:8px 11px!important;border:1px solid #d9e2d8;border-radius:9px;background:#fff;color:#26332d;text-align:left;font-size:14px;line-height:1.25;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+.pin-details .pin-role-option.is-unassigned{color:#c44e49}
+.pin-details .pin-role-option:hover,.pin-details .pin-role-option:focus-visible{background:#edf2ee;outline:2px solid #91b78f;outline-offset:1px}
+.pin-details .pin-role-option.is-current{border-color:#6c9d70;background:#e8f3e6;box-shadow:0 0 0 2px #6c9d7040;font-weight:700}
+.pin-details .pin-role-help{margin:10px 0 0;font-size:12px;line-height:1.45}
+.pin-details .pin-role-confirm{min-height:40px;margin-top:12px;padding:8px 14px;font-size:14px}
+.pin-details-close{top:12px;right:12px;width:32px!important;height:32px;min-height:32px!important;font-size:21px}
+@media(max-width:650px){.pin-details.is-dialog{padding:20px 16px}.pin-role-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.pin-details .pin-role-option{min-height:36px;padding:7px 8px!important;font-size:13px}}
+
 .split-group-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 14px;border:1px solid #dfe7dd;border-radius:10px;background:#f6f8f4;color:#53685b;font-size:13px}.split-group-summary>div{display:flex;align-items:baseline;gap:10px}.split-group-title{font-weight:650}.split-group-summary strong{color:#254d3c;font-size:16px}.split-group-max{color:#7b8c80;font-size:12px;white-space:nowrap}
 @media(max-width:600px){.split-group-summary{padding:10px 12px}}
 .split-group-summary{display:block}.split-group-summary-head{display:flex!important;align-items:center;justify-content:space-between;gap:10px}.split-group-summary-head>div{display:grid;gap:4px}.split-group-summary-head .split-group-title{color:#254d3c;font-size:15px}.split-group-count-label{display:flex;align-items:center;gap:8px;margin:0!important;color:#53685b;font-size:12px}.split-group-count-label input,.split-group-row input{box-sizing:border-box;min-width:0;width:76px;min-height:34px;padding:6px 8px;border:1px solid #d9e2d8;border-radius:7px;background:#fff;color:#263b32;font:inherit}.split-group-settings{display:grid;gap:8px;margin-top:10px}.split-group-row{display:grid;grid-template-columns:auto minmax(80px,1fr) minmax(90px,1fr);align-items:end;gap:8px;padding:9px;border:1px solid #e2e9e0;border-radius:8px;background:#fff}.split-group-row-title{align-self:center;color:#254d3c;font-size:12px;font-weight:700;white-space:nowrap}.split-group-row label{display:grid;gap:4px;margin:0!important;color:#74867a;font-size:11px}.split-group-row input{width:100%;font-size:12px}.split-group-empty{margin:0;color:#7b8c80;font-size:12px;line-height:1.5}
