@@ -114,3 +114,9 @@ RGB 启用时生成 keymap_rgb.c 和 ws2812_generated.c，由 CMake 延迟替换
 底灯使用 UNDERGLOW 标志，轴灯按 KLE 顺序映射；实际 PCB 灯珠顺序不同可编辑生成映射文件。
 完整 NCS 编译和实际灯光、电源电路尚未验证。
 # Kbd_config_studio
+
+## GitHub Pages 自动发布
+
+[打开 ZoroKB](https://zoroada.github.io/Kbd_config_studio/) · [查看发布记录](https://github.com/zoroada/Kbd_config_studio/actions/workflows/pages.yml)
+
+推送到 `main` 会自动生成模板和离线资源，运行测试，通过后发布 `dist/`。也可在 Actions 中手动运行 Publish ZoroKB。新仓库首次部署需在 Settings → Pages → Source 选择 GitHub Actions。

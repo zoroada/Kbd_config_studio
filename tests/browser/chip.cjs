@@ -26,6 +26,17 @@ const dist = path.resolve(__dirname, '../../dist');
         await page.selectOption('#chip',chip);
         const options = await page.locator('#packageSelect option').evaluateAll(list=>list.map(o=>o.value));
         assert.equal(options.length,count);
+        const shortcut = page.locator('#switch52833Package');
+        assert.equal(await shortcut.isVisible(),chip === 'nrf52833');
+        if (chip === 'nrf52833') {
+          assert.match(await shortcut.textContent(), /QFN40 · QDAA/);
+          await shortcut.click();
+          assert.equal(await page.inputValue('#packageSelect'),'nrf52833_qdaa');
+          assert.equal(await page.evaluate(()=>chipPins().length),40);
+          assert.match(await page.locator('#chipDiagram svg').getAttribute('aria-label'),/QFN40/);
+          await shortcut.click();
+          assert.equal(await page.evaluate(()=>chipPins().length),73);
+        }
         for (const id of options) {
           await page.selectOption('#packageSelect',id);
           await page.locator('#chipDiagram svg').waitFor({state:'visible'});

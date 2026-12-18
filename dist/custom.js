@@ -3,6 +3,7 @@ $('customForm').innerHTML=`<div id="chipSettings"><div class="step">02 / 芯片�
 <label>Vial 层数<input id="customLayers" type="number" value="12" min="1" max="32"></label>
 <div class="vial-counts"><label>宏数量<input id="macroCount" type="number" value="32" min="16" max="32" step="1"></label><label>Combo 数量<input id="comboCount" type="number" value="32" min="16" max="32" step="1"></label><label class="tap-dance-count">Tap Dance 数量<input id="tapDanceCount" type="number" value="32" min="16" max="32" step="1"></label></div>
 <div class="pair"><label>主控芯片<select id="chip"><option value="nrf54lm20a">nRF54LM20A</option><option value="nrf52833">nRF52833</option><option value="nrf52840">nRF52840</option></select></label><label>芯片封装<select id="packageSelect"></select></label></div>
+<button type="button" class="textBtn" id="switch52833Package" hidden></button>
 <label>键盘类型<select id="keyboardType"><option value="mechanical">机械键盘</option><option value="ec">静电容键盘</option></select></label>
 <div id="mechanicalFields"><div class="pair"><label>扫描方式<select id="scan"><option value="direct">GPIO 行列扫描</option><option value="hc595">74HC595 扫描</option></select></label><label>扫描电平<select id="polarity"><option value="high">高电平 / 下拉</option><option value="low">低电平 / 上拉</option></select></label></div></div>
 <label>低频时钟<select id="lfclock"><option value="rc">内部 RC</option><option value="xtal">外部 32.768 kHz 晶振</option></select></label>
