@@ -6,6 +6,13 @@
 机械键盘选择 GPIO / 74HC595 扫描及高低电平；设置 ROW、COL 数量，再在芯片图上分配引脚。
 5 行对应 ROW0～ROW4，不产生 ROW5。引脚始终保留原 GPIO 名称，分配功能直接显示在图上。
 
+## 工程保存与恢复
+
+- 点击顶部「保存工程」下载 `.zorokb.json`，下次用「打开工程」继续编辑。工程包含矩阵、键位、旋钮、分裂组、二极管与定位孔选项、引脚、595／4051 映射、RGB、已生成的 Vial UID 和输出文件。无需先分配完引脚。
+- 同一浏览器、同一站点保留一份草稿。芯片和模板加载完成后，编辑停止约 600 毫秒时自动保存。重新打开页面后选择「恢复草稿」或「丢弃」。提示保留期间暂停自动保存。打开工程成功后，新工程替换当前草稿。
+- 请先应用 KLE 导入内容。未导入的文本、撤销历史和页面选中状态不会写入工程。清理站点数据会删除草稿，重要版本请单独下载。
+- 固件仍在「配置下载」页导出 ZIP。工程可能包含手动编辑的源代码，请在构建前检查来源和内容。
+
 ## 六种封装
 
 | 主控 | 封装 |
@@ -49,10 +56,25 @@ NRF52 使用对应新板名，例如 `python3 build.py MyKeyboard`。
 
 ## 本地运行与验证
 
+可以直接打开 `dist/index.html`，请保留完整的 dist 目录。本地文件模式使用 `offline-data.js`，HTTP 模式优先请求原始资源，请求失败时使用离线副本。更新芯片、封装、旋钮示例或 CAD 数据后运行 `node scripts/offline-data.cjs`。安装 Playwright 和 Edge 后可运行 `node tests/browser/chip.cjs` 验证三种加载场景。
+
+也可以启动本地服务器
+
 ```sh
 python3 -m http.server 8765 --directory dist
-node tests/generator.cjs
 ```
+
+自定义模式只加载 CT40、lm20a 和 Soap40EC 三个模板。修改 `dist/templates.json` 后，运行 `node scripts/custom-templates.cjs` 同步子集。模板加载失败后可再次点击生成或下载重试。
+
+在文件编辑器中改过的文件也会写入工程和本地草稿。配置变化后重新生成时，页面会列出将被覆盖的文件。取消后可先逐个下载保存。配置未变时直接下载 ZIP 会保留手动修改。
+
+运行全部测试需要 Node.js、Python 3、Clang 和 CMake 3.20 以上版本。
+
+```sh
+sh scripts/test.sh
+```
+
+另有浏览器回归测试。已安装 Playwright 和 Edge 的环境可启动 `python3 -m http.server 18765 --bind 127.0.0.1 --directory dist`，在另一个终端运行 `node tests/browser/project.cjs`。
 
 生成器测试覆盖六种封装 × 五种扫描组合（30 组），检查物理管脚、ADC、名称限制、
 静电容数组/存储大小、595 实例、SoC 标识和手动编辑保存。

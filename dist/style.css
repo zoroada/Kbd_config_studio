@@ -434,3 +434,18 @@ header>.step-nav{grid-column:2;grid-row:1;width:min(100%,1050px);margin:0 auto;m
 /* Keep drag gestures inside the keyboard canvas so moving a rotary action never pans the page. */
 .keyboard-scroll{overscroll-behavior:contain}
 .keyboard-canvas,.keyboard-canvas .keycap{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+
+header .project-tools{display:flex;gap:6px;justify-self:end}
+.project-tools button{font-size:12px;padding:7px 10px;white-space:nowrap;min-height:32px}
+#draftNotice{background:#edf4e9;color:#35583c;border-radius:8px;padding:8px 14px;margin-bottom:10px;font-size:13px}
+#draftNotice button{margin-left:10px}
+@media(max-width:1000px){
+  header>.project-tools{grid-column:2;grid-row:1}
+  header>.step-nav{grid-column:1/-1;grid-row:2}
+}
+@media(max-width:600px){
+  body>header{grid-template-columns:1fr auto}
+  header .brand{justify-self:start}
+  header .brand span{display:none}
+  .project-tools button{padding:6px}
+}

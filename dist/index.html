@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ZoroKB · 键盘配置工坊</title>
-<link rel="stylesheet" href="style.css?v=rotary-drag-canvas-20261011-1">
+<link rel="stylesheet" href="style.css?v=project-1">
 <body>
 <header>
   <a class="brand" href="./">⌘ <b>ZoroKB</b><span>配置工坊</span></a>
@@ -12,9 +12,17 @@
     <button id="stepTab-chip" class="step-tab" type="button" role="tab" aria-selected="false" aria-controls="page-chip" data-page="chip" tabindex="-1"><span>02</span> 芯片</button>
     <button id="stepTab-download" class="step-tab" type="button" role="tab" aria-selected="false" aria-controls="page-download" data-page="download" tabindex="-1"><span>03</span> 配置下载</button>
   </nav>
-  <span class="tag">NRF KEYBOARD STUDIO</span>
+  <div class="project-tools">
+    <button class="secondary" id="openProject">打开工程</button>
+    <button id="saveProject">保存工程</button>
+    <input type="file" id="projectFile" accept=".json" hidden>
+  </div>
 </header>
 <main>
+  <div id="draftNotice" hidden>发现上次的本地草稿，处理前暂停自动保存。
+    <button class="textBtn" id="restoreDraft">恢复草稿</button>
+    <button class="textBtn" id="discardDraft">丢弃</button>
+  </div>
   <p id="status" class="wizard-status" role="status" aria-live="polite"></p>
   <div class="wizard-pages">
     <section id="page-chip" class="wizard-page" role="tabpanel" aria-labelledby="stepTab-chip" data-panel="chip" hidden>
@@ -57,12 +65,13 @@
     </section>
   </div>
 </main>
-<script src="app.js?v=background-preload-20261009-1"></script>
+<script src="app.js?v=offline-1"></script>
 <script src="pinout.js?v=hardware-panel-tight-20261010-1"></script>
-<script src="custom.js?v=encoder-direction-actions-20261010-1"></script>
+<script src="custom.js?v=offline-1"></script>
 <script src="pcb-generator.js?v=split-footprints-20261010-2"></script>
-<script src="layout-editor.js?v=rotary-independent-direction-drag-20261012-1"></script>
+<script src="layout-editor.js?v=offline-1"></script>
 <script src="lighting.js?v=usb-fields-20261009-1"></script>
 <script src="wizard.js?v=split-key-matrix-point-20261009-1"></script>
+<script src="project.js?v=1"></script>
 </body>
 </html>

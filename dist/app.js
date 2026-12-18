@@ -1,5 +1,14 @@
 const $=id=>document.getElementById(id);let templates=[],templatesPromise=null,files={},current='',base='',pinFields=[],formSnapshot='';
 const message=(s,error=false)=>{$('status').textContent=s;$('status').style.color=error?'#b44636':'#51825d'};
+const editedFiles = new Set();
+function approveReplacement(){
+  if (!editedFiles.size) return;
+  const paths = [...editedFiles].join('\n');
+  if (!window.confirm('重新生成将覆盖以下文件的手动修改，是否继续？\n' + paths)) {
+    throw Error('已取消生成，手动修改已保留。');
+  }
+  editedFiles.clear();
+}
 function save(){if(current)files[current]=$('source').value}
 function show(path){save();current=path;$('path').textContent=path;$('source').value=files[path];document.querySelectorAll('#files button').forEach(b=>b.classList.toggle('active',b.dataset.path===path))}
 function renderFiles(){const nav=$('files');nav.replaceChildren();let group='';Object.keys(files).sort().forEach(path=>{const g=path.startsWith('keyboard/')?'keyboard/'+base:'boards/zorokb/'+base;if(group!==g){group=g;const label=document.createElement('div');label.className='group';label.textContent=g;nav.append(label)}const b=document.createElement('button');b.textContent=path.split('/').slice(g.startsWith('keyboard')?2:3).join('/');b.dataset.path=path;b.onclick=()=>show(path);nav.append(b)});$('count').textContent=Object.keys(files).length+' 个文件';current='';show(Object.keys(files).find(p=>p.endsWith('/config.h'))||Object.keys(files)[0])}
@@ -12,5 +21,66 @@ function apply(){save();const name=$('name').value.trim(),product=$('product').v
 function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 // Dependency-free ZIP, UTF-8 names, stored entries with CRC32.
 function zip(entries){const enc=new TextEncoder(),parts=[],central=[];let offset=0;const table=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0});const crc=data=>{let c=0xffffffff;for(const b of data)c=table[(c^b)&255]^(c>>>8);return(c^0xffffffff)>>>0};for(const [path,content]of Object.entries(entries)){const n=enc.encode(path),d=enc.encode(content),check=crc(d),h=new Uint8Array(30+n.length),v=new DataView(h.buffer);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0x800,true);v.setUint32(14,check,true);v.setUint32(18,d.length,true);v.setUint32(22,d.length,true);v.setUint16(26,n.length,true);h.set(n,30);parts.push(h,d);const c=new Uint8Array(46+n.length),cv=new DataView(c.buffer);cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint16(8,0x800,true);cv.setUint32(16,check,true);cv.setUint32(20,d.length,true);cv.setUint32(24,d.length,true);cv.setUint16(28,n.length,true);cv.setUint32(42,offset,true);c.set(n,46);central.push(c);offset+=h.length+d.length}const size=central.reduce((a,c)=>a+c.length,0),e=new Uint8Array(22),ev=new DataView(e.buffer);ev.setUint32(0,0x06054b50,true);ev.setUint16(8,central.length,true);ev.setUint16(10,central.length,true);ev.setUint32(12,size,true);ev.setUint32(16,offset,true);return new Blob([...parts,...central,e],{type:'application/zip'})}
-$('apply').onclick=()=>{try{apply()}catch(e){message(e.message,true)}};$('template').onchange=load;$('reset').onclick=load;$('source').oninput=save;$('single').onclick=()=>{if(!current){message('请先生成配置文件。',true);return}save();downloadBlob(new Blob([files[current]],{type:'text/plain;charset=utf-8'}),current.split('/').pop())};$('download').onclick=()=>{try{if(formState()!==formSnapshot)apply();else save();for(const [p,c]of Object.entries(files))if(p.endsWith('.json')){try{JSON.parse(c)}catch{throw Error(p+' JSON 格式错误，无法导出。')}}downloadBlob(zip(files),base+'-config.zip');message('ZIP 已生成。解压到固件根目录后，运行：python3 build.py '+base)}catch(e){message(e.message,true)}};
-function ensureTemplates(){if(!templatesPromise)templatesPromise=fetch('templates.json').then(r=>{if(!r.ok)throw Error('无法加载模板');return r.json()}).then(data=>{templates=data;for(const t of data){const o=document.createElement('option');o.value=t.name;o.textContent=t.name;$('template').append(o)}$('template').value=data.some(t=>t.name==='TPS40')?'TPS40':data[0].name;if(!$('mode')||$('mode').value==='template')load();return data}).catch(e=>{templatesPromise=null;message(e.message,true);$('download').disabled=true;$('apply').disabled=true;throw e});return templatesPromise}
+$('apply').onclick=()=>{try{apply()}catch(e){message(e.message,true)}};$('template').onchange=load;$('reset').onclick=load;$('source').oninput=()=>{
+  if (!current) return;
+  editedFiles.add(current);
+  save();
+};
+$('single').onclick=()=>{if(!current){message('请先生成配置文件。',true);return}save();downloadBlob(new Blob([files[current]],{type:'text/plain;charset=utf-8'}),current.split('/').pop())};$('download').onclick=()=>{try{if(formState()!==formSnapshot)apply();else save();for(const [p,c]of Object.entries(files))if(p.endsWith('.json')){try{JSON.parse(c)}catch{throw Error(p+' JSON 格式错误，无法导出。')}}downloadBlob(zip(files),base+'-config.zip');message('ZIP 已生成。解压到固件根目录后，运行：python3 build.py '+base)}catch(e){message(e.message,true)}};
+function ensureTemplates(){if(!templatesPromise)templatesPromise=fetch('templates.json').then(r=>{if(!r.ok)throw Error('无法加载模板');return r.json()}).then(data=>{templates=data;for(const t of data){const o=document.createElement('option');o.value=t.name;o.textContent=t.name;$('template').append(o)}$('template').value=data.some(t=>t.name==='TPS40')?'TPS40':data[0].name;if(!$('mode')||$('mode').value==='template')load();return data}).catch(e=>{templatesPromise=null;message(e.message,true);throw e});return templatesPromise}
+
+let customTemplatesPromise;
+function ensureCustomTemplates(){
+  if (!customTemplatesPromise) {
+    customTemplatesPromise = loadStudioAsset('custom-templates.json')
+      .then(response => {
+        if (!response.ok) throw Error('无法加载自定义模板');
+        return response.json();
+      })
+      .then(data => {
+        for (const name of ['CT40', 'lm20a', 'Soap40EC']) {
+          if (!data.some(item => item.name === name && item.files)) throw Error('缺少模板 ' + name);
+        }
+        return data;
+      })
+      .catch(error => {
+        customTemplatesPromise = null;
+        throw error;
+      });
+  }
+  return customTemplatesPromise;
+}
+
+// Local HTML cannot fetch adjacent JSON files in Chromium. Load a classic
+// script on demand, shared by all pending requests, and allow retries.
+let offlineDataPromise;
+function loadOfflineData() {
+  if (!offlineDataPromise) {
+    offlineDataPromise = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'offline-data.js?v=1';
+      script.onload = () => window.zoroOfflineData ? resolve(window.zoroOfflineData) : reject(Error('离线数据无效'));
+      script.onerror = () => reject(Error('无法读取 offline-data.js，请保留完整的 dist 目录'));
+      document.head.append(script);
+    }).catch(error => {
+      offlineDataPromise = null;
+      throw error;
+    });
+  }
+  return offlineDataPromise;
+}
+
+async function loadStudioAsset(name) {
+  if (document.location?.protocol !== 'file:') {
+    try {
+      const response = await fetch(name);
+      if (response.ok) return response;
+    } catch {
+      // Fall through to the bundled copy if the server is unavailable.
+    }
+
+  }
+  const data = await loadOfflineData();
+  if (!Object.hasOwn(data, name)) throw Error('离线数据缺少 ' + name);
+  return new Response(data[name]);
+}
