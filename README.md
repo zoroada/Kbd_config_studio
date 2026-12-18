@@ -91,3 +91,4 @@ NRF54 RGB 数据使用 P1 / P3 与 SPIM21，避免与 595 的 SPIM20 重复。
 RGB 启用时生成 keymap_rgb.c 和 ws2812_generated.c，由 CMake 延迟替换 RGB 驱动源，并启用 VialRGB。
 底灯使用 UNDERGLOW 标志，轴灯按 KLE 顺序映射；实际 PCB 灯珠顺序不同可编辑生成映射文件。
 完整 NCS 编译和实际灯光、电源电路尚未验证。
+# Kbd_config_studio
