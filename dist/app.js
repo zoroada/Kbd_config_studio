@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id);let templates=[],templatesPromise=null,files={},current='',base='',pinFields=[],formSnapshot='';
-const message=(s,error=false)=>{$('status').textContent=s;$('status').style.color=error?'#b44636':'#51825d'};
+const message=(s,error=false)=>{$('status').textContent=s;$('status').style.color=error?'#bd3030':'#565f70'};
 const editedFiles = new Set();
 function approveReplacement(){
   if (!editedFiles.size) return;

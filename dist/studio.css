@@ -1,0 +1,228 @@
+/* Desktop workbench: shared surfaces and system controls */
+:root {
+  --ink:#1d1d21;
+  --sub:#666873;
+  --line:#dedee4;
+  --accent:#006ee6;
+  --wash:#f5f5f8;
+  --control-shadow:0 1px 2px #12193110,0 0 0 1px #14182c14;
+  --panel-shadow:0 2px 6px #1d243009,0 10px 25px #1d243004;
+  accent-color:var(--accent);
+}
+body {
+  color:var(--ink);
+  background:linear-gradient(150deg,#e9effa 0,transparent 40%),linear-gradient(215deg,#eeeafa,transparent 43%),#f2f2f6;
+  min-height:100vh;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+body>header {
+  background:#fafafccc;
+  border-bottom:1px solid #14152b1c;
+  backdrop-filter:blur(24px) saturate(160%);
+  -webkit-backdrop-filter:blur(24px) saturate(160%);
+  padding:12px 2.4%;
+  gap:14px;
+}
+.brand{font-size:20px;gap:10px;letter-spacing:-.6px}
+.brand span{color:var(--sub);font-size:13px;letter-spacing:0;border-color:var(--line)}
+.brand img{border-radius:9px;box-shadow:var(--control-shadow)}
+header>.step-nav,.layout-workspace-nav .layout-subnav,.pinout-head .pinout-view-tabs {
+  border:1px solid #14182c06;
+  background:#17172a10;
+  border-radius:10px;
+  padding:3px;
+  gap:3px;
+}
+header>.step-nav{width:min(100%,480px)}
+.step-tab svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.step-nav .step-tab,.layout-subnav .layout-subtab,.pinout-view-tabs .pinout-view-tab {
+  background:transparent;
+  border:0;
+  border-radius:7px;
+  color:#51535c;
+  font-size:13px;
+  font-weight:500;
+  padding:6px 10px;
+  min-height:30px;
+  box-shadow:none;
+}
+.step-nav .step-tab{min-height:34px;gap:7px;font-size:14px}
+.step-nav .step-tab.active,.layout-subnav .layout-subtab.active,.pinout-view-tabs .pinout-view-tab.active {
+  background:white;
+  color:var(--ink);
+  font-weight:600;
+  box-shadow:0 1px 4px #17182b24,0 0 0 1px #17182b08;
+}
+.step-tab.active svg{color:var(--accent)}
+body main{max-width:1800px;padding:14px 2.4% 36px;margin:auto}
+main .wizard-status{font-size:13px;margin:0 0 14px;padding:0 4px;max-width:none}
+#status:not(.error){color:#565f70}
+#draftNotice{background:#e1edff;color:#1d507e}
+.editor,.matrix-config,.split-config-panel,.chip-config,.extensions,.split-key-dialog {
+  border:1px solid #2526471a;
+  border-radius:17px;
+  background:#ffffffef;
+  box-shadow:var(--panel-shadow);
+  color:var(--ink);
+}
+.matrix-config,.chip-config,.extensions,.split-config-panel,.matrix-editor,.pinout-editor{padding:20px}
+.matrix-sidebar{display:grid;align-content:start;gap:16px;min-width:0}
+.matrix-workspace.layout-preview-active .matrix-sidebar{display:none}
+.matrix-workspace:not(.layout-preview-active){grid-template-columns:272px minmax(0,1fr);gap:18px}
+@media(min-width:1251px){
+  .workspace.chip-workspace{grid-template-columns:302px minmax(0,1fr) 262px;gap:16px}
+}
+body :is(h2,h3,h4,.layout-title b,.inspector-summary h3,.split-group-title,.function-overview-name){color:var(--ink);letter-spacing:-.25px}
+.editorHead h2,.extensions h2{font-size:21px;font-weight:650;margin-top:5px}
+body .step,body .detail-kicker{color:var(--sub);font-weight:600;letter-spacing:.6px;font-size:12px}
+body :is(.muted,.split-group-max,.function-overview-count,.function-overview-legend,#matrixRange,.bottom p){color:var(--sub)}
+body label{color:#383941;font-size:13px;font-weight:500}
+body :is(input:not([type=checkbox]):not([type=radio]),select,textarea:not(#source)){
+  color:var(--ink);
+  background-color:#f7f7fa;
+  border:1px solid var(--line);
+  border-radius:8px;
+  font-size:14px;
+  font-weight:400;
+  padding:8px 10px;
+  box-shadow:inset 0 1px 2px #00000004;
+}
+body select{cursor:pointer}
+body :is(input,select,textarea):focus,button:focus-visible,summary:focus-visible {
+  outline:3px solid #007aff40;
+  outline-offset:1px;
+  border-color:var(--accent);
+}
+body button:disabled{opacity:.42;cursor:default}
+body button:not(:disabled):hover{filter:brightness(.97)}
+body button:not(:disabled):active{filter:brightness(.92)}
+body button.secondary:not(.keycap),#openProject,.pinout-reset-area #reset {
+  background:white;
+  color:#2d3039;
+  border:0;
+  box-shadow:var(--control-shadow);
+  border-radius:8px;
+  font-weight:500;
+}
+body :is(#saveProject,#apply,#download,#cadDownloadDxf,#pcbDownloadKicad,#importKle,#splitKeyConfirm,button#resize,button.function-overview-auto,button.matrix-mapping-auto) {
+  background:linear-gradient(#1081f9,#0069df);
+  color:white;
+  border:0;
+  border-radius:8px;
+  font-weight:550;
+  box-shadow:0 1px 2px #0050ac24,inset 0 0 0 1px #0044ad30;
+  font-size:13px;
+  padding:9px 14px;
+  min-height:32px;
+}
+header .project-tools{gap:10px}
+body .textBtn,body .pinout-head a{color:var(--accent)}
+body .badge,.pinout-head .badge{background:#e7f1ff;color:#065bbb;border-radius:20px}
+body :is(.key-inspector,.split-group-summary,.function-overview,.matrix-chip-card,.inspector-group,.layout-import-panel,.cad-preview-stage,.matrix-mapping-toolbar){
+  background:var(--wash);
+  border-color:var(--line);
+  border-radius:12px;
+}
+.split-config-panel .split-group-summary{padding:0;margin:0;border:0;background:transparent}
+.layout-actions button.secondary{font-size:12px;padding:8px 11px}
+.layout-title{gap:12px}
+.layout-actions{gap:8px;flex-wrap:wrap}
+.layout-actions #layoutDelete:not(:disabled){color:#d42832}
+.layout-workspace-nav{gap:14px}
+.layout-workspace-nav .layout-subnav{max-width:560px}
+.layout-export-actions .layout-export{font-size:12px;padding:9px 12px}
+.keyboard-scroll{
+  background:radial-gradient(#bec5d466 .8px,transparent 1px) 0 0/17px 17px,#eef0f5;
+  border-color:#dce0e9;
+  border-radius:14px;
+  box-shadow:inset 0 1px 3px #14182608;
+}
+.keyboard-canvas .keycap[style*="#cfd5cd"]{--key-color:#d5d9e2!important}
+.keyboard-canvas .keycap::before,.keyboard-canvas .keycap .key-secondary{border-color:#abb2c1}
+.keyboard-canvas .keycap :is(.key-face,.key-secondary-face,.key-face-bridge){background:#fdfdff;border-color:#cdd2de}
+.keyboard-canvas .keycap :is(.key-code,.key-point,.key-legend){color:#3c4658}
+.keyboard-canvas .keycap:is(.selected,:focus-visible)::before,.keyboard-canvas .keycap.selected .key-secondary{border-color:var(--accent)!important;box-shadow:0 0 0 2px #007aff55}
+.keyboard-canvas .keycap.selected :is(.key-face,.key-secondary-face,.key-face-bridge){background:#dbeaff;border-color:#8fbdf9}
+.keyboard-canvas .keycap:hover::before{border-color:#4698fb}
+.pinout-editor .function-overview-circle{border-width:2px}
+.pinout-editor .function-overview-actions button{min-height:30px;border-radius:8px;padding:7px 10px}
+.pinout-editor .pinout-head,.extensions details,.codeHead,.fileArea,.bottom,.download-editor .editorHead{border-color:var(--line)}
+.download-editor .fileArea nav,.download-editor .codeHead{background:#f7f7fa;color:var(--sub)}
+#files button{border-radius:7px;color:var(--ink)}
+#files button.active{color:white;background:var(--accent)}
+#source{font:13px/1.7 "SF Mono",Menlo,monospace;color:#242934;padding:20px}
+#source::placeholder{color:#787c88}
+@media(max-width:1000px){
+  .matrix-workspace:not(.layout-preview-active){grid-template-columns:minmax(0,1fr)}
+  .matrix-sidebar{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  header>.step-nav{width:100%}
+}
+@media(max-width:650px){
+  body>header{padding:10px 12px;gap:10px}
+  body main{padding:12px}
+  .matrix-sidebar{grid-template-columns:1fr;gap:12px}
+  .step-nav .step-tab{font-size:12px;padding:6px 2px;gap:4px}
+  .step-tab svg{width:15px;height:15px}
+  .brand{font-size:17px;gap:7px}
+  .brand img{width:27px;height:27px}
+  .matrix-config,.chip-config,.extensions,.split-config-panel,.matrix-editor,.pinout-editor{padding:15px}
+  .layout-subnav .layout-subtab{padding:7px 2px;font-size:12px}
+  .layout-actions button.secondary{padding:8px 5px}
+  .layout-workspace-nav{flex-direction:column;align-items:stretch}
+  .layout-workspace-nav .layout-subnav{display:flex;max-width:none}
+  .layout-subnav .layout-subtab{flex:1}
+  header .project-tools{gap:6px}
+  header .project-tools button,body #saveProject{font-size:12px;padding:7px 9px}
+}
+
+/* Keep both columns on the same grid row at laptop widths. */
+@media(min-width:1001px){
+  .matrix-workspace:not(.layout-preview-active)>.matrix-editor{grid-area:1/2;min-width:0}
+}
+@media(max-width:1000px){
+  .matrix-workspace:not(.layout-preview-active)>.matrix-editor{grid-area:2/1;min-width:0}
+}
+.matrix-sidebar>.matrix-config{margin:0;min-width:0;width:100%}
+.matrix-sidebar .split-group-title,.matrix-sidebar .split-group-count-label{color:var(--ink)}
+.matrix-sidebar .split-group-summary .muted{color:var(--sub)}
+.pinout-editor .function-overview-head{display:grid;gap:10px}
+.function-overview-head .function-overview-actions{justify-content:flex-start;width:100%}
+.pinout-editor .function-overview-actions #reset{
+  width:auto;height:32px;padding:6px 12px;border-radius:8px;
+  font-size:13px;background:white;color:#bd3030;box-shadow:var(--control-shadow);
+}
+.function-overview-actions #reset:hover{transform:none;background:#fff3f3}
+.extensions #otherSettings .pair{grid-template-columns:1fr}
+.extensions #otherSettings .pair>label{margin-top:8px}
+.keyboard-canvas .keycap:not(.key-rotary-encoder,.key-split-alternative) .key-face{background:#fdfdff!important}
+.keyboard-canvas .keycap.selected:not(.key-rotary-encoder) .key-face{background:#dbeaff!important}
+.download-editor:has(#files:empty) .fileArea{display:none}
+.download-editor:not(:has(#files:empty)) .empty-files{display:none}
+.empty-files{display:grid;justify-items:center;gap:12px;text-align:center;padding:clamp(52px,12vh,140px) 20px;background:#f8f9fc;color:var(--sub);font-size:14px;border-block:1px solid var(--line)}
+.empty-files svg{width:54px;height:54px;fill:none;stroke:#929db0;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.empty-files b{font-size:17px;color:var(--ink)}
+@media(max-width:600px){
+  .matrix-sidebar{gap:10px}
+  .matrix-sidebar .split-config-panel{padding:12px 16px}
+  .matrix-sidebar .split-group-summary-head{flex-wrap:wrap}
+}
+
+/* Use the pinout panel's full drawing width without scaling the side forms. */
+body main:has(#page-chip:not([hidden])){max-width:1960px}
+.pinout-editor #chipDiagram{width:100%}
+.pinout-editor #chipDiagram svg.csp-package{width:100%}
+@media(min-width:1001px){
+  .chip-workspace .pinout-editor{padding:12px}
+  .pinout-editor #pinoutPanel{padding:12px}
+  .pinout-editor .pinout-body{gap:16px}
+}
+@media(min-width:1550px){
+  .pinout-editor .function-overview-list:not(.named) .function-overview-circle{
+    width:37px;height:37px;font-size:14px
+  }
+  .pinout-editor .function-overview-list{row-gap:10px}
+  .pinout-editor .function-overview-group h4,.pinout-editor .function-overview-count,
+  .pinout-editor .function-overview-item{font-size:14px}
+  .pinout-editor .pinout-view-tab{font-size:14px;min-height:36px}
+}

@@ -5,13 +5,14 @@
 <link rel="icon" type="image/svg+xml" href="./zorokb.svg">
 <title>ZoroKB · 键盘配置工坊</title>
 <link rel="stylesheet" href="style.css?v=project-1">
+<link rel="stylesheet" href="studio.css?v=2">
 <body>
 <header>
   <a class="brand" href="./index.html"><img src="./zorokb.svg" width="32" height="32" alt=""> <b>ZoroKB</b><span>配置工坊</span></a>
   <nav id="stepNav" class="step-nav" role="tablist" aria-label="配置步骤">
-    <button id="stepTab-matrix" class="step-tab active" type="button" role="tab" aria-selected="true" aria-controls="page-matrix" data-page="matrix"><span>01</span> 矩阵设置</button>
-    <button id="stepTab-chip" class="step-tab" type="button" role="tab" aria-selected="false" aria-controls="page-chip" data-page="chip" tabindex="-1"><span>02</span> 芯片</button>
-    <button id="stepTab-download" class="step-tab" type="button" role="tab" aria-selected="false" aria-controls="page-download" data-page="download" tabindex="-1"><span>03</span> 配置下载</button>
+    <button id="stepTab-matrix" class="step-tab active" type="button" role="tab" aria-selected="true" aria-controls="page-matrix" data-page="matrix"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3z M9 4v16M15 4v16M3 10h18M3 15h18"/></svg> 矩阵设置</button>
+    <button id="stepTab-chip" class="step-tab" type="button" role="tab" aria-selected="false" aria-controls="page-chip" data-page="chip" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14v14H5z M9 9h6v6H9z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/></svg> 芯片</button>
+    <button id="stepTab-download" class="step-tab" type="button" role="tab" aria-selected="false" aria-controls="page-download" data-page="download" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> 配置下载</button>
   </nav>
   <div class="project-tools">
     <button class="secondary" id="openProject">打开工程</button>
@@ -39,11 +40,14 @@
     </section>
     <section id="page-matrix" class="wizard-page" role="tabpanel" aria-labelledby="stepTab-matrix" data-panel="matrix">
       <div class="matrix-workspace">
-        <aside class="matrix-config"><div id="matrixSettings"></div></aside>
-        <section class="editor matrix-editor"><div id="matrixEditorHeader" class="editorHead"><div><div class="step">01 / 键盘布局</div><h2>调整矩阵与键帽位置。</h2></div></div><div class="layout-workspace-nav"><nav class="layout-subnav" role="tablist" aria-label="布局工作区"><button id="layoutTab-editor" class="layout-subtab active" type="button" role="tab" aria-selected="true" aria-controls="layoutEditorPanel">布局编辑</button><button id="layoutTab-import" class="layout-subtab" type="button" role="tab" aria-selected="false" aria-controls="layoutImportPanel">导入 KLE</button><button id="layoutTab-cad" class="layout-subtab" type="button" role="tab" aria-selected="false" aria-controls="cadPreviewPage">CAD 预览</button><button id="layoutTab-pcb" class="layout-subtab" type="button" role="tab" aria-selected="false" aria-controls="pcbPreviewPage">PCB 预览</button></nav><div id="layoutExportActions" class="layout-export-actions"><button id="exportLayout" class="secondary layout-export" type="button">导出 JSON ↓</button><button id="generatePcb" class="secondary layout-export" type="button">生成 PCB</button></div></div><section id="layoutImportPanel" class="layout-import-panel" role="tabpanel" aria-labelledby="layoutTab-import" hidden><label for="kle">KLE 布局 JSON<textarea id="kle" placeholder='[["Q","W","E"],["A","S","D"]]' aria-label="KLE 布局 JSON"></textarea></label><div class="layout-import-actions"><p class="muted">粘贴 KLE 的 Raw data JSON 或布局数组；导入后保留宽度、偏移、旋转、图例与矩阵点位。</p><button id="importKle">使用此布局</button></div></section><div id="layoutEditorPanel" role="tabpanel" aria-labelledby="layoutTab-editor"><div id="layout" class="layout"></div></div></section>
+        <div class="matrix-sidebar">
+          <aside class="matrix-config"><div id="matrixSettings"></div></aside>
+          <aside class="split-config-panel"><section id="splitGroupSummary" class="split-group-summary" aria-live="polite"><div class="split-group-summary-head"><div><span class="split-group-title">分裂配置</span><span id="splitGroupMax" class="split-group-max">最大组号：无</span></div><label class="split-group-count-label">组数<input id="splitGroupCountInput" type="number" min="0" max="32" value="0" aria-label="分裂组数"></label></div><div id="splitGroupSettings" class="split-group-settings"></div></section></aside>
+        </div>
+        <section class="editor matrix-editor"><div id="matrixEditorHeader" class="editorHead"><div><div class="step">布局工作区</div><h2>键盘布局</h2></div></div><div class="layout-workspace-nav"><nav class="layout-subnav" role="tablist" aria-label="布局工作区"><button id="layoutTab-editor" class="layout-subtab active" type="button" role="tab" aria-selected="true" aria-controls="layoutEditorPanel">布局编辑</button><button id="layoutTab-import" class="layout-subtab" type="button" role="tab" aria-selected="false" aria-controls="layoutImportPanel">导入 KLE</button><button id="layoutTab-cad" class="layout-subtab" type="button" role="tab" aria-selected="false" aria-controls="cadPreviewPage">CAD 预览</button><button id="layoutTab-pcb" class="layout-subtab" type="button" role="tab" aria-selected="false" aria-controls="pcbPreviewPage">PCB 预览</button></nav><div id="layoutExportActions" class="layout-export-actions"><button id="exportLayout" class="secondary layout-export" type="button">导出 JSON ↓</button><button id="generatePcb" class="secondary layout-export" type="button">生成 PCB</button></div></div><section id="layoutImportPanel" class="layout-import-panel" role="tabpanel" aria-labelledby="layoutTab-import" hidden><label for="kle">KLE 布局 JSON<textarea id="kle" placeholder='[["Q","W","E"],["A","S","D"]]' aria-label="KLE 布局 JSON"></textarea></label><div class="layout-import-actions"><p class="muted">粘贴 KLE 的 Raw data JSON 或布局数组；导入后保留宽度、偏移、旋转、图例与矩阵点位。</p><button id="importKle">使用此布局</button></div></section><div id="layoutEditorPanel" role="tabpanel" aria-labelledby="layoutTab-editor"><div id="layout" class="layout"></div></div></section>
         <section id="cadPreviewPage" class="editor cad-preview-page" aria-labelledby="cadPreviewTitle" hidden><div class="cad-preview-header"><div><div class="step">01 / CAD 图纸</div><h2 id="cadPreviewTitle">键盘外框与轴心预览</h2><p id="cadPreviewSpecs" class="muted">按键中心圆直径 2.25 mm · 外框距最外轴心 9.525 mm</p></div><div class="cad-preview-actions"><button id="cadDownloadDxf" type="button">下载 DXF ↓</button></div></div><div class="cad-preview-meta"><span>图纸尺寸</span><strong id="cadPreviewDimensions">—</strong><span>单位：mm</span></div><div class="cad-preview-stage"><svg id="cadPreviewSvg" role="img" aria-label="键盘 CAD 图纸预览"></svg></div></section>
         <section id="pcbPreviewPage" class="editor cad-preview-page pcb-preview-page" aria-labelledby="pcbPreviewTitle" hidden><div class="cad-preview-header"><div><div class="step">01 / PCB 图纸</div><h2 id="pcbPreviewTitle">轴座与 BAT54C 二极管布局</h2><p class="muted">按参考板的 MX_KEY 轴座与 BAT54C 双二极管封装生成 KiCad PCB；同一 ROW 的两个按键共用一颗 BAT54C，网络按矩阵点位对应。</p></div><div class="cad-preview-actions"><button id="pcbDownloadKicad" type="button">下载 KiCad PCB ↓</button></div></div><div class="cad-preview-meta"><span>布局</span><strong id="pcbPreviewDimensions">—</strong><span>器件</span><strong id="pcbPreviewComponents">—</strong><span>网络</span><strong id="pcbPreviewNets">—</strong></div><div class="cad-preview-note">已放置器件与网络分配，未自动布铜；下载后可在 KiCad 中继续布线。</div><div class="cad-preview-stage"><svg id="pcbPreviewSvg" role="img" aria-label="KiCad PCB 轴座与二极管预览"></svg></div></section>
-        <aside class="split-config-panel"><section id="splitGroupSummary" class="split-group-summary" aria-live="polite"><div class="split-group-summary-head"><div><span class="split-group-title">分裂配置</span><span id="splitGroupMax" class="split-group-max">最大组号：无</span></div><label class="split-group-count-label">组数<input id="splitGroupCountInput" type="number" min="0" max="32" value="0" aria-label="分裂组数"></label></div><div id="splitGroupSettings" class="split-group-settings"></div></section></aside>
+
       </div>
     </section>
     <dialog id="splitKeyDialog" class="split-key-dialog">
@@ -58,15 +62,20 @@
     </dialog>
     <section id="page-download" class="wizard-page" role="tabpanel" aria-labelledby="stepTab-download" data-panel="download" hidden>
       <section class="editor download-editor">
-        <div class="editorHead"><div><div class="step">03 / 配置下载</div><h2>生成并检查配置文件。</h2></div><span id="count" class="badge">待生成</span></div>
-        <button id="apply" class="generate-button">生成／更新配置文件 ↗</button>
-        <div class="fileArea"><nav id="files" aria-label="生成的文件"></nav><div class="code"><div class="codeHead"><span id="path">填写参数后生成文件</span><button class="textBtn" id="single">下载此文件 ↓</button></div><textarea id="source" spellcheck="false" aria-label="文件内容编辑器"></textarea></div></div>
-        <div class="bottom"><div><b>完整配置包</b><p>保留目录结构 · UTF-8 · 本地生成</p></div><button id="download">下载 ZIP 配置包 ↓</button></div>
+        <div class="editorHead"><div><div class="step">配置下载</div><h2>配置文件</h2></div><span id="count" class="badge">待生成</span></div>
+        <button id="apply" class="generate-button">生成配置文件</button>
+        <div class="empty-files">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 11V7a2 2 0 0 1 2-2h7l3 3h12a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V11h26M13 16l-3 3 3 3m6-6 3 3-3 3"/></svg>
+          <b>尚未生成配置文件</b>
+          <span>完成矩阵设置和引脚分配后，点击「生成配置文件」即可预览和编辑。</span>
+        </div>
+        <div class="fileArea"><nav id="files" aria-label="生成的文件"></nav><div class="code"><div class="codeHead"><span id="path">填写参数后生成文件</span><button class="textBtn" id="single">下载此文件 ↓</button></div><textarea id="source" placeholder="生成配置后，在左侧选择文件即可查看和编辑。" spellcheck="false" aria-label="文件内容编辑器"></textarea></div></div>
+        <div class="bottom"><div><b>完整配置包</b><p>保留目录结构 · UTF-8 · 本地生成</p></div><button id="download">下载 ZIP 配置包</button></div>
       </section>
     </section>
   </div>
 </main>
-<script src="app.js?v=offline-1"></script>
+<script src="app.js?v=studio-1"></script>
 <script src="pinout.js?v=package-2"></script>
 <script src="custom.js?v=package-2"></script>
 <script src="pcb-generator.js?v=split-footprints-20261010-2"></script>
